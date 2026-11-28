@@ -1,0 +1,352 @@
+{
+  "release": "v157-presentation",
+  "networkRelease": 156,
+  "physicsRevision": 153,
+  "courseRules": 153,
+  "files": {
+    "FROST_VEIN_RELEASE.txt": {
+      "bytes": 263,
+      "sha256": "89d785b4557e493d782598ed26779f867a6ff2acf60343f405e80d6f8452ebe0"
+    },
+    "README_STAGES_5_6_157.md": {
+      "bytes": 5121,
+      "sha256": "9661c7d8282948ff9b5b26bbb07fc8d47bc50f44eabb235b920c55009135b799"
+    },
+    "README_STAGE_COMPLETION_155.md": {
+      "bytes": 5844,
+      "sha256": "d867530a44b15179c0f52c742eafdb0a4eae9144bb1a0ec63caa6d36601f298c"
+    },
+    "README_STAGE_FOUR.md": {
+      "bytes": 6726,
+      "sha256": "7d0f4b9b64cf1b756cca4cc36a749592f85cc6efa13501d4eae501c0ef5a6666"
+    },
+    "README_STAGE_ONE.md": {
+      "bytes": 8256,
+      "sha256": "84859498ddab025ad6081a6005140c7ffe2299051f58d28464dec788460ab825"
+    },
+    "README_STAGE_THREE.md": {
+      "bytes": 7479,
+      "sha256": "630b184bf4a24fa2028be2ae1f698ed08fd9900b95acbcfbefdec08292cfdc31"
+    },
+    "README_STAGE_TWO.md": {
+      "bytes": 8334,
+      "sha256": "cdd9a8682f0d19690a1bfa3f046e0221255440a23d78b2ac15d2a3312235e3fd"
+    },
+    "assets/frost/atlas-diff.jpg": {
+      "bytes": 6563696,
+      "sha256": "b5301a9a00a4d949c9d8c03d9624bc764be01c719275d7c3d5d8686cba4d2661"
+    },
+    "assets/frost/atlas-nor_gl.jpg": {
+      "bytes": 9186003,
+      "sha256": "85c868f7b8f0a6ec4cd25cacd4190de3353ce01d9c0b3a1f3147ecc37e0eb0d0"
+    },
+    "assets/frost/atlas-rough.jpg": {
+      "bytes": 3914737,
+      "sha256": "d0031715b0391c8a0437d15822d81d26c0f050ca8b0f90486015fdb4d53ebafc"
+    },
+    "assets/frost/collision.js": {
+      "bytes": 457622,
+      "sha256": "729a4fbb62a0e44ca55974af2a6344cf696cd7ac8955a364db5434286e035332"
+    },
+    "assets/frost/collision.json": {
+      "bytes": 274227,
+      "sha256": "edebf291bd31bd8b939a8d9c1ca9c423b44e4db933a9a089f5ce07b4bd508b32"
+    },
+    "assets/frost/env-prefilter.png": {
+      "bytes": 73290,
+      "sha256": "d8b45b568800f0b7d2be3292d3cd00b85899e84d4574b4acbe083aeff20ba6bf"
+    },
+    "assets/frost/glacier14-field.i8": {
+      "bytes": 11307265,
+      "sha256": "e783b38c736f49b779b2528ae25b65b44451029786ff83a3ae05b5e461292464"
+    },
+    "assets/frost/glacier14.json": {
+      "bytes": 389,
+      "sha256": "201608fc202107c9bba95ddcd040725b828f66c825624170c508639eaa42c7d6"
+    },
+    "assets/frost/mesh-00.pack": {
+      "bytes": 6063586,
+      "sha256": "88a1865acb3c6e6735ad7ffb6a61755179169afa43c257c9fcf79ae1d22936fb"
+    },
+    "assets/frost/mesh-01.pack": {
+      "bytes": 7337366,
+      "sha256": "65bdc92e5841d79d46737b85614ec5a93937a67f5af536cadefd1b4362787911"
+    },
+    "assets/frost/mesh-02.pack": {
+      "bytes": 3730061,
+      "sha256": "5ceaf1720743148ac2f745e947a42bb32d4ea48f36849a9e9fcc79d557813c77"
+    },
+    "assets/frost/mesh-03.pack": {
+      "bytes": 6146269,
+      "sha256": "dbac83346b91e128bb73b55bd4af9965be6a5ea03b42158c485428147f3e7f24"
+    },
+    "assets/frost/mesh-04.pack": {
+      "bytes": 6972878,
+      "sha256": "d5599cf3678832188bd966d5cb88ea8d893504513a4b296319065c60697fdef1"
+    },
+    "assets/frost/mesh-05.pack": {
+      "bytes": 3184257,
+      "sha256": "1e367f6201ece913d6101596483e56867e8eda1738590366e929faa5c8d8efc1"
+    },
+    "assets/frost/mesh-06.pack": {
+      "bytes": 4890837,
+      "sha256": "d268aa31513eed73f861be05fefc644a83ffd592ce6594a330eb4d2c126d2453"
+    },
+    "assets/frost/mesh-07.pack": {
+      "bytes": 16239393,
+      "sha256": "375772c7902f06542b0fecf905434045033bf45e461f85ff2725fc634140a9c5"
+    },
+    "assets/frost/mesh-08.pack": {
+      "bytes": 10722237,
+      "sha256": "a427db36044dc6fe18da517c1c043089a64b4b03838b67efbc5ec458cabac94b"
+    },
+    "assets/frost/mesh-09.pack": {
+      "bytes": 15864906,
+      "sha256": "40155c72ebff711e71889be5c6de92e24ed24584b1f2f4406fbf19ec52f0e62c"
+    },
+    "assets/frost/mesh-10.pack": {
+      "bytes": 4077283,
+      "sha256": "c787ee53c272d1b884b21602e12bb7c1063e268aa5b0248003ce7f19c626327a"
+    },
+    "assets/frost/mesh-11.pack": {
+      "bytes": 6818665,
+      "sha256": "03232c6bb91a3faef9fcd7c9eb3d4ddfcbdfb3dc1fd64fe25a15c3d0d67f9f58"
+    },
+    "assets/frost/mesh-12.pack": {
+      "bytes": 6976027,
+      "sha256": "1a9a253872ed34ee3151c288015a410322bfcd2ebb642f0ecb74905a6d25c7a6"
+    },
+    "assets/frost/mesh-13.pack": {
+      "bytes": 3354898,
+      "sha256": "d60e1688ce406f6ae6301971190690059548785971b4efd1e31123c0a4d0090c"
+    },
+    "assets/frost/mesh-14.pack": {
+      "bytes": 4493827,
+      "sha256": "1ba235793d4bf13707e24289d4cf100aaafefecbb349abe2da2c5868b96273ad"
+    },
+    "assets/frost/mesh-15.pack": {
+      "bytes": 5420993,
+      "sha256": "05ba1e96d0c47bc758e3d22ee39ac423dfedbd14c829a8216e5f52fa43c5a4be"
+    },
+    "assets/frost/mesh-16.pack": {
+      "bytes": 5976008,
+      "sha256": "8057b33805425a2de0bbd841b2f1e363ea261219ca3a897572949f2afe559a48"
+    },
+    "assets/frost/mesh-17.pack": {
+      "bytes": 6808516,
+      "sha256": "c422d5089b2c9bc448d9d70341149a9731507071bbd7ce677c6b4895ea83f7c1"
+    },
+    "assets/frost/mesh-18.pack": {
+      "bytes": 6761101,
+      "sha256": "898819331c04bf23c0ccdb1c7eabcc9d0daf77eb09d327bc13264caed9a1e7ec"
+    },
+    "assets/frost/mesh-19.pack": {
+      "bytes": 6422674,
+      "sha256": "4b68822212cfd2d28c541772ec53646df4aa418ee1525ca0ad1327755d3cac24"
+    },
+    "assets/frost/mesh-20.pack": {
+      "bytes": 6722226,
+      "sha256": "0798349d808364f5c8c780030c38067dcf98011034b3a198b02998804666724b"
+    },
+    "assets/frost/mesh-21.pack": {
+      "bytes": 6818731,
+      "sha256": "c1cbf9a39aa744b9d532f27465ab3ad2161cff724d3b2463b462db81c1a4bc7b"
+    },
+    "assets/frost/mesh-22.pack": {
+      "bytes": 6993745,
+      "sha256": "4420bcd57aa6f6fdb19a3dd8ced75bede008fc210ea24bca6f927733930da6ef"
+    },
+    "assets/frost/mesh-23.pack": {
+      "bytes": 6430991,
+      "sha256": "ae7ff24da64b4bb28146b94a52eaa539b756eccc9a97df53a0dc74555331e2d7"
+    },
+    "assets/frost/meshes.json": {
+      "bytes": 106174,
+      "sha256": "4a830cea1d29965d491dd31df232b28336b07d1ba1a8b8fd7fc6311ef03728d9"
+    },
+    "assets/frost/preview.webp": {
+      "bytes": 123502,
+      "sha256": "88753d1ab908a013ffa69d2363733b8552b728516ef07358b0c2ffa1c5857528"
+    },
+    "assets/frost/route.json": {
+      "bytes": 8437,
+      "sha256": "6bf4666f6b14f8668f908ef0ea53a406f464d3bb0e87cf6cfc8554795fcd3899"
+    },
+    "assets/frost/runtime.js": {
+      "bytes": 13258,
+      "sha256": "b61080e66c8276c196de0814a16fabb4f3e6c27f0a93616e3965204670498b5c"
+    },
+    "assets/frost/shaders.js": {
+      "bytes": 32280,
+      "sha256": "407e8b74b68438aa4e0a8b7de147cedba39721ab9eb24146c4f0ce74531bc090"
+    },
+    "assets/frost/sky-log.png": {
+      "bytes": 147141,
+      "sha256": "600f5dd6ded6d9a08c8a518ec41b786848657540f47b278746f239a188f8a843"
+    },
+    "assets/frost/spruce-atlas.png": {
+      "bytes": 1652973,
+      "sha256": "388757f8b03d809ffe72f6c983f1c906707b15adf701a5137051f58f903fcb84"
+    },
+    "assets/frost/village.f32.gz": {
+      "bytes": 1533845,
+      "sha256": "23c8990f7c8ea6a55b30589d33204bdee7aedf893e35734853223602aff5cc63"
+    },
+    "assets/frost/winter-panorama.jpg": {
+      "bytes": 348402,
+      "sha256": "9e3ef6153db8cea77eeb97e4d7a9b002d884058b7968df109fc1f43fb4d44496"
+    },
+    "assets/music/frost-152.mp3": {
+      "bytes": 403100,
+      "sha256": "c4bab01f10ec41036eb65c63432c96541c004f5193546dc0184edac1cdad1c9f"
+    },
+    "assets/music/frost-intensity-152.mp3": {
+      "bytes": 268748,
+      "sha256": "9ea2f87e336337433cd3f8295eec70258cc1ebe5c7c0bf87ef416da10a021edc"
+    },
+    "assets/music/grand-152.mp3": {
+      "bytes": 502028,
+      "sha256": "a89196a06025829a0621d6d9464839fb07e663e8f0511f9b777d1b504782310d"
+    },
+    "assets/music/grand-intensity-152.mp3": {
+      "bytes": 334700,
+      "sha256": "b8796455ca6bf701c77edf7c7241f6709add8f81b623877eeeb9ee499bdaf2f4"
+    },
+    "assets/music/hangar-152.mp3": {
+      "bytes": 618236,
+      "sha256": "d7a15955496b6644b1472cef891315c8cc5e16a1df93e397adca9e4880e148b5"
+    },
+    "assets/music/iron-152.mp3": {
+      "bytes": 524924,
+      "sha256": "7c210f4bd2a4dbadf49ce04db1fbfd3811bfdc43dd99972db036bcfafa6e236c"
+    },
+    "assets/music/iron-intensity-152.mp3": {
+      "bytes": 349964,
+      "sha256": "37da1d1d8f7c94602bbe683c878856edd064f2c7c8875fb9e33c140067ecb0f2"
+    },
+    "assets/music/raven-152.mp3": {
+      "bytes": 461852,
+      "sha256": "3c833b4e9d10c54f791d6eccfb5426f40b67ddae907aa8c5220dd545166a3a47"
+    },
+    "assets/music/raven-intensity-152.mp3": {
+      "bytes": 307916,
+      "sha256": "62d1b5619d26e9a2ddd9d6e74530c173edecf28e0f7b91d6514903a401c3033d"
+    },
+    "assets/music/results-152.mp3": {
+      "bytes": 692108,
+      "sha256": "eb961fa4330dabbddbd8e9e944569057079d8c4dbadba72f194b55e997b974dd"
+    },
+    "assets/music/score-152.json": {
+      "bytes": 2914,
+      "sha256": "1e752840f830ce15e13b6cd40f0facd4d37e95e539ee11625fa908deaacc04c6"
+    },
+    "assets/music/title-152.mp3": {
+      "bytes": 653228,
+      "sha256": "4fc18751009676279628bc450a7742996745dc091af5ce4229c75688e9ca30be"
+    },
+    "assets/ui/route-frost.svg": {
+      "bytes": 718,
+      "sha256": "1a465fee5a5da0718ff1f210fcc4c69e1f9463ea575a157d67bc4d920c7eae41"
+    },
+    "assets/ui/route-grand.svg": {
+      "bytes": 1229,
+      "sha256": "1b03e468f0d456f294a5e06b99034420765669e476d15ab27017d931501adcdb"
+    },
+    "assets/ui/route-iron.svg": {
+      "bytes": 1725,
+      "sha256": "f97ca2754a420aae7a7294febb5364562ac2ab21aad8414d6096d130d8b1e298"
+    },
+    "assets/ui/route-raven.svg": {
+      "bytes": 718,
+      "sha256": "1a465fee5a5da0718ff1f210fcc4c69e1f9463ea575a157d67bc4d920c7eae41"
+    },
+    "assets/vehicles/delorean-thumb.webp": {
+      "bytes": 16858,
+      "sha256": "09e02e8c17f2c1082ad86bf7b96a7ac72bc9e901f42c0652484407219062d459"
+    },
+    "assets/vehicles/delorean.glb": {
+      "bytes": 25813760,
+      "sha256": "1231e00a50b0dd4b163c9444251b02c2b2722f39987b2432dfd7120acbdb68c4"
+    },
+    "assets/vehicles/delorean_lod1.glb": {
+      "bytes": 18728204,
+      "sha256": "41264fd179fdd6753f16a1aa73d6d11ebad64bf3ba38520378902d8870eb501f"
+    },
+    "authority-config.js": {
+      "bytes": 581,
+      "sha256": "469b7a4fd6fa02a1e61ffe798cd0a0e5170e784f2932ab098658c94c3ef3e20e"
+    },
+    "course153.js": {
+      "bytes": 9783,
+      "sha256": "22d6f73e22bff02db59d6ff112b147f8b752029768857f4a282564cdc2565c3a"
+    },
+    "delorean_mirrors.js": {
+      "bytes": 5182,
+      "sha256": "38a8d59d055b79d9a64e499054ff588a25a1d8b95673fcde634cdbde9e3293d1"
+    },
+    "delorean_runtime.js": {
+      "bytes": 8943,
+      "sha256": "6f57cb9fda5f71a39022ce0571f495302d613904bd92b4124d1eb4e31fb4c315"
+    },
+    "design157.css": {
+      "bytes": 18579,
+      "sha256": "85fc3c335a8c615d459771c29737c7648608d2d9c88397f15152e26265d433d5"
+    },
+    "environment156.js": {
+      "bytes": 1397,
+      "sha256": "c52448b6cb023dc08993461295d61bc7facdb2c9f991e9232eafd9c2c00eaad6"
+    },
+    "flight_prediction.js": {
+      "bytes": 2051,
+      "sha256": "30752637992b421ff359812e14b35b6b174895b320910f88f43bd9f08958acc6"
+    },
+    "flow.js": {
+      "bytes": 6623,
+      "sha256": "ed3c0a24651bb4a8a465aa472d4c3abb997892c6ccdd5f5bdc58e1bd58c86bae"
+    },
+    "index.html": {
+      "bytes": 11028591,
+      "sha256": "989f34ea9cd62ed13b841922dcdacfbec02828347f68b4a3637f02d20cc60f3a"
+    },
+    "iron-tide.pack": {
+      "bytes": 16525050,
+      "sha256": "4d8115faea7575e2cef2a27a3fa76d0d8d66d44e65ba67c6acd24d1ec2f4022a"
+    },
+    "performance.js": {
+      "bytes": 1673,
+      "sha256": "c87334db673783644d50cacf14082e86de1d4fb3cf822096883473ebe732e7fe"
+    },
+    "presentation157.js": {
+      "bytes": 2036,
+      "sha256": "fe394d19a343e518610d0d88dd297ffd1998e3151e0cee2cc9578bd2358095a6"
+    },
+    "rivals154.js": {
+      "bytes": 8296,
+      "sha256": "78e60ccb06bc23a7c955cae545e24b682fc8f54a0aef9d0c1340044ffbe3f33c"
+    },
+    "score.js": {
+      "bytes": 6444,
+      "sha256": "35af1146f7922044a2707a305228da4299137f44ae014e4cd22091a5f16aa65e"
+    },
+    "scripts/19c_copper_wraith_glb.js": {
+      "bytes": 3201619,
+      "sha256": "46277b732c64d496f78e9cea52bb80223c7c751bd17621cde65c41c79cdf55f3"
+    },
+    "scripts/19e_spirit_nocturne_glb.js": {
+      "bytes": 1902101,
+      "sha256": "ef1aa339f78aeaa347db999d9b57a5d417e1a0b28803c35df92cfeaa0e4f2e01"
+    },
+    "shared_world_client.js": {
+      "bytes": 28091,
+      "sha256": "576a0879aa8df295ed3e51ba4ab4ff297657d8380a7d09139e47269967eb7e03"
+    },
+    "spatial156.js": {
+      "bytes": 1506,
+      "sha256": "91e8ab4cb6dbd2085f4dce5b4851e946e8501cad08f856bac3aaccb1fd369275"
+    },
+    "vercel.json": {
+      "bytes": 1175,
+      "sha256": "f92e58ac2968db5206676359af4f06609f9d70154c7e7007db007318d056dfd2"
+    }
+  }
+}

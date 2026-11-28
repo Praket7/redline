@@ -1,0 +1,18 @@
+{
+  "origin": [
+    224.0,
+    80.0,
+    288.0
+  ],
+  "shape": [
+    305,
+    131,
+    283
+  ],
+  "spacing": 1.6,
+  "vertex_encoding": "world float32 little-endian metres (welded)",
+  "vertices": 351551,
+  "triangles": 695242,
+  "inside_triangles": 62018,
+  "source": "Synthetic implicit glacial ice mass carved around original route; bed from 0.13 actual terrain mesh. No surveyed DEM."
+}

@@ -1,0 +1,132 @@
+{
+  "original": true,
+  "sampleRate": 32000,
+  "tracks": [
+    {
+      "id": "title",
+      "title": "Take Flight",
+      "bpm": 106,
+      "style": "synthwave",
+      "bars": 24,
+      "base": {
+        "file": "title-152.mp3",
+        "bytes": 653228,
+        "duration": 54.3396,
+        "peak": 0.75,
+        "rms": 0.12433648854494095
+      }
+    },
+    {
+      "id": "hangar",
+      "title": "After Hours",
+      "bpm": 112,
+      "style": "garage",
+      "bars": 24,
+      "base": {
+        "file": "hangar-152.mp3",
+        "bytes": 618236,
+        "duration": 51.4286,
+        "peak": 0.75,
+        "rms": 0.1315586417913437
+      }
+    },
+    {
+      "id": "raven",
+      "title": "Red Sector",
+      "bpm": 150,
+      "style": "breaks",
+      "bars": 24,
+      "base": {
+        "file": "raven-152.mp3",
+        "bytes": 461852,
+        "duration": 38.4,
+        "peak": 0.75,
+        "rms": 0.15088026225566864
+      },
+      "intensity": {
+        "file": "raven-intensity-152.mp3",
+        "bytes": 307916,
+        "duration": 38.4,
+        "peak": 0.2800000011920929,
+        "rms": 0.03015657514333725
+      }
+    },
+    {
+      "id": "grand",
+      "title": "Canyon Current",
+      "bpm": 138,
+      "style": "rock",
+      "bars": 24,
+      "base": {
+        "file": "grand-152.mp3",
+        "bytes": 502028,
+        "duration": 41.7391,
+        "peak": 0.75,
+        "rms": 0.14596928656101227
+      },
+      "intensity": {
+        "file": "grand-intensity-152.mp3",
+        "bytes": 334700,
+        "duration": 41.7391,
+        "peak": 0.2800000011920929,
+        "rms": 0.035756055265665054
+      }
+    },
+    {
+      "id": "iron",
+      "title": "Heavy Industry",
+      "bpm": 132,
+      "style": "industrial",
+      "bars": 24,
+      "base": {
+        "file": "iron-152.mp3",
+        "bytes": 524924,
+        "duration": 43.6364,
+        "peak": 0.75,
+        "rms": 0.13721726834774017
+      },
+      "intensity": {
+        "file": "iron-intensity-152.mp3",
+        "bytes": 349964,
+        "duration": 43.6364,
+        "peak": 0.2800000011920929,
+        "rms": 0.03867034986615181
+      }
+    },
+    {
+      "id": "frost",
+      "title": "Blue Velocity",
+      "bpm": 172,
+      "style": "dnb",
+      "bars": 24,
+      "base": {
+        "file": "frost-152.mp3",
+        "bytes": 403100,
+        "duration": 33.4884,
+        "peak": 0.75,
+        "rms": 0.15078625082969666
+      },
+      "intensity": {
+        "file": "frost-intensity-152.mp3",
+        "bytes": 268748,
+        "duration": 33.4884,
+        "peak": 0.2800000011920929,
+        "rms": 0.03680131956934929
+      }
+    },
+    {
+      "id": "results",
+      "title": "Above the Limits",
+      "bpm": 100,
+      "style": "anthem",
+      "bars": 24,
+      "base": {
+        "file": "results-152.mp3",
+        "bytes": 692108,
+        "duration": 57.6,
+        "peak": 0.75,
+        "rms": 0.13860024511814117
+      }
+    }
+  ]
+}

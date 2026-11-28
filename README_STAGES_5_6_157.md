@@ -1,0 +1,25 @@
+# REDLINE v157 — Race Control / audiovisual pass
+
+## Launch
+Extract the complete frontend archive. In its directory run `python -m http.server 8000`, then open `http://localhost:8000/` in a WebGL2-capable browser. Alternatively deploy the extracted directory as a static site. The standalone index.html is the entry point, not a self-contained game; all adjacent scripts, packs and assets are required. Sound starts on an allowed user gesture. The multiplayer client continues using release 156 / physics revision 153 and the existing authenticated Render endpoint; no new production deployment is part of this release.
+
+## Stage 5
+- Red, graphite and white presentation system based on the previously selected reference boards, with responsive navigation and actual Frost Vein imagery. Daily, career and pilot information use the existing game state and daily seed. No invented online player counts.
+- Existing course selection, race variants, difficulty, model/livery controls, multiplayer, flight school, records, settings, loading, pause, results and replay remain connected to their established operations. Course diagrams for Grand Gorge, Iron Tide and Frost Vein use gate locations; Raven uses a clearly labeled checkpoint schematic. Existing 3D vehicle preview retained.
+- Numerical chase speed, boost and Flow readouts; visible focus, persistent motion and shake options, event feedback. FPV instruments retain their original functional cockpit implementation.
+- Fixed the duplicate assist control ID, omitted Frost career history filtering, misleading fallback art, delayed invisible screen/track-control animations, storage exception during multiplayer menu entry, stale replay highlight links, and incorrect Iron/Frost replay title. Result highlights link to the recorded replay only when the current run has a valid recording.
+
+## Stage 6
+- Original seven themes and eleven audio files preserved. Existing Web Audio scheduling and lazy loading kept; multi-lap final-lap scoring cue generalized. Added a distinct DeLorean engine profile, boost release and hazard clearance cues, bounded distance/closing-speed-inspired pitch and existing stereo positioning. Added a synthesized cave-reverb send for Frost Vein with roof proximity detection. This is an approximation, not a measured acoustic simulation.
+- Boost intensity envelope, restrained event feedback and adjustable motion effects. Highlights record actual events, with bounded storage and debouncing; current recorded replay can seek to selected moments.
+- Lightweight additional cargo end plates/ribs; retains release 156 moving hazard geometry, damage state, collision and ray occlusion. Spatial geometry partitioning remains unchanged.
+- Menu rendering throttled by skipping hidden showroom draws after the initial render. No claim of measured device FPS improvement.
+
+## Verification
+See the included QA evidence. Chromium software-WebGL exercised the actual menu DOM, course selection, rival difficulty, model selection, camera-shake control, mobile home layout, race HUD and reduced-motion fixture, and event results. This is controlled fixture verification, not a complete human-driven race or real-GPU benchmark. Audio scheduling is tested using mock Web Audio, not listening tests. Existing deterministic Flow, flight, environment and gateway tests were rerun. All original v156 assets are preserved byte-for-byte; the new route SVGs are additional files. Original Frost Vein static collision and mesh data are not changed. All 1,533,096 partitioned source triangles and vertex attributes were reverified.
+
+## Research / design decisions
+The hierarchy, recognition, consistency and feedback design follows established usability guidance (https://www.nngroup.com/articles/ten-usability-heuristics/). Accessibility options follow https://gameaccessibilityguidelines.com/. Audio transitions and smoothing use Web Audio parameter scheduling principles (https://developer.mozilla.org/en-US/docs/Web/API/AudioParam). The exact visual layout, color values, sound parameters, boost envelope and highlight selection are REDLINE-specific design decisions, not validated user-preference or retention estimates.
+
+## Open requirements
+This is a presentation and audiovisual implementation pass, not full certification of stages 1–6. Solo AI still uses collision-aware route tracking, rather than the full server physical controller on all maps. Full solo/online parity and legacy dam/machinery synchronization remain incomplete. The original Raven and route variant limitations remain. The existing screens have a unified visual system, but dedicated route creator, distinct full podium presentation, and every proposed bespoke UI composition have not been built. Full directional camera shake, real volumetric wake/condensation, fully cinematic race grids, detailed acoustic environments, hardware FPS measurements and independent human playtesting remain open. No Vercel publication or Render/Supabase changes were made for v157; the live backend remains v156. Do not change the protocol release to 157 merely because the presentation build is v157.

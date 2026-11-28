@@ -1,0 +1,2 @@
+REDLINE v157 — Race Control / Stage Five–Six presentation pass
+Presentation release v157; network release 156, physics revision 153. All existing map/airframe/music assets retained. See README_STAGES_5_6_157.md for launch, verification and open requirements.
