@@ -1,0 +1,22 @@
+name: REDLINE v158 flight and cockpit regression
+on:
+  push:
+    branches: [frontend-v158-flight]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build158.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: REDLINE-v158-frontend
+          path: dist158/
+          compression-level: 1

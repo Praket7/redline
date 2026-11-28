@@ -41,7 +41,17 @@
   // Compute wheel lower surfaces in the actual car coordinate frame. No guessed offsets.
   const inv=root.matrixWorld.clone().invert(),wheels=[];
   for(const name of IDS){const wheel=root.getObjectByName(name);const box=new T.Box3();wheel.traverse(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld)));}});if(box.isEmpty())throw Error('Empty wheel '+name);const c=box.getCenter(new T.Vector3());wheels.push({name,point:[c.x,box.min.y-.012,c.z],rear:name.endsWith('R'),left:name.includes('_L'),radius:(box.max.x-box.min.x)*.5});}
-  const anchor=new T.Object3D();anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,.56,-.09);root.add(anchor);
+  // V08 model-native driver eye, same location used by its standalone interior viewer.
+  const body=root.getObjectByName('DMC12_V08_Stock');if(!body)throw Error('DeLorean stock scene missing');
+  const anchor=new T.Object3D();anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32);anchor.rotation.x=-.085;body.add(anchor);
+  let instrument=null,lastPaint=-Infinity,lastValues='';
+  function updateInstruments(speed,altitude,now=performance.now()){
+   if(now-lastPaint<90)return;lastPaint=now;
+   const sp=Math.round(Math.abs(Number(speed)||0)),al=Math.round(Number(altitude)||0),key=sp+'/'+al;if(key===lastValues&&instrument)return;lastValues=key;
+   if(!instrument){const c=document.createElement('canvas');c.width=768;c.height=220;const tex=new T.CanvasTexture(c);tex.generateMipmaps=false;tex.minFilter=T.LinearFilter;tex.magFilter=T.LinearFilter;if(T.SRGBColorSpace)tex.colorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding)tex.encoding=T.sRGBEncoding;
+    const mat=new T.MeshBasicMaterial({map:tex,toneMapped:false,depthWrite:true});const mesh=new T.Mesh(new T.PlaneGeometry(.150,.042),mat);mesh.name='DMC12_LIVE_DASH_DISPLAY';mesh.position.set(-.43,1.265,-.367);body.add(mesh);instrument={c,tex,mesh};}
+   const g=instrument.c.getContext('2d');g.fillStyle='#080706';g.fillRect(0,0,768,220);g.strokeStyle='#49382e';g.lineWidth=4;g.strokeRect(4,4,760,212);g.beginPath();g.moveTo(385,16);g.lineTo(385,204);g.stroke();g.textAlign='center';g.font='bold 30px monospace';g.fillStyle='#f0b68a';g.fillText('SPEED U/S',192,45);g.fillText('ALT M',576,45);g.font='bold 102px monospace';g.fillStyle='#ff5345';g.fillText(String(sp),192,162);g.fillStyle='#ffbc61';g.fillText(String(al),576,162);instrument.tex.needsUpdate=true;
+  }
   const emitters=[];
   if(fx){
    if(!geometries){const make=(r,b)=>{const g=new T.CylinderGeometry(r,b,1,24,18,true);g.translate(0,-.5,0);return g;};geometries={core:make(.14,.014),shell:make(.30,.032),rim:new T.TorusGeometry(.26,.023,8,32),halo:new T.TorusGeometry(.31,.011,6,32)};}
@@ -52,7 +62,7 @@
     const rim=new T.Mesh(geometries.rim,new T.MeshBasicMaterial({color:0x9de8ff,transparent:true,opacity:.72,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));rim.name='DMC12_exhaust_ion_ring';rim.rotation.x=Math.PI/2;rim.position.y=-.018;gimbal.add(rim);
     const halo=new T.Mesh(geometries.halo,new T.MeshBasicMaterial({color:0x3c75ff,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));halo.name='DMC12_exhaust_outer_ring';halo.rotation.x=Math.PI/2;halo.position.y=-.04;gimbal.add(halo);
     const n=remote?8:20,data=new Float32Array(n*3),geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(data,3));const pts=new T.Points(geo,new T.PointsMaterial({map:spark,color:0x9ddfff,size:.10,transparent:true,opacity:.8,depthWrite:false,blending:T.AdditiveBlending}));pts.name='DMC12_exhaust_particle';pts.frustumCulled=false;gimbal.add(pts);
-    const light=remote?null:new T.PointLight(0x438cff,0,2.8,2);if(light){light.position.y=-.18;gimbal.add(light);}
+    const light=remote||!w.rear?null:new T.PointLight(0x438cff,0,2.8,2);if(light){light.position.y=-.18;gimbal.add(light);}
     emitters.push({...w,origin,gimbal,core,shell,rim,halo,pts,data,n,light,level:.5});
    }
   }
@@ -71,7 +81,7 @@
     for(let j=0;j<e.n;j++){const age=(t*(1.15+p*.4)+j/e.n+i*.17)%1,angle=j*2.39996+i,rad=radius*(.08+age*.20);e.data[j*3]=Math.cos(angle)*rad;e.data[j*3+1]=-.08-age*length;e.data[j*3+2]=Math.sin(angle)*rad;}e.pts.geometry.attributes.position.needsUpdate=true;if(e.light)e.light.intensity=.12+p*.33;
    }
   }
-  return {root,wheels,emitters,anchor,update};
+  return {root,wheels,emitters,anchor,update,updateInstruments};
  }
  function dispose(rig){for(const e of rig.emitters){for(const o of [e.core,e.shell,e.rim,e.halo,e.pts])o.material.dispose();e.pts.geometry.dispose();}}
  window.REDLINE_DMC12=Object.freeze({load,create,dispose,SCALE});

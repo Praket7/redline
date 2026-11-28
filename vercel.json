@@ -53,5 +53,7 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node scripts/build158.cjs",
+  "outputDirectory": "dist158"
 }
