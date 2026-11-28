@@ -43,7 +43,7 @@
   for(const name of IDS){const wheel=root.getObjectByName(name);const box=new T.Box3();wheel.traverse(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld)));}});if(box.isEmpty())throw Error('Empty wheel '+name);const c=box.getCenter(new T.Vector3());wheels.push({name,point:[c.x,box.min.y-.012,c.z],rear:name.endsWith('R'),left:name.includes('_L'),radius:(box.max.x-box.min.x)*.5});}
   // V08 model-native driver eye, same location used by its standalone interior viewer.
   const body=root.getObjectByName('DMC12_V08_Stock');if(!body)throw Error('DeLorean stock scene missing');
-  const anchor=new T.Object3D();anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32);anchor.rotation.x=-.085;body.add(anchor);
+  const anchor=new T.Object3D();anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32);anchor.rotation.x=-.14;body.add(anchor);
   let instrument=null,lastPaint=-Infinity,lastValues='';
   function updateInstruments(speed,altitude,now=performance.now()){
    if(now-lastPaint<90)return;lastPaint=now;

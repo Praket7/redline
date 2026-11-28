@@ -10,3 +10,11 @@ body.rl-play:not(.rl-cockpit) #rlBoostLinear{margin-top:4px!important}
 #rlSpeedDial .rl-gauge-bezel{fill:#191b1ed9!important;stroke:#e4e4e8!important;stroke-width:1.2!important}#rlSpeedDial .rl-gauge-dial-bg{fill:#26282bdb!important}#rlSpeedDial .rl-gauge-progress{stroke:#e99523!important;stroke-width:7!important}#rlSpeedDial .rl-gauge-progress.glow{opacity:0!important}#rlSpeedDial .rl-gauge-labels text{fill:#f2f2f2!important;font:700 14px Arial!important;text-anchor:middle!important}#rlSpeedDial .rl-gauge-labels text:nth-last-child(-n+2){fill:#ff5058!important}#rlSpeedDial .rl-gauge-ticks line{stroke:#f4f4f4!important}#rlSpeedDial .rl-gauge-ticks line:nth-last-child(-n+9){stroke:#ef414c!important}
 body.rl-play.rl158-dmc-cabin :is(#rl61CockpitReadout,#rlFpTelemetry,#rlCockpitVis,#rl68Telemetry,#rlSpeedBox){display:none!important}
 @media(max-width:850px),(max-height:560px){body.rl-play:not(.rl-cockpit) #rlSpeedBox{width:clamp(118px,17vw,152px)!important;top:56px!important;right:10px!important}body.rl-play:not(.rl-cockpit) #rlSpeedValue{font-size:26px!important}body.rl-play:not(.rl-cockpit) #rlSpeedFooter{font-size:9px!important}}
+
+/* Higher specificity than the inherited cinematic and tactical HUD layouts. Radar and gauge occupy separate corners. */
+body.rl-play.rl-play:not(.rl-cockpit) #rlSpeedBox{display:flex!important;left:auto!important;right:clamp(12px,2vw,32px)!important;top:clamp(58px,8vh,80px)!important;bottom:auto!important;transform:none!important;transform-origin:top right!important}
+body.rl-play.rl-play:not(.rl-cockpit) #rlGaugeFrame{width:100%!important;height:auto!important;aspect-ratio:1!important}
+body.rl-play.rl-play:not(.rl-cockpit) #rlSpeedDial{display:block!important;width:100%!important;height:100%!important}
+body.rl-play.rl-play:not(.rl-cockpit) #maphud{position:fixed!important;top:auto!important;bottom:clamp(12px,2vh,24px)!important;left:clamp(12px,2vw,24px)!important;right:auto!important;max-width:clamp(110px,13vw,175px)!important;transform:none!important}
+body.rl-play.rl-play:not(.rl-cockpit) #maphud canvas{max-width:100%!important;height:auto!important}
+@media(max-width:850px),(max-height:560px){body.rl-play.rl-play:not(.rl-cockpit) #rlSpeedBox{top:56px!important;right:10px!important;width:clamp(118px,17vw,152px)!important}}
