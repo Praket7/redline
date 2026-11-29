@@ -23,11 +23,13 @@ h('<div class="v111-load-mark"><span>///</span><span>REDLINE / FLIGHT SYSTEMS</s
 h('LOADING CIRCUIT ASSETS · PLEASE KEEP THIS TAB OPEN','Preparing selected circuit and airframe');
 h("'CAREER XP',REDLINE_S4.skillXP(),'Skill progression'","'CAREER XP',REDLINE_S4.skillXP(),'Local skill progression'");
 h("'PASSPORT XP',REDLINE_PRODUCT.snapshot().xp,'Local profile'","'PASSPORT XP',REDLINE_PRODUCT.snapshot().xp,'Local profile (not ranked)'");
-h("window.REDLINE_RELEASE='v158-flight';","window.REDLINE_RELEASE='v159-interface-candidate';");
+h("window.REDLINE_RELEASE='v158-flight';","window.REDLINE_RELEASE='v159-interface-candidate';",2);
 h("window.REDLINE_UI_RELEASE=\"v136-iron-tide-flow\";","window.REDLINE_UI_RELEASE=\"v159-interface-candidate\";");
 h('<script src="./performance.js"></script>','<script src="./performance.js"></script><script src="./metrics159.js"></script>');
 h("current=screen;\n  if(screen!==","current=screen;window.REDLINE_METRICS159?.transition(screen,config.course,config.model);\n  if(screen!==");
+h('<script src="./metrics159.js"></script>','<script src="./metrics159.js"></script><link rel="stylesheet" href="./intro159.css"><script src="./intro159.js" defer></script>');
 write('index.html',html);
+for(const n of ['intro159.js','intro159.css'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
 let d=read('delorean_runtime.js');
 d=replace(d,"anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32)","anchor.name='DMC12_CENTER_EYE';anchor.position.set(0,1.38,.32)");
 d=replace(d,"anchor.rotation.x=-.14","anchor.rotation.x=0");
