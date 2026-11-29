@@ -47,11 +47,11 @@
     },
     "fighter.webm": {
       "bytes": 319879,
-      "sha256": "89d3b8f3c99e95892a90d3a3522e97dac2fe2ff4ed6fb9d60b43dd31e1e9902a"
+      "sha256": "25439f20eb4e906e6defba43433b3f7f54d6073054c330b5d7dd39dee18eee73"
     },
     "kestrel.webm": {
       "bytes": 183516,
-      "sha256": "c58ba9d33c226b90822c9dd10ba07d790d25eb2aee5a26f654824a48c14c8b9d"
+      "sha256": "d2c4957975324e85c9df5843b8cfc111a2f59486bd95b2cafe0eec4dcccfb831"
     }
   }
 }
