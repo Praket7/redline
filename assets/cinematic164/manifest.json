@@ -1,0 +1,49 @@
+{
+  "fps": 24,
+  "width": 768,
+  "height": 432,
+  "fighterFrames": 54,
+  "kestrelFrames": 144,
+  "model": {
+    "id": "copper",
+    "name": "Exact Copper Wraith flight mesh",
+    "source": "scripts/19c_copper_wraith_glb.js",
+    "bytes": 2560928,
+    "meshes": 27,
+    "triangles": 87672,
+    "software": true,
+    "drawCalls": 52
+  },
+  "hangar": {
+    "ready": true,
+    "environment": "hangar-161",
+    "motion": "settled",
+    "mesh": "Exact Kestrel flight mesh",
+    "geometryCount": 248,
+    "draws": 262,
+    "triangles": 127383,
+    "settled": true,
+    "staticBoxes": 127,
+    "staticBatches": 7,
+    "software": true,
+    "rendererReused": false
+  },
+  "files": {
+    "fighter.mp4": {
+      "bytes": 236818,
+      "sha256": "d21749d7a69cce7ab4b083ddfc0430126c8a9c25b408f475e8b524b4a4b88dd8"
+    },
+    "kestrel.mp4": {
+      "bytes": 136350,
+      "sha256": "a079b1fba64517ec5d9181ae4791b47cd9bb7db5e58ded29008adebfb7a21ab7"
+    },
+    "fighter.jpg": {
+      "bytes": 41994,
+      "sha256": "8c93367d492da755c566f649eb126cfe1f2eee8ca968243ac3825d4c53228502"
+    },
+    "kestrel.jpg": {
+      "bytes": 23375,
+      "sha256": "2eced98f5e6e9c14aeace296a7aa421c8301d7e211b0c5b6c377cb09e4b9b325"
+    }
+  }
+}
