@@ -20,6 +20,7 @@ jobs:
       - run: node scripts/build159.cjs
       - run: npm install --no-save playwright@1.51.1
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: |
           python3 -m http.server 8765 --directory dist159 >/tmp/redline164-http.log 2>&1 &
           node scripts/bake164.cjs
