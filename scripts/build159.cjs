@@ -40,6 +40,8 @@ h("id:credentials.id,secret:credentials.secret,model,name,token,physicsRevision:
 h("{...options,body:JSON.stringify(args),signal:ctl.signal}","{...options,headers:{...options.headers,...(window.REDLINE_SESSION159?.token()?{Authorization:'Bearer '+window.REDLINE_SESSION159.token()}:{})},body:JSON.stringify(args),signal:ctl.signal}");
 h("const nav=[['home','Play'","const nav=window.REDLINE_SESSION159?.snapshot().guest?[['mp','Multiplayer',['multiplayer','lobby','spectate']]]:[['home','Play'");
 h('<script src="./intro159.js" defer></script>','');
+h('</nav><button class="r157-pilot"','</nav><a href="./" onclick="sessionStorage.setItem(\'redline159.internal\',\'1\')" class="v111-icon-btn" aria-label="Account and flight deck">↗</a><button class="r157-pilot"');
+h('<head><script src="./session159.js"></script>','<head><script src="./session159.js"></script><script>window.REDLINE_SESSION159.subscribe(s=>{if(s.status===\'signedout\'&&window.rl159ReadyPending)location.replace(\'./\'+location.search);});</script>');
 write('game.html',html);
 for(const n of ['session159.js','shell159.css','shell159.js','kestrel159.js'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
 write('index.html',fs.readFileSync(path.join(__dirname,'shell159.html'),'utf8'));
