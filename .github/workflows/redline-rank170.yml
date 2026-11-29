@@ -1,0 +1,27 @@
+name: REDLINE ranked authority candidate
+on:
+  push:
+    branches: [authority-v159-release]
+    paths:
+      - 'releases/shared-world-v147/authority/patch170.py'
+      - '.github/workflows/redline-rank170.yml'
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: releases/shared-world-v147/authority
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify original source and compile gateway
+        run: |
+          base64 -d release156.payload.b64 >/tmp/rank170-base.zip
+          echo '78fe2a0cb9054b8f68201800d43579e6c32f872b2ae988b9544a8e62cfe0e711  /tmp/rank170-base.zip' | sha256sum -c -
+          python3 -m zipfile -e /tmp/rank170-base.zip .
+          python3 patch159.py
+          python3 test_account159.py
+          python3 patch170.py
+          python3 -m py_compile server.py
