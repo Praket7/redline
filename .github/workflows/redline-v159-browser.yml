@@ -1,4 +1,4 @@
-name: REDLINE v159 rendered acceptance smoke
+name: REDLINE v160 Chromium verification
 on:
   push:
     branches: [frontend-v159-release]
@@ -26,4 +26,7 @@ jobs:
         if: always()
         with:
           name: v159-cockpit-hud-screenshots
-          path: v159-*.png
+          path: |
+            v159-*.png
+            v160-*.png
+            v160-profile.json
