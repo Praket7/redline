@@ -1,14 +1,21 @@
-name: REDLINE v160 Chromium verification
+name: REDLINE v161 cinematic and all-map verification
 on:
   pull_request:
     branches: [frontend-v158-flight]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: redline-v161-browser-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [shell, cockpit-hangar, grand, raven, iron, frost]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -16,21 +23,26 @@ jobs:
       - run: node scripts/build159.cjs
       - run: npm install --no-save playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - run: |
+      - name: Verify ${{ matrix.suite }}
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
           python3 -m http.server 8765 --directory dist159 >/tmp/redline159-http.log 2>&1 &
           python3 -m http.server 8766 --directory dist158 >/tmp/redline158-http.log 2>&1 &
-          set +e
-          node scripts/shell159-test.cjs; a=$?
-          node scripts/browser159.cjs; b=$?
-          node scripts/browser160-maps.cjs; c=$?
-          test "$a$b$c" = 000
+          if [ "$SUITE" = shell ]; then
+            node scripts/browser161-cinematic.cjs
+            node scripts/shell159-test.cjs
+          elif [ "$SUITE" = cockpit-hangar ]; then
+            node scripts/browser159.cjs
+          else
+            REDLINE_TEST_COURSE="$SUITE" node scripts/browser160-maps.cjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v159-cockpit-hud-screenshots
+          name: v161-${{ matrix.suite }}
           path: |
             v159-*.png
-            v160-*.png
-            v160-profile.json
-            v160-map-profiles.json
-            v158-map-*.png
+            v161-*.png
+            v161-*.json
+            v161-videos/*.webm
