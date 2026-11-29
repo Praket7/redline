@@ -1,7 +1,5 @@
 name: REDLINE v160 Chromium verification
 on:
-  push:
-    branches: [frontend-v159-release]
   pull_request:
     branches: [frontend-v158-flight]
   workflow_dispatch:
@@ -10,7 +8,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -20,8 +18,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 --directory dist159 >/tmp/redline159-http.log 2>&1 &
-          node scripts/shell159-test.cjs
-          node scripts/browser159.cjs
+          python3 -m http.server 8766 --directory dist158 >/tmp/redline158-http.log 2>&1 &
+          set +e
+          node scripts/shell159-test.cjs; a=$?
+          node scripts/browser159.cjs; b=$?
+          node scripts/browser160-maps.cjs; c=$?
+          test "$a$b$c" = 000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,3 +32,5 @@ jobs:
             v159-*.png
             v160-*.png
             v160-profile.json
+            v160-map-profiles.json
+            v158-map-*.png
