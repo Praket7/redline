@@ -1,4 +1,4 @@
-name: REDLINE v163 Copper Wraith portal and regression
+name: REDLINE v164 compressed startup and regression
 on:
   pull_request:
     branches: [frontend-v158-flight]
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v163-${{ matrix.suite }}
+          name: v164-${{ matrix.suite }}
           path: |
             v159-*.png
             v161-*.png
@@ -53,3 +53,6 @@ jobs:
             v163-*.png
             v163-*.json
             v163-videos/*.webm
+            v164-*.png
+            v164-*.json
+            v164-videos/*.webm
