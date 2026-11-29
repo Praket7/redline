@@ -44,6 +44,14 @@
     "kestrel.jpg": {
       "bytes": 23375,
       "sha256": "2eced98f5e6e9c14aeace296a7aa421c8301d7e211b0c5b6c377cb09e4b9b325"
+    },
+    "fighter.webm": {
+      "bytes": 319879,
+      "sha256": "134400ab45d741a42eebbb0d29e1e8a0dd33facf7fb4412134dad3b90e26767b"
+    },
+    "kestrel.webm": {
+      "bytes": 183516,
+      "sha256": "0e1abed9e329b3c39e9a74ef9530c49b1ec54d596abeaa0a2e7305eb8e402915"
     }
   }
 }
