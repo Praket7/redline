@@ -52,6 +52,33 @@
           "value": "audio/mpeg"
         }
       ]
+    },
+    {
+      "source": "/assets/engine163/:file(.+\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=31536000,immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/ui162/:file(.+\\.(?:webp|jpg))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=31536000,immutable"
+        }
+      ]
+    },
+    {
+      "source": "/three159.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=3600,stale-while-revalidate=86400"
+        }
+      ]
     }
   ],
   "buildCommand": "node scripts/build159.cjs",
