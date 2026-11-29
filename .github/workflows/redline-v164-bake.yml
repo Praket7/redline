@@ -1,0 +1,38 @@
+name: REDLINE v164 deterministic video bake
+on:
+  pull_request:
+    branches: [frontend-v158-flight]
+    paths: ['scripts/bake164.cjs', '.github/workflows/redline-v164-bake.yml']
+permissions:
+  contents: write
+concurrency:
+  group: redline-v164-bake
+  cancel-in-progress: true
+jobs:
+  bake:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'frontend-v159-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: frontend-v159-release
+      - run: node scripts/build159.cjs
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --directory dist159 >/tmp/redline164-http.log 2>&1 &
+          node scripts/bake164.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v164-baked-media
+          path: assets/cinematic164/
+      - name: Commit exact baked assets to candidate branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cinematic164
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "v164 deterministic original fighter and Kestrel media"
+          git pull --rebase origin frontend-v159-release
+          git push origin HEAD:frontend-v159-release
