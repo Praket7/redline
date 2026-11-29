@@ -1,4 +1,4 @@
-name: REDLINE v168 bounded startup and regression
+name: REDLINE v170 authoritative ranked and regression
 on:
   pull_request:
     branches: [frontend-v158-flight]
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [shell, cinematic, returning-entry, session-failures, native-fpv, grand, raven, iron, frost]
+        suite: [shell, cinematic, returning-entry, session-failures, ranked, native-fpv, grand, raven, iron, frost]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,6 +37,8 @@ jobs:
             node scripts/browser167-entry.cjs
           elif [ "$SUITE" = session-failures ]; then
             node scripts/browser168-failures.cjs
+          elif [ "$SUITE" = ranked ]; then
+            node scripts/browser170-ranked.cjs
           elif [ "$SUITE" = native-fpv ]; then
             node scripts/browser162-fpv.cjs
           else
@@ -45,7 +47,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v168-${{ matrix.suite }}
+          name: v170-${{ matrix.suite }}
           path: |
             v159-*.png
             v161-*.png
@@ -66,3 +68,7 @@ jobs:
             v167-videos/*.webm
             v168-*.png
             v168-*.json
+            v169-*.png
+            v169-*.json
+            v170-*.png
+            v170-*.json
