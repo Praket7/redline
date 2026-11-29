@@ -14,7 +14,7 @@ async function request(path,{method='POST',body,access}={}){
 }
 async function auth(path,body,access,method){return request('/auth/v1/'+path,{body,access,method});}
 async function rpc(name,body={},access=token()){return request('/rest/v1/rpc/'+name,{body,access});}
-function clear(){epoch++;clearTimeout(refreshTimer);current=null;profile=null;save(null);status='signedout';notify();}
+function clear(){epoch++;recoveryToken=null;clearTimeout(refreshTimer);current=null;profile=null;save(null);status='signedout';notify();}
 async function accept(v,expected=epoch){
  if(!v?.access_token||!v.refresh_token)throw Error('No Supabase session received');
  const user=await auth('user',undefined,v.access_token,'GET');
@@ -43,10 +43,11 @@ async function recover(email){await auth('recover?redirect_to='+encodeURICompone
 let recoveryToken=null;
 async function consumeRedirect(){
  const hash=new URLSearchParams(location.hash.slice(1));if(!hash.has('access_token'))return false;
+ const expected=++epoch;clearTimeout(refreshTimer);current=null;profile=null;sessionStorage.removeItem(GUEST);
  history.replaceState(null,'',location.pathname+location.search);
  const v={access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token'),expires_in:Number(hash.get('expires_in'))||3600};
  if(hash.get('type')==='recovery'){recoveryToken=v;status='recovery';notify();return true;}
- try{await accept(v);}catch{clear();}return true;
+ try{await accept(v,expected);}catch{if(expected===epoch)clear();}return true;
 }
 async function updatePassword(password){if(!recoveryToken)throw Error('Open a fresh password reset link.');await auth('user',{password},recoveryToken.access_token,'PUT');const v=recoveryToken;recoveryToken=null;return accept(v);}
 async function logout(){const a=token();sessionStorage.removeItem(GUEST);clear();if(a)try{await auth('logout?scope=local',{},a)}catch(e){console.warn('Remote sign-out could not be confirmed');}}
@@ -54,6 +55,7 @@ function guest(){if(status==='authenticated')throw Error('Sign out first.');epoc
 function leaveGuest(){sessionStorage.removeItem(GUEST);if(status==='guest'){epoch++;status='signedout';notify();}}
 const api={snapshot,token,restore,signIn,signUp,recover,updatePassword,logout,guest,leaveGuest,rpc,subscribe(f){listeners.add(f);return()=>listeners.delete(f)}};
 window.REDLINE_SESSION159=api;
+window.addEventListener('hashchange',()=>{consumeRedirect().catch(()=>clear());});
 window.addEventListener('storage',e=>{if(e.key===STORE){if(!e.newValue){epoch++;clearTimeout(refreshTimer);current=null;profile=null;status='signedout';notify();}else restore();}});
 api.ready=(async()=>{if(!await consumeRedirect())await restore();return snapshot()})();
 })();
