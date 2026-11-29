@@ -1,0 +1,59 @@
+{
+  "files": {
+    "kestrel": {
+      "bytes": 3423060,
+      "triangles": 123809,
+      "clear": 157978,
+      "opaque": 68120,
+      "width": 640,
+      "height": 360,
+      "file": "kestrel.webp",
+      "size": 26088,
+      "sha256": "4b010425522fc0837c9717b1e71dfbbd7d640e9a8f794e5517df04473316b4c0"
+    },
+    "blade": {
+      "bytes": 1936408,
+      "triangles": 53060,
+      "clear": 157517,
+      "opaque": 71616,
+      "width": 640,
+      "height": 360,
+      "file": "blade.webp",
+      "size": 13610,
+      "sha256": "557cc01d7ba102ec3945f733fb002a8835523be1ecef055793ed7ab58cc34528"
+    },
+    "copper": {
+      "bytes": 2560928,
+      "triangles": 174932,
+      "clear": 183048,
+      "opaque": 45796,
+      "width": 640,
+      "height": 360,
+      "file": "copper.webp",
+      "size": 21774,
+      "sha256": "5e617d67d3ea5a2559e8f641e3bc5868428b42da078fd05c2d180017725be53a"
+    },
+    "spirit": {
+      "bytes": 1521275,
+      "triangles": 166092,
+      "clear": 201309,
+      "opaque": 28195,
+      "width": 640,
+      "height": 360,
+      "file": "spirit.webp",
+      "size": 8492,
+      "sha256": "823d3a201d662f41e28871e3ac82991579198644092c396889c2285c31c6683c"
+    },
+    "delorean": {
+      "bytes": 25813760,
+      "triangles": 476032,
+      "clear": 123998,
+      "opaque": 104899,
+      "width": 640,
+      "height": 360,
+      "file": "delorean.webp",
+      "size": 34768,
+      "sha256": "a379bc01900149d382588738dd7699ecb7b26adbd1c6881d0aa913e69c0906b4"
+    }
+  }
+}
