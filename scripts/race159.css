@@ -1,0 +1,16 @@
+/* One final race layout; explicit corner ownership. */
+html body.rl-play #rlGameTop#rlGameTop#rlGameTop,html body.rl-play #rlFlowModule#rlFlowModule#rlFlowModule,html body.rl-play #rlFlowModule :is(.rl-flow-top,.rl-flow-body,.rl-flow-action,.rl-flow-help){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important;text-shadow:0 1px 3px #000,0 2px 6px #000!important}
+html body.rl-play #rlGameTop#rlGameTop#rlGameTop::before,html body.rl-play #rlGameTop#rlGameTop#rlGameTop::after,html body.rl-play #rlFlowModule#rlFlowModule#rlFlowModule::before,html body.rl-play #rlFlowModule#rlFlowModule#rlFlowModule::after{content:none!important;display:none!important}
+html body.rl-play #rlGameTop#rlGameTop#rlGameTop{position:fixed!important;left:clamp(10px,2vw,28px)!important;top:clamp(10px,2vh,22px)!important;right:auto!important;bottom:auto!important;padding:0!important;max-width:35vw!important;transform:none!important}
+html body.rl-play #rlGameTop b{font-size:clamp(19px,2vw,30px)!important;color:#fff!important}
+html body.rl-play #rlFlowModule#rlFlowModule#rlFlowModule{position:fixed!important;right:clamp(10px,2vw,28px)!important;bottom:clamp(10px,2vh,24px)!important;left:auto!important;top:auto!important;transform:none!important;padding:0!important;max-width:min(215px,27vw)!important}
+html body.rl-play #maphud#maphud#maphud{position:fixed!important;right:clamp(10px,2vw,28px)!important;top:clamp(54px,8vh,78px)!important;left:auto!important;bottom:auto!important;transform:none!important;max-width:clamp(105px,13vw,175px)!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+html body.rl-play #maphud canvas{max-width:100%!important;height:auto!important;aspect-ratio:1}
+html body.rl-play #rlSpeedBox#rlSpeedBox#rlSpeedBox{position:fixed!important;left:clamp(10px,2vw,28px)!important;bottom:clamp(10px,2vh,24px)!important;right:auto!important;top:auto!important;transform:none!important;transform-origin:bottom left!important;display:flex!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.rl-play.rl-cockpit #rlSpeedBox#rlSpeedBox#rlSpeedBox{width:clamp(95px,12vw,150px)!important}
+#rlScreens #rl45ModelTrack{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:auto!important;touch-action:pan-y!important;scroll-snap-type:none!important;scroll-behavior:auto!important;min-height:0!important;max-height:clamp(130px,51dvh,560px)!important;overscroll-behavior:contain!important}
+#rlScreens #rl45ModelTrack::-webkit-scrollbar{display:block!important;width:8px!important}
+#rlScreens #rl45ModelTrack::-webkit-scrollbar-thumb{background:#78808b;border-radius:4px}
+#rlScreens #rl45ModelTrack .v111-model-card{flex-shrink:0!important;min-height:72px!important}
+#rlScreens .v111-fleet-list,#rlScreens .v111-vertical-nav{min-height:0!important}
+@media(max-height:560px){html body.rl-play #rlSpeedBox#rlSpeedBox#rlSpeedBox{width:120px!important}html body.rl-play #maphud#maphud#maphud{max-width:108px!important;top:50px!important}html body.rl-play #rlFlowModule#rlFlowModule#rlFlowModule{max-width:155px!important}}
