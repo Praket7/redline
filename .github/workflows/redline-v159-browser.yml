@@ -1,4 +1,4 @@
-name: REDLINE v162 native FPV, independent hangar and all-map verification
+name: REDLINE v163 Copper Wraith portal and regression
 on:
   pull_request:
     branches: [frontend-v158-flight]
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v162-${{ matrix.suite }}
+          name: v163-${{ matrix.suite }}
           path: |
             v159-*.png
             v161-*.png
@@ -50,3 +50,6 @@ jobs:
             v162-*.png
             v162-*.json
             v161-videos/*.webm
+            v163-*.png
+            v163-*.json
+            v163-videos/*.webm
