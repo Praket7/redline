@@ -28,7 +28,7 @@ function draw(now){if(done)return;let t=Math.max(0,Math.min(2.45,(now-start)/100
  ctx.lineJoin='round';for(const f of sorted){ctx.beginPath();f.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle='#17212b';ctx.lineWidth=.7*d;ctx.stroke();}
  if(t>=1.65&&t<2.10){const q=(t-1.65)/.45,from=transform([0,-.37,.76]),target=[w*.5,h*.5],r=Math.max(2,Math.min(w,h)*(.008+q*q*.12));const x=from[0]+(target[0]-from[0])*q,y=from[1]+(target[1]-from[1])*q;const laser=ctx.createRadialGradient(x,y,0,x,y,r);laser.addColorStop(0,'rgba(255,235,220,.95)');laser.addColorStop(.18,'rgba(255,78,60,.95)');laser.addColorStop(.55,'rgba(255,25,37,.60)');laser.addColorStop(1,'rgba(255,30,40,0)');ctx.fillStyle=laser;ctx.fillRect(x-r,y-r,r*2,r*2);}
  if(t>=2.03){ctx.fillStyle='rgba(0,0,0,'+ease((t-2.03)/.18)+')';ctx.fillRect(0,0,w,h);}
- status.frames++;if(t<2.45)frame=requestAnimationFrame(draw);else finish('complete');
+ status.frames++;if(t<2.45)frame=requestAnimationFrame(draw);else frame=requestAnimationFrame(()=>finish('complete'));
 }
 const key=x=>{if(x.key==='Escape'){x.preventDefault();finish('escape')}};
 function finish(reason){if(done)return;done=true;cancelAnimationFrame(frame);status.duration=performance.now()-start;status.reason=reason;status.phase='finished';e.remove();window.removeEventListener('keydown',key);window.dispatchEvent(new Event('redline:intro-finished'));}
