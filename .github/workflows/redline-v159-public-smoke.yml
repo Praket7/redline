@@ -21,8 +21,8 @@ jobs:
           BASE='https://redline-shared-authority.onrender.com'
           ORIGIN='https://redlin3.vercel.app'
           SB='https://gudzbisvhrvmduvbtcrh.supabase.co'
-          source=Path('index.html').read_text()
-          key=re.search(r"const REDLINE_ONLINE=\(\(\)=>\{\s*const URL='[^']+';\s*const KEY='([^']+)'",source).group(1)
+          source=Path('scripts/session159.js').read_text()
+          key=re.search(r"KEY='(sb_publishable_[A-Za-z0-9_-]+)'",source).group(1)
           async def rpc(s,name,args):
               async with s.post(SB+'/rest/v1/rpc/'+name,json=args,headers={'apikey':key,'Accept':'application/json'}) as r:
                   if r.status!=200: raise RuntimeError(f'{name} HTTP {r.status}')
