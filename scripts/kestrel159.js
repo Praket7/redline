@@ -5,7 +5,7 @@ const load=src=>new Promise((ok,bad)=>{const s=document.createElement('script');
 function dispose(){dead=true;cancelAnimationFrame(frame);observer?.disconnect();if(scene)scene.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])if(m){for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose();}});renderer?.dispose();}
 addEventListener('pagehide',dispose,{once:true});
 (async()=>{try{
- await load('./three159.js');await load('./glb159.js');if(dead)return;
+ if(document.getElementById('rl159Intro')){for(const src of ['./three159.js','./glb159.js']){const link=document.createElement('link');link.rel='preload';link.as='script';link.href=src;document.head.append(link);}await new Promise(resolve=>addEventListener('redline:intro-finished',resolve,{once:true}));}await load('./three159.js');await load('./glb159.js');if(dead)return;
  const T=window.THREE;if(!T)throw Error('Renderer unavailable');
  renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
  scene=new T.Scene();scene.background=new T.Color(0x111821);scene.fog=new T.FogExp2(0x101720,.028);
