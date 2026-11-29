@@ -5,7 +5,9 @@ fs.mkdirSync(media,{recursive:true});fs.mkdirSync(frames,{recursive:true});
 function patch(file,a,b){const p=path.join(out,file),s=fs.readFileSync(p,'utf8');assert.equal(s.split(a).length-1,1,a);fs.writeFileSync(p,s.replace(a,b));}
 function cmd(command,args){const r=spawnSync(command,args,{stdio:'inherit'});assert.equal(r.status,0,command);}
 async function capture(p,dir,count,draw){fs.mkdirSync(dir,{recursive:true});for(let i=0;i<count;i++){await draw(i);await p.screenshot({path:path.join(dir,String(i).padStart(4,'0')+'.png'),animations:'disabled',timeout:90000});if(i%24===0)console.log('BAKE_FRAME',dir,i,count);}}
+function webm(){const crypto=require('crypto'),m=JSON.parse(fs.readFileSync(path.join(media,'manifest.json'),'utf8'));for(const name of ['fighter','kestrel']){cmd('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',path.join(media,name+'.mp4'),'-an','-c:v','libvpx-vp9','-b:v','0','-crf','31','-deadline','good','-cpu-used','3','-row-mt','1',path.join(media,name+'.webm')]);const bytes=fs.readFileSync(path.join(media,name+'.webm'));m.files[name+'.webm']={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}fs.writeFileSync(path.join(media,'manifest.json'),JSON.stringify(m,null,2));console.log('V164_WEBM_PASS',JSON.stringify(m.files));}
 (async()=>{
+ if(fs.existsSync(path.join(media,'manifest.json'))){webm();return;}
  // This offline-only hook invokes the exact game-art model and existing intro choreography.
  patch('intro159.js',"buffer('kestrel').catch(()=>{});sceneStart=performance.now();raf=requestAnimationFrame(animate);","clearTimeout(watchdog);renderer.setPixelRatio(1);resize();window.REDLINE_BAKE164={model:status.model,draw(t){if(t<1.6){pose(Math.min(1,t/.76),Math.max(0,(t-.76)/.84));g.clearRect(0,0,w,h);}else if(t<2.08){pose(1,1);drawLaser(t);}else{veil.style.opacity='1';g.clearRect(0,0,w,h);} }};");
  // Disable text overlays in the baked video; UI buttons and branding remain real HTML in production.
@@ -28,6 +30,6 @@ async function capture(p,dir,count,draw){fs.mkdirSync(dir,{recursive:true});for(
  cmd('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',path.join(dir,key==='fighter'?'0025.png':'0000.png'),'-frames:v','1','-q:v','4',path.join(media,name+'.jpg')]);
  }
  const crypto=require('crypto'),files={};for(const file of ['fighter.mp4','kestrel.mp4','fighter.jpg','kestrel.jpg']){const bytes=fs.readFileSync(path.join(media,file));files[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}
- const report={fps:24,width:768,height:432,fighterFrames:54,kestrelFrames:144,model,hangar,files};fs.writeFileSync(path.join(media,'manifest.json'),JSON.stringify(report,null,2));assert(files['fighter.mp4'].bytes<600000);assert(files['kestrel.mp4'].bytes<1100000);console.log('V164_MEDIA_BAKE_PASS',JSON.stringify(report));
+ const report={fps:24,width:768,height:432,fighterFrames:54,kestrelFrames:144,model,hangar,files};fs.writeFileSync(path.join(media,'manifest.json'),JSON.stringify(report,null,2));assert(files['fighter.mp4'].bytes<600000);assert(files['kestrel.mp4'].bytes<1100000);console.log('V164_MEDIA_BAKE_PASS',JSON.stringify(report));webm();
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
