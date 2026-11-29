@@ -1,0 +1,17 @@
+name: REDLINE v159 authority compatibility
+on:
+  push:
+    branches: [authority-v159-release]
+  pull_request:
+    branches: [v147-render-authority]
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: docker build --progress=plain -t redline-authority-v159 releases/shared-world-v147/authority
