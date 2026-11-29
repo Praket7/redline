@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [shell, native-fpv, grand, raven, iron, frost]
+        suite: [shell, cinematic, native-fpv, grand, raven, iron, frost]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,9 +30,10 @@ jobs:
           python3 -m http.server 8765 --directory dist159 >/tmp/redline159-http.log 2>&1 &
           python3 -m http.server 8766 --directory dist158 >/tmp/redline158-http.log 2>&1 &
           if [ "$SUITE" = shell ]; then
-            node scripts/browser161-cinematic.cjs
-            node scripts/shell159-test.cjs
             node scripts/browser162-shell.cjs
+            node scripts/shell159-test.cjs
+          elif [ "$SUITE" = cinematic ]; then
+            node scripts/browser161-cinematic.cjs
           elif [ "$SUITE" = native-fpv ]; then
             node scripts/browser162-fpv.cjs
           else
