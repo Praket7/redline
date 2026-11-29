@@ -3,7 +3,7 @@ const internal=()=>{try{const flag=sessionStorage.getItem('redline159.internal')
 const skip=internal()||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const status={phase:skip?'skipped':'entry',frames:0,events:[],duration:0,reason:skip?'internal-or-reduced-motion':null};window.REDLINE_INTRO161=()=>({...status,events:status.events.slice()});if(skip)return;
 const e=document.createElement('div');e.id='rl159Intro';e.setAttribute('aria-label','REDLINE startup cinematic');e.innerHTML='<canvas aria-hidden="true"></canvas><span class="intro-brand">RED<span>LINE</span></span><span class="intro-caption">FLIGHT SYSTEMS</span><button type="button">Skip intro</button>';document.body.append(e);
-const c=e.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false}),button=e.querySelector('button');let frame,done=false,start=performance.now(),w=0,h=0;
+const c=e.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false}),button=e.querySelector('button');let frame,done=false,start=performance.now(),w=0,h=0,phaseIndex=-1;const phases=['entry','aim','shot','blackout'],centers=[.48,1.22,1.89,2.26];
 const faces=[],v=(x,y,z)=>[x,y,z];
 function polygon(points,color){faces.push({points,color});}
 function box(cx,cy,cz,x,y,z,colors){const p=[v(cx-x,cy-y,cz-z),v(cx+x,cy-y,cz-z),v(cx+x,cy+y,cz-z),v(cx-x,cy+y,cz-z),v(cx-x,cy-y,cz+z),v(cx+x,cy-y,cz+z),v(cx+x,cy+y,cz+z),v(cx-x,cy+y,cz+z)];for(const [i,a] of [[0,[0,1,2,3]],[1,[4,7,6,5]],[2,[0,4,5,1]],[3,[3,2,6,7]],[4,[0,3,7,4]],[5,[1,5,6,2]]])polygon(a.map(k=>p[k]),colors[i%colors.length]);}
@@ -18,7 +18,7 @@ for(const side of [-1,1]){
 const stars=Array.from({length:90},(_,i)=>({x:((i*199+37)%997)/997,y:((i*137+91)%991)/991,a:.15+(i%7)*.065,r:i%13===0?1.5:.7}));
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function phase(t){return t<.90?'entry':t<1.65?'aim':t<2.10?'shot':'blackout'}
-function draw(now){if(done)return;const t=Math.min(2.45,(now-start)/1000);status.duration=t*1000;const p=phase(t);if(status.phase!==p||!status.events.length){status.phase=p;status.events.push({phase:p,ms:Math.round(t*1000)});e.dataset.phase=p;}
+function draw(now){if(done)return;let t=Math.max(0,Math.min(2.45,(now-start)/1000));let next=phases.indexOf(phase(t));if(next>phaseIndex+1){next=phaseIndex+1;t=centers[next];}phaseIndex=Math.max(phaseIndex,next);status.duration=t*1000;const p=phase(t);if(status.phase!==p||!status.events.length){status.phase=p;status.events.push({phase:p,ms:Math.round(t*1000)});e.dataset.phase=p;}
  const d=Math.min(devicePixelRatio,1.25),ww=Math.max(1,Math.round(innerWidth*d)),hh=Math.max(1,Math.round(innerHeight*d));if(w!==ww||h!==hh){w=c.width=ww;h=c.height=hh;}
  const bg=ctx.createRadialGradient(w*.52,h*.42,0,w*.52,h*.42,Math.max(w,h)*.7);bg.addColorStop(0,'#22323f');bg.addColorStop(.48,'#101820');bg.addColorStop(1,'#030507');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  for(const s of stars){ctx.fillStyle='rgba(182,205,226,'+s.a+')';ctx.fillRect(s.x*w,s.y*h,s.r*d,s.r*d);}
@@ -32,5 +32,5 @@ function draw(now){if(done)return;const t=Math.min(2.45,(now-start)/1000);status
 }
 const key=x=>{if(x.key==='Escape'){x.preventDefault();finish('escape')}};
 function finish(reason){if(done)return;done=true;cancelAnimationFrame(frame);status.duration=performance.now()-start;status.reason=reason;status.phase='finished';e.remove();window.removeEventListener('keydown',key);window.dispatchEvent(new Event('redline:intro-finished'));}
-button.addEventListener('click',()=>finish('skip'));window.addEventListener('keydown',key);frame=requestAnimationFrame(draw);setTimeout(()=>finish('watchdog'),2900);
+button.addEventListener('click',()=>finish('skip'));window.addEventListener('keydown',key);frame=requestAnimationFrame(draw);setTimeout(()=>finish('watchdog'),3600);
 })();
