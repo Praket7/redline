@@ -1,5 +1,5 @@
 // Injected into the existing multiplayer closure. No legacy ranking writes.
-let rank170Profile=null,rank170State='Checking competitive availability…',rank170Epoch=0,rank170Busy=false;
+let rank170Profile=null,rank170State='Checking competitive availability…',rank170Epoch=0,rank170Busy=false,rank170Flight=null;
 const ranked170=()=>cred?.ranked170===true;
 function rankPanel(){
  const signed=window.REDLINE_SESSION159?.snapshot().authenticated,p=rank170Profile?.profile||{rating:1000,matches:0,wins:0};
@@ -13,7 +13,7 @@ async function refreshRank170(){
  catch(e){rank170Profile=null;rank170State='Ranked service unavailable. Retry from this page.';}paintRank170();
 }
 function rank170Secret(){let k=sessionStorage.getItem('redline170.queue');if(!/^[a-f0-9]{48}$/.test(k||'')){k=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('redline170.queue',k);}return k;}
-async function cancelRank170(){rank170Epoch++;rank170Busy=false;rankBusy=false;try{await rpc('redline_rank170_cancel',{});sessionStorage.removeItem('redline170.queue');rank170State='Queue cancelled.';}catch(e){rank170State=e.message;}paintRank170();}
+async function cancelRank170(){const epoch=++rank170Epoch;rank170Busy=rankBusy=true;try{await rank170Flight?.catch(()=>{});await rpc('redline_rank170_cancel',{});sessionStorage.removeItem('redline170.queue');rank170State='Queue cancelled.';}catch(e){rank170State=e.message;}finally{if(epoch===rank170Epoch){rank170Busy=rankBusy=false;paintRank170();}}}
 async function rankQueue(){
  if(rankBusy||partyBusy||rank170Busy)return;if(!window.REDLINE_SESSION159?.snapshot().authenticated){showError('Verify your email and sign in to compete.');return;}
  rank170Busy=rankBusy=true;const attempt=++rank170Epoch;const name=(document.getElementById('rlOnlineName')?.value||'PILOT').trim().slice(0,18)||'PILOT';
@@ -21,11 +21,11 @@ async function rankQueue(){
   const stat=await rpc('redline_rank170_status',{});if(!stat.enabled)throw Error('Ranked matchmaking is awaiting release verification.');
   rank170State='Connecting to ranked race server…';paintRank170();if(!await SHARED.ensureAuthority('grand')||!window.REDLINE_RANK170_AUTHORITY)throw Error('Ranked authority is not ready. Try again shortly.');
   if(attempt!==rank170Epoch)return;
-  if(cred){if(ranked170()&&room?.stage==='lobby'){redlineUI.go('lobby');return;}await leave(true);}
+  if(cred){if(ranked170()&&room?.stage==='lobby'){redlineUI.go('lobby');return;}if(ranked170()&&SHARED.racing)throw Error('Complete the active race before queuing again.');await leave(true);}
   if(attempt!==rank170Epoch)return;
   const key=rank170Secret();rank170State='Searching for a pilot near your rating…';paintRank170();
   while(attempt===rank170Epoch&&redlineUI.current==='multiplayer'){
-   const d=await rpc('redline_rank170_queue',{p_name:name,p_secret:key});if(attempt!==rank170Epoch)return;
+   const pending=rpc('redline_rank170_queue',{p_name:name,p_secret:key});rank170Flight=pending;let d;try{d=await pending;}finally{if(rank170Flight===pending)rank170Flight=null;}if(attempt!==rank170Epoch)return;
    if(d.state==='matched'){
     if(d.ranked170!==true||d.room?.course!=='grand'||!d.id)throw Error('Invalid ranked room metadata');
     remember({...d,secret:key});redlineUI.config.model='kestrel';redlineUI.config.course='grand';redlineUI.config.handlingMode='sport';localStorage.setItem('redline_v16_options',JSON.stringify(redlineUI.config));redlineSyncAirframe();
