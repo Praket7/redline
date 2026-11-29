@@ -90,7 +90,13 @@ write('delorean_runtime.js',d);
 let c=read('flight158.css');c=c.slice(0,c.indexOf('/* Higher specificity'));
 c=c.replaceAll('body.rl-play:not(.rl-cockpit)','body.rl-play.rl-play').replaceAll('top-right','bottom-left').replace('left:auto!important;right:clamp(12px,2vw,32px)!important;top:clamp(58px,8vh,80px)!important;bottom:auto!important','left:clamp(12px,2vw,32px)!important;right:auto!important;top:auto!important;bottom:clamp(12px,2vh,24px)!important').replace('top:56px!important;right:10px!important','top:auto!important;bottom:10px!important;left:10px!important;right:auto!important').replace('#rl68Telemetry,#rlSpeedBox','#rl68Telemetry').replace('background:#08090bdc;padding:3px 13px;','background:transparent;padding:3px 13px;').replace('background:#0c0d10ad;','background:transparent;');
 c+='\n'+fs.readFileSync(path.join(__dirname,'race159.css'),'utf8');write('flight158.css',c);
-let perf=read('performance.js');perf=replace(perf,'p95Ms:count?a[Math.floor((count-1)*.95)]:null,slowFrames','p95Ms:count?a[Math.floor((count-1)*.95)]:null,p99Ms:count?a[Math.floor((count-1)*.99)]:null,slowFrames');write('performance.js',perf);
+let perf=read('performance.js');perf=replace(perf,'p95Ms:count?a[Math.floor((count-1)*.95)]:null,slowFrames','p95Ms:count?a[Math.floor((count-1)*.95)]:null,p99Ms:count?a[Math.floor((count-1)*.99)]:null,slowFrames');// Faster downward quality response; gradual recovery avoids render-target thrashing.
+perf=replace(perf,'if(bad>=12&&now-lastChange>=850)','if(bad>=5&&now-lastChange>=450)');
+perf=replace(perf,'ratio=Math.max(.50,ratio*.84)','ratio=Math.max(.50,ratio*.82)');
+perf=replace(perf,'good>=180&&now-lastChange>=3500','good>=240&&now-lastChange>=5000');
+perf=replace(perf,"shadowMs:110,mirrorMs:165,radarMs:66","shadowMs:150,mirrorMs:200,radarMs:66");
+perf=replace(perf,"shadowMs:220,mirrorMs:250,radarMs:100","shadowMs:300,mirrorMs:330,radarMs:100");
+write('performance.js',perf);
 write('metrics159.js',fs.readFileSync(path.join(__dirname,'metrics159.js'),'utf8'));
 write('FROST_VEIN_RELEASE.txt','REDLINE v160 speed and performance candidate. Network release 156, physics revision 153. Not approved for production until HANDOFF acceptance gates pass.\n');
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){if(!m[1].includes('src=')&&!m[1].includes('application/json')&&!m[1].includes('type="module"')&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i});}
