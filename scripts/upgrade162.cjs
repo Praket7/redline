@@ -17,7 +17,7 @@ module.exports=function(out){
  edit("let v115MenuScreen=null;","window.REDLINE_COUNT162={until:0,active:false};let v115MenuScreen=null;");
  edit("const stepResult=redlineSimulateFrame(rawDt);","if(mode==='count'&&!window.REDLINE_COUNT162.active){window.REDLINE_COUNT162.active=true;window.REDLINE_COUNT162.until=performance.now()+Math.max(0,cd)*1000;}else if(mode!=='count'){window.REDLINE_COUNT162.active=false;}const stepResult=redlineSimulateFrame(rawDt);");
  // Explicitly distinguish map-ready from first visible gameplay; no duplicated boot curtain.
- edit("document.getElementById('rlBootCurtain')?.classList.add('rl-boot-done');","document.getElementById('rlBootCurtain')?.classList.add('rl-boot-done');document.body.dataset.rl162Boot='ready';");
+ edit("window.REDLINE_BOOT_PHASE='game-ready';document.getElementById('rlBootCurtain')?.classList.add('rl-boot-done');","window.REDLINE_BOOT_PHASE='game-ready';document.getElementById('rlBootCurtain')?.classList.add('rl-boot-done');document.body.dataset.rl162Boot='ready';");
  edit("current=screen;window.REDLINE_METRICS159","current=screen;document.body.dataset.rl162Screen=screen;window.REDLINE_METRICS159");
  // Canonical actual FPV transitions, including initial persisted camera mode.
  edit("const id=live?redlineActiveAirframe():null;","const id=live?redlineActiveAirframe():null;document.body.classList.toggle('rl-cockpit',!!live);document.body.dataset.rl162Fpv=id||'';");
