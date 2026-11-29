@@ -29,7 +29,33 @@ h('<script src="./performance.js"></script>','<script src="./performance.js"></s
 h("current=screen;\n  if(screen!==","current=screen;window.REDLINE_METRICS159?.transition(screen,config.course,config.model);\n  if(screen!==");
 h('<script src="./metrics159.js"></script>','<script src="./metrics159.js"></script><link rel="stylesheet" href="./intro159.css"><script src="./intro159.js" defer></script>');
 h('deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);','deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);window.REDLINE_CABIN_RENDER159=Object.freeze({distance:cam.position.distanceTo(deloreanGameRig.anchor.getWorldPosition(new THREE.Vector3())),quaternionError:cam.quaternion.angleTo(deloreanGameRig.anchor.getWorldQuaternion(new THREE.Quaternion())),eye:deloreanGameRig.anchor.position.toArray(),near:cam.near,frame:performance.now()});');
-write('index.html',html);
+
+// v159 shell is independent of the maps; the exact v158 engine is kept in game.html.
+h('<head><script src="./authority-config.js">','<head><script src="./session159.js"></script><script src="./authority-config.js">');
+h("function readyUp(){ready=true;","function readyUp(){if(!window.REDLINE_SESSION159?.snapshot().authenticated&&!window.REDLINE_SESSION159?.snapshot().guest){if(!window.rl159ReadyPending){window.rl159ReadyPending=true;window.REDLINE_SESSION159.ready.then(s=>{if(s.authenticated||s.guest)readyUp();else location.replace('./'+location.search);});}return;}ready=true;");
+h("document.body.classList.add('rl-menu');show('landing');REDLINE_ONLINE.resume()","document.body.classList.add('rl-menu');const target159=sessionStorage.getItem('redline159.target');sessionStorage.removeItem('redline159.target');show(window.REDLINE_SESSION159.snapshot().guest?'multiplayer':(['solo','course','daily','academy','settings','records','multiplayer'].includes(target159)?target159:'landing'));REDLINE_ONLINE.resume()");
+h("function show(screen){if(current===","function show(screen){if(window.REDLINE_SESSION159?.snapshot().guest&&!['multiplayer','lobby','spectate','settings','controls','results','loading'].includes(screen)&&!(screen==='race'&&REDLINE_ONLINE.isRacing))screen='multiplayer';if(current===");
+h("function launch(){if(!ready)","function launch(){if(window.REDLINE_SESSION159?.snapshot().guest&&!REDLINE_ONLINE.isRacing){go('multiplayer');return;}if(!ready)");
+h("id:credentials.id,secret:credentials.secret,model,name,token,physicsRevision:153,release:156","id:credentials.id,secret:credentials.secret,model,name,token,physicsRevision:153,release:156,...(window.REDLINE_SESSION159?.token()?{accessToken:window.REDLINE_SESSION159.token()}:{})");
+h("{...options,body:JSON.stringify(args),signal:ctl.signal}","{...options,headers:{...options.headers,...(window.REDLINE_SESSION159?.token()?{Authorization:'Bearer '+window.REDLINE_SESSION159.token()}:{})},body:JSON.stringify(args),signal:ctl.signal}");
+h("const nav=[['home','Play'","const nav=window.REDLINE_SESSION159?.snapshot().guest?[['mp','Multiplayer',['multiplayer','lobby','spectate']]]:[['home','Play'");
+h('<script src="./intro159.js" defer></script>','');
+write('game.html',html);
+for(const n of ['session159.js','shell159.css','shell159.js','kestrel159.js'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
+write('index.html',fs.readFileSync(path.join(__dirname,'shell159.html'),'utf8'));
+// Ensure exact deferred aircraft assets are packaged, rather than failing at runtime.
+for(const p of ['scripts/19c_copper_wraith_glb.js','scripts/19e_spirit_nocturne_glb.js']){assert(fs.existsSync(path.join(root,p)),p);fs.mkdirSync(path.dirname(path.join(out,p)),{recursive:true});fs.copyFileSync(path.join(root,p),path.join(out,p));}
+// Extract original model and renderer from exact source, no replacement asset.
+const three=html.match(/<script data-redline-three="r187">([\s\S]*?)<\/script>/);
+assert(three,'Three renderer missing');write('three159.js',three[1]);
+const decStart=html.indexOf('/* V124: lossless binary transport'),decEnd=html.indexOf('})(globalThis);',decStart);
+assert(decStart>=0&&decEnd>decStart);const ctx={};vm.runInNewContext(html.slice(decStart,decEnd+'})(globalThis);'.length),ctx);
+const packed=html.match(/const GLB_B64=("[^"]+");/);assert(packed,'Kestrel source missing');
+let glb=Buffer.from(ctx.REDLINE_V124_ASSETS.decode(JSON.parse(packed[1])));if(glb.readUInt16LE(0)===0x8b1f)glb=require('node:zlib').gunzipSync(glb);assert.equal(glb.readUInt32LE(0),0x46546c67);assert.equal(glb.readUInt32LE(8),glb.length);
+fs.mkdirSync(path.join(out,'assets/vehicles'),{recursive:true});fs.writeFileSync(path.join(out,'assets/vehicles/kestrel159.glb'),glb);
+const parseStart=html.indexOf('async function parseGLB(T, url) {'),parseEnd=html.indexOf('\n}',parseStart);assert(parseStart>=0&&parseEnd>parseStart);write('glb159.js',html.slice(parseStart,parseEnd+2)+'\nwindow.parseGLB159=parseGLB;');
+for(const n of ['session159.js','shell159.js','kestrel159.js','glb159.js'])new vm.Script(read(n),{filename:n});
+
 for(const n of ['intro159.js','intro159.css'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
 let d=read('delorean_runtime.js');
 d=replace(d,"anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32)","anchor.name='DMC12_CENTER_EYE';anchor.position.set(0,1.38,.32)");
