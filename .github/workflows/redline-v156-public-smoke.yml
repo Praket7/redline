@@ -1,4 +1,4 @@
-name: REDLINE v156 authenticated public smoke
+name: REDLINE v159 authority public smoke
 on:
   push:
     branches: [v147-render-authority]
@@ -43,7 +43,7 @@ jobs:
                           d=await r.json()
                           assert d['ok'] and d['authenticated'] and len(d['maps'])==3
                           assert r.headers.get('Access-Control-Allow-Origin')==ORIGIN
-                          if endpoint=='health153': assert d['release']==156 and d['bots'] and d['formats'] and d['destructibleHazards']
+                          if endpoint=='health153': assert d['release']==156 and d['bots'] and d['formats'] and d['destructibleHazards'] and d['accountBindings']
                   for course,fmt,total in [('grand','entry',4),('iron','dock',7),('frost','ascent',9)]:
                       cs=[];ws=[]
                       try:
@@ -58,6 +58,7 @@ jobs:
                               return w,await recv(w,'joined')
                           x,j=await join(cs[0]);y,k=await join(cs[1])
                           assert j['world']==k['world'] and j['host'] and not k['host']
+                          assert j.get('accountBound') is False and k.get('accountBound') is False
                           for c in cs:await rpc(s,'redline_set_ready',{**c,'p_ready':True})
                           await y.send_json({'op':'start','format':fmt,'bots':1})
                           await recv(y,'error')
