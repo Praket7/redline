@@ -28,6 +28,7 @@ h("window.REDLINE_UI_RELEASE=\"v136-iron-tide-flow\";","window.REDLINE_UI_RELEAS
 h('<script src="./performance.js"></script>','<script src="./performance.js"></script><script src="./metrics159.js"></script>');
 h("current=screen;\n  if(screen!==","current=screen;window.REDLINE_METRICS159?.transition(screen,config.course,config.model);\n  if(screen!==");
 h('<script src="./metrics159.js"></script>','<script src="./metrics159.js"></script><link rel="stylesheet" href="./intro159.css"><script src="./intro159.js" defer></script>');
+h('deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);','deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);window.REDLINE_CABIN_RENDER159=Object.freeze({distance:cam.position.distanceTo(deloreanGameRig.anchor.getWorldPosition(new THREE.Vector3())),quaternionError:cam.quaternion.angleTo(deloreanGameRig.anchor.getWorldQuaternion(new THREE.Quaternion())),eye:deloreanGameRig.anchor.position.toArray(),near:cam.near,frame:performance.now()});');
 write('index.html',html);
 for(const n of ['intro159.js','intro159.css'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
 let d=read('delorean_runtime.js');
