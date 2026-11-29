@@ -30,6 +30,29 @@ module.exports=function(out){
  // Keep the existing engine hangar for legacy direct targets and race transition compatibility.
  edit("window.REDLINE_RELEASE='v161-hangar-streaming-candidate';","window.REDLINE_RELEASE='v162-streamlined-candidate';",2);
  edit('window.REDLINE_UI_RELEASE="v161-hangar-streaming-candidate";','window.REDLINE_UI_RELEASE="v162-streamlined-candidate";');
+ // Lossless extraction of original packed cockpit art, route thumbnails and materials.
+ const crypto=require('node:crypto'),initialSize=Buffer.byteLength(h);let extracted=0;
+ fs.mkdirSync(path.join(out,'assets/ui162'),{recursive:true});
+ h=h.replace(/REDLINE_V124_ASSETS\.image\(("(?:image\/webp|image\/jpeg)"),("[^"\n]+")\)/g,(_all,mime,encoded)=>{
+  const b=Buffer.from(ctx.REDLINE_V124_ASSETS.decode(JSON.parse(encoded))),type=JSON.parse(mime);
+  assert(type==='image/webp'?b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP':b[0]===255&&b[1]===216,'Invalid original packed image');
+  const file=crypto.createHash('sha256').update(b).digest('hex').slice(0,24)+(type==='image/webp'?'.webp':'.jpg');
+  fs.writeFileSync(path.join(out,'assets/ui162',file),b);extracted++;return JSON.stringify('./assets/ui162/'+file);
+ });
+ assert.equal(extracted,18,'Packed cockpit/menu/terrain image coverage');
+ // Use the very same binary GLBs in both the standalone hangar and race engine.
+ h=h.replace(/const GLB_B64="[^"]+";/,'');assert(!h.includes('const GLB_B64='));
+ edit("let GLB_AB=null;function v124KestrelBuffer(){return GLB_AB||(GLB_AB=REDLINE_V124_ASSETS.decode(GLB_B64).buffer);}","let GLB_AB=null;function v124KestrelBuffer(){if(!GLB_AB)GLB_AB=fetch('./assets/vehicles/kestrel159.glb').then(r=>{if(!r.ok)throw Error('Kestrel GLB HTTP '+r.status);return r.arrayBuffer();}).catch(e=>{GLB_AB=null;throw e;});return GLB_AB;}");
+ h=h.replace(/const REDLINE_BLADE_B64="[^"]+";/,'');assert(!h.includes('const REDLINE_BLADE_B64='));
+ edit(" REDLINE_BLADE_AB=REDLINE_V124_ASSETS.decode(REDLINE_BLADE_B64).buffer;return REDLINE_BLADE_AB;"," REDLINE_BLADE_AB=fetch('./assets/vehicles/blade162.glb').then(r=>{if(!r.ok)throw Error('Blade GLB HTTP '+r.status);return r.arrayBuffer();}).catch(e=>{REDLINE_BLADE_AB=null;throw e;});return REDLINE_BLADE_AB;");
+ edit("let buffer = url;","let buffer = await url;");
+ edit(" parseGLB(THREE,v124KestrelBuffer()).then(KM=>"," window.REDLINE_KESTREL_PROMISE162=parseGLB(THREE,v124KestrelBuffer()).then(KM=>");
+ edit("const model=config.model;\n   if(model==='blade'","const model=config.model;\n   if(model==='kestrel'){await window.REDLINE_KESTREL_PROMISE162;if(!kestrelGameArt)throw Error('Kestrel model unavailable');}\n   if(model==='blade'");
+ // Iron and Frost do not use the canyon PBR textures.
+ edit("for(const k of Object.keys(REDLINE_PBR_DATA)){","for(const k of (IRON?[]:Object.keys(REDLINE_PBR_DATA))){");
+ // Single blocking loading surface, including manual race preparation.
+ edit("current=screen;document.body.dataset.rl162Screen=screen;","current=screen;document.body.dataset.rl162Screen=screen;if(screen==='loading'){const progress=document.getElementById('rl161BootProgress');if(progress)progress.textContent='Preparing selected race and aircraft…';}");
+ const after=Buffer.byteLength(h);assert(after<initialSize*.5,'Expected major reduction in HTML parse payload');console.log('V162_ASSET_SPLIT_PASS',JSON.stringify({extracted,originalHTML:initialSize,newHTML:after,bytesRemoved:initialSize-after}));
  write('game.html',h);
  // Mirrors: only publish a live texture after its first completed render; update each feed round-robin.
  let m=read('delorean_mirrors.js');
@@ -61,7 +84,7 @@ module.exports=function(out){
  f=rep(f,"function update(cam,dt){time+=","function update(cam,dt){if(window.REDLINE_SOFTWARE161&&performance.now()-lastCull>180){lastCull=performance.now();const eye=cam.position.clone().divideScalar(SCALE);let visible=0;for(const mesh of root.children){const c=mesh.userData.frostCenter,r=mesh.userData.frostRadius;if(!c)continue;mesh.visible=eye.distanceTo(c.clone().add(mesh.position))<Math.max(380,r+480)||mesh.name==='horizon';if(mesh.visible)visible++;}stats.visibleMeshes=visible;}time+=");
  write('assets/frost/runtime.js',f);
  // Source-specific native cockpit instruments must win over the external analog chase gauge.
- let css=read('flight158.css');css+="\nhtml body.rl-play.rl-cockpit[data-rl162-fpv]:not([data-rl162-fpv=\"\"]) #rlSpeedBox#rlSpeedBox#rlSpeedBox#rlSpeedBox,html body.rl-play.rl-cockpit[data-rl162-fpv]:not([data-rl162-fpv=\"\"]) :is(#rl68Telemetry,#rl61CockpitReadout,#rlFpTelemetry){display:none!important}body[data-rl162-boot=ready] #rlBootCurtain{display:none!important}body:not([data-rl162-screen=loading]) .v111-load-mark{display:none!important}\n";write('flight158.css',css);
+ let css=read('flight158.css');css+="\nhtml body.rl-play.rl-cockpit[data-rl162-fpv]:not([data-rl162-fpv=\"\"]) #rlSpeedBox#rlSpeedBox#rlSpeedBox#rlSpeedBox,html body.rl-play.rl-cockpit[data-rl162-fpv]:not([data-rl162-fpv=\"\"]) :is(#rl68Telemetry,#rl61CockpitReadout,#rlFpTelemetry){display:none!important}body[data-rl162-boot=ready] #rlBootCurtain{display:none!important}body:not([data-rl162-screen=loading]) .v111-load-mark{display:none!important}html body[data-rl162-screen=loading] #rlBootCurtain{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:2147483000!important}html body[data-rl162-screen=loading] #rlScreens{visibility:hidden!important}html body.rl-play #rl153HUD#rl153HUD{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;text-shadow:0 2px 4px #000,0 0 8px #000!important;top:20%!important}html body.rl-play #rl153HUD#rl153HUD::before,html body.rl-play #rl153HUD#rl153HUD::after{display:none!important;content:none!important}\n";write('flight158.css',css);
  for(const [i,m] of [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries())if(!m[1].includes('src=')&&!m[1].includes('application/json')&&!m[1].includes('type="module"')&&m[2].trim())new vm.Script(m[2],{filename:'v162-inline-'+i});
  for(const p of ['delorean_runtime.js','delorean_mirrors.js','assets/frost/runtime.js','asset162.js'])new vm.Script(read(p),{filename:p});
  console.log('V162_RUNTIME_BUILD_PASS');
