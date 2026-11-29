@@ -1,5 +1,7 @@
 name: REDLINE ranked authority candidate
 on:
+  pull_request:
+    branches: [v147-render-authority]
   push:
     branches: [authority-v159-release]
     paths:
