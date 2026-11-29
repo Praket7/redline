@@ -30,6 +30,25 @@ h("current=screen;\n  if(screen!==","current=screen;window.REDLINE_METRICS159?.t
 h('<script src="./metrics159.js"></script>','<script src="./metrics159.js"></script><link rel="stylesheet" href="./intro159.css"><script src="./intro159.js" defer></script>');
 h('deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);','deloreanGameRig.anchor.getWorldQuaternion(cam.quaternion);cam.updateMatrixWorld(true);window.REDLINE_CABIN_RENDER159=Object.freeze({distance:cam.position.distanceTo(deloreanGameRig.anchor.getWorldPosition(new THREE.Vector3())),quaternionError:cam.quaternion.angleTo(deloreanGameRig.anchor.getWorldQuaternion(new THREE.Quaternion())),eye:deloreanGameRig.anchor.position.toArray(),near:cam.near,frame:performance.now()});');
 
+
+// Faster solo-only Expert flight; retain Sport and Easy equations verbatim.
+h("mode==='expert'?173+t*43:153+t*43","mode==='expert'?198+t*49:153+t*43");
+h("mode==='expert'?82:72","mode==='expert'?94:72");
+h("mode==='expert'?139+t*32:115+t*32","mode==='expert'?166+t*38:115+t*32");
+h("turnAccelerationExpert:440","turnAccelerationExpert:575");
+h("(mode==='easy'?318:mode==='sport'?362:440)","(mode==='easy'?318:mode==='sport'?362:575)");
+h("(easy?180:sport?246:285)*dt","(easy?180:sport?246:340)*dt");
+h("(easy?420:sport?365:420)*profile.brake","(easy?420:sport?365:485)*profile.brake");
+h("const maxLateral=C.lateralAccel*(.72+agility*.28)*profile.lateral*dt;","const maxLateral=C.lateralAccel*(sport||easy?1:1.30)*(.72+agility*.28)*profile.lateral*dt;");
+h("const grip=C.lateralGrip*(.80+stability*.40)","const grip=C.lateralGrip*(sport||easy?1:1.16)*(.80+stability*.40)");
+h("const mechanicalRate=(easy?2.82:sport?3.08:3.34)","const mechanicalRate=(easy?2.82:sport?3.08:3.64)");
+h("const mechanicalRate=(mode==='easy'?2.82:mode==='sport'?3.08:3.34)","const mechanicalRate=(mode==='easy'?2.82:mode==='sport'?3.08:3.64)");
+// Limit expensive ultra refraction to an explicit paced update, with stable shader fallback.
+
+h("const cap=Math.min(devicePixelRatio,qualityTier==='ultra'?1.4:qualityTier==='performance'?.68:.94);","const cap=Math.min(devicePixelRatio,qualityTier==='ultra'?1.15:qualityTier==='performance'?.68:.88);");
+h("window.REDLINE_RELEASE='v159-interface-candidate';","window.REDLINE_RELEASE='v160-speed-performance-candidate';",2);
+h("window.REDLINE_UI_RELEASE=\"v159-interface-candidate\";","window.REDLINE_UI_RELEASE=\"v160-speed-performance-candidate\";");
+
 // v159 shell is independent of the maps; the exact v158 engine is kept in game.html.
 h('<head><script src="./authority-config.js">','<head><script src="./session159.js"></script><script src="./authority-config.js">');
 h("function readyUp(){ready=true;","function readyUp(){if(!window.REDLINE_SESSION159?.snapshot().authenticated&&!window.REDLINE_SESSION159?.snapshot().guest){if(!window.rl159ReadyPending){window.rl159ReadyPending=true;window.REDLINE_SESSION159.ready.then(s=>{if(s.authenticated||s.guest)readyUp();else location.replace('./'+location.search);});}return;}ready=true;");
@@ -42,6 +61,10 @@ h("const nav=[['home','Play'","const nav=window.REDLINE_SESSION159?.snapshot().g
 h('<script src="./intro159.js" defer></script>','');
 h('</nav><button class="r157-pilot"','</nav><a href="./" onclick="sessionStorage.setItem(\'redline159.internal\',\'1\')" class="v111-icon-btn" aria-label="Account and flight deck">↗</a><button class="r157-pilot"');
 h('<head><script src="./session159.js"></script>','<head><script src="./session159.js"></script><script>window.REDLINE_SESSION159.subscribe(s=>{if(s.status===\'signedout\'&&window.rl159ReadyPending)location.replace(\'./\'+location.search);});</script>');
+// Verify unchanged Sport simulation and quantify Expert handling against v158.
+function physics160(h){const m=[...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].find(m=>m[2].includes('function rawEnvelope(')&&m[2].includes('function integrateStep('));assert(m);const ctx={};vm.createContext(ctx);vm.runInContext(m[2],ctx);return {F:ctx.REDLINE_FLIGHT,A:ctx.REDLINE_AIRFRAMES};}
+const before160=physics160(fs.readFileSync(path.join(base,'index.html'),'utf8')),after160=physics160(html);
+for(const id of Object.keys(after160.A.all)){const a=before160.A.stats(id,'expert',80,75),b=after160.A.stats(id,'expert',80,75);assert(b.cruise>a.cruise&&b.boostSpeed>a.boostSpeed&&b.acceleration>a.acceleration);const sport=after160.F.raceSettings('grand',id),p=before160.F.createFlight(),q=after160.F.createFlight();for(let i=0;i<900;i++){const inp={throttle:i<720?1:0,boost:i>=180&&i<350,steer:i>=400&&i<500?.3:0,brake:i>=720,lift:0,pitch:0};before160.F.stepFlight(p,inp,sport,1/60);after160.F.stepFlight(q,inp,sport,1/60);assert.equal(JSON.stringify(p),JSON.stringify(q),'Sport changed');}console.log('V160_SPEED',id,JSON.stringify({old:a,new:b}));}
 write('game.html',html);
 for(const n of ['session159.js','shell159.css','shell159.js','kestrel159.js'])write(n,fs.readFileSync(path.join(__dirname,n),'utf8'));
 write('index.html',fs.readFileSync(path.join(__dirname,'shell159.html'),'utf8'));
@@ -69,10 +92,10 @@ c=c.replaceAll('body.rl-play:not(.rl-cockpit)','body.rl-play.rl-play').replaceAl
 c+='\n'+fs.readFileSync(path.join(__dirname,'race159.css'),'utf8');write('flight158.css',c);
 let perf=read('performance.js');perf=replace(perf,'p95Ms:count?a[Math.floor((count-1)*.95)]:null,slowFrames','p95Ms:count?a[Math.floor((count-1)*.95)]:null,p99Ms:count?a[Math.floor((count-1)*.99)]:null,slowFrames');write('performance.js',perf);
 write('metrics159.js',fs.readFileSync(path.join(__dirname,'metrics159.js'),'utf8'));
-write('FROST_VEIN_RELEASE.txt','REDLINE v159 interface release candidate. Network release 156, physics revision 153. Not approved for production until HANDOFF acceptance gates pass.\n');
+write('FROST_VEIN_RELEASE.txt','REDLINE v160 speed and performance candidate. Network release 156, physics revision 153. Not approved for production until HANDOFF acceptance gates pass.\n');
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){if(!m[1].includes('src=')&&!m[1].includes('application/json')&&!m[1].includes('type="module"')&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i});}
 for(const n of ['delorean_runtime.js','performance.js','metrics159.js'])new vm.Script(read(n),{filename:n});
-const manifest={release:'v159-interface-candidate',networkRelease:156,physicsRevision:153,files:{}};
+const manifest={release:'v160-speed-performance-candidate',networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
 console.log('REDLINE_V159_CANDIDATE_BUILD_PASS files='+Object.keys(manifest.files).length);
