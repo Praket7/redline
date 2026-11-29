@@ -104,8 +104,9 @@ for(const n of ['delorean_runtime.js','performance.js','metrics159.js'])new vm.S
 require('./upgrade161.cjs')(out);
 require('./upgrade162.cjs')(out);
 require('./upgrade163.cjs')(out);
-write('FROST_VEIN_RELEASE.txt','REDLINE v163 Copper Wraith portal candidate. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
-const manifest={release:'v163-portal-candidate',networkRelease:156,physicsRevision:153,files:{}};
+require('./upgrade164.cjs')(out);
+write('FROST_VEIN_RELEASE.txt','REDLINE v164 compressed startup and connectivity candidate. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+const manifest={release:'v164-streamlined-candidate',networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
 console.log('REDLINE_V159_CANDIDATE_BUILD_PASS files='+Object.keys(manifest.files).length);
