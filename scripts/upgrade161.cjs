@@ -24,7 +24,7 @@ module.exports=function upgrade161(out){
  edit("const order=['spirit','copper','kestrel','blade','delorean'];","const order=[config.model,...['kestrel','blade','copper','spirit','delorean'].filter(x=>x!==config.model)];");
  edit("if(moving&&idle++<120){schedule();return;}idle=0;","if(moving&&idle++<3){schedule();return;}idle=0;");
  edit("if(Number.isFinite(v115LastRender)){const delta=now-v115LastRender;if(delta>0&&delta<250)","if(Number.isFinite(v115LastRender)){const delta=now-v115LastRender;if(delta>0)");
- edit("if(REDLINE_MOBILE||v114MirrorError||now-v114MirrorFrame<1000/(v115FrameAverage>27?4:6))return;","if(REDLINE_MOBILE||window.REDLINE_SOFTWARE161||v115MirrorError||now-v114MirrorFrame<1000/(v115FrameAverage>27?2:4))return;");
+ edit("if(REDLINE_MOBILE||v114MirrorError||now-v114MirrorFrame<1000/(v115FrameAverage>27?4:6))return;","if(REDLINE_MOBILE||window.REDLINE_SOFTWARE161||v114MirrorError||now-v114MirrorFrame<1000/(v115FrameAverage>27?2:4))return;");
  edit("renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;","renderer.shadowMap.enabled=!window.REDLINE_SOFTWARE161;renderer.shadowMap.autoUpdate=false;");
  edit("if((menuScreen==='solo'||!window.r157HomePainted)&&n-lastMenuFrame152>=32)","if((menuScreen==='solo'||!window.r157HomePainted)&&n-lastMenuFrame152>=(window.REDLINE_SOFTWARE161?100:48))");
  edit("window.addEventListener('redline-spirit-loaded',()=>REDLINE_SHOWROOM.update(.016));","window.addEventListener('redline-spirit-loaded',()=>REDLINE_SHOWROOM.update(.016));window.addEventListener('redline-delorean-loaded',()=>REDLINE_SHOWROOM.update(.016));");
