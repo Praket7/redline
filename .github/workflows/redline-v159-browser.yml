@@ -1,4 +1,4 @@
-name: REDLINE v167 continuous cinematic and regression
+name: REDLINE v168 bounded startup and regression
 on:
   pull_request:
     branches: [frontend-v158-flight]
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [shell, cinematic, returning-entry, native-fpv, grand, raven, iron, frost]
+        suite: [shell, cinematic, returning-entry, session-failures, native-fpv, grand, raven, iron, frost]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -35,6 +35,8 @@ jobs:
             node scripts/browser161-cinematic.cjs
           elif [ "$SUITE" = returning-entry ]; then
             node scripts/browser167-entry.cjs
+          elif [ "$SUITE" = session-failures ]; then
+            node scripts/browser168-failures.cjs
           elif [ "$SUITE" = native-fpv ]; then
             node scripts/browser162-fpv.cjs
           else
@@ -43,7 +45,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v167-${{ matrix.suite }}
+          name: v168-${{ matrix.suite }}
           path: |
             v159-*.png
             v161-*.png
@@ -62,3 +64,5 @@ jobs:
             v167-*.png
             v167-*.json
             v167-videos/*.webm
+            v168-*.png
+            v168-*.json
