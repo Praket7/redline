@@ -102,8 +102,9 @@ write('FROST_VEIN_RELEASE.txt','REDLINE v160 speed and performance candidate. Ne
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){if(!m[1].includes('src=')&&!m[1].includes('application/json')&&!m[1].includes('type="module"')&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i});}
 for(const n of ['delorean_runtime.js','performance.js','metrics159.js'])new vm.Script(read(n),{filename:n});
 require('./upgrade161.cjs')(out);
-write('FROST_VEIN_RELEASE.txt','REDLINE v161 hangar and streaming candidate. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
-const manifest={release:'v161-hangar-streaming-candidate',networkRelease:156,physicsRevision:153,files:{}};
+require('./upgrade162.cjs')(out);
+write('FROST_VEIN_RELEASE.txt','REDLINE v162 streamlined candidate. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+const manifest={release:'v162-streamlined-candidate',networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
 console.log('REDLINE_V159_CANDIDATE_BUILD_PASS files='+Object.keys(manifest.files).length);
