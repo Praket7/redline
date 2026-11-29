@@ -60,7 +60,7 @@ begin
  insert into redline_rank170.rating(user_id) values(u) on conflict do nothing;
  -- Never re-use a room that expired, ended or lost a participant.
  update redline_rank170.match m set state='void' where m.state='matched' and
-  (not exists(select 1 from public.redline_rooms r where r.code=m.room_code and r.expires_at>now() and r.stage in ('lobby','countdown','racing'))
+  (not exists(select 1 from public.redline_rooms r where r.code=m.room_code and r.expires_at>now() and (r.stage in ('lobby','countdown','racing') or (r.stage='finished' and r.started_at>now()-interval '3 hours')))
    or (select count(*) from public.redline_players p where p.room_code=m.room_code)<>2);
  delete from redline_rank170.ticket q where (q.room_code is null and q.last_seen<now()-interval '45 seconds')
  or exists(select 1 from redline_rank170.match m where m.room_code=q.room_code and m.state<>'matched');
