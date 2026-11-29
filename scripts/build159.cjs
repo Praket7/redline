@@ -1,0 +1,47 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),base=path.join(root,'dist158'),out=path.join(root,'dist159');
+cp.execFileSync(process.execPath,[path.join(__dirname,'build158.cjs')],{stdio:'inherit'});
+fs.rmSync(out,{recursive:true,force:true});fs.cpSync(base,out,{recursive:true});
+const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s);
+let html=read('index.html');
+function replace(s,a,b,n=1){assert.equal(s.split(a).length-1,n,'Patch anchor: '+a.slice(0,90));return s.split(a).join(b);}
+const h=(a,b,n=1)=>html=replace(html,a,b,n);
+function section(a,b,newValue){let x=html.indexOf(a),y=html.indexOf(b,x);assert(x>=0&&y>x,'Section '+a);html=html.slice(0,x)+newValue+html.slice(y);}
+section(' function redlineModelScroll(e){',' function redlineCenterSelectedModel(', " function redlineModelScroll(e){if(current!=='solo')return false;const track=e.target.closest?.('#rl45ModelTrack');if(!track)return false;clearTimeout(redlineScrollSettleTimer);redlineScrollSource='manual';redlineScrollGuardUntil=0;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();track.scrollTop+=e.deltaX;}return true;}\n");
+h('const top=target.offsetTop-track.offsetTop-(track.clientHeight-target.clientHeight)/2;','const top=track.scrollTop+target.getBoundingClientRect().top-track.getBoundingClientRect().top-(track.clientHeight-target.clientHeight)/2;');
+section("screens.addEventListener('pointerdown',e=>{","show('landing');}","screens.addEventListener('pointerdown',e=>{if(e.target.closest?.('#rl45ModelTrack')){clearTimeout(redlineScrollSettleTimer);redlineScrollSource='manual';redlineScrollGuardUntil=0;}},true);\n");
+h("const v115ThumbKey='redline_v116_transparent_aircraft_v2';","const v115ThumbKey='redline_v159_preview_source_v1';");
+h('SCROLL OR USE ↑ ↓ TO BROWSE','Scroll to browse · select with click or arrow keys');
+h("const nav=[['home','Play',['landing','course','s4modes','loading','results']],['daily-menu','Daily',['daily']],['mp','Multiplayer',['multiplayer','lobby','spectate']],['career','Career',['career','passport']],['solo','Hangar',['solo']],['records','Records',['records','statistics']]];","const nav=[['home','Play',['landing','course','s4modes','loading','results','daily','multiplayer','lobby','spectate']],['career','Career',['career','passport']],['solo','Hangar',['solo']],['records','Records',['records','statistics']]];");
+h('<div class="v111-boot-symbol">///</div>','');h('<div class="rl-boot-rule"></div>','');h('FLIGHT SYSTEMS / INITIALIZING','Preparing flight systems');
+h('V157 · RACECRAFT EDITION','V159 · release candidate');
+h('function show(screen){if(stage3HUD)',"let rl159LoadGeneration=0;\n function show(screen){if(current==='loading'&&screen!=='loading')rl159LoadGeneration++;if(stage3HUD)");
+h("save();show('loading');v115Paint().then(()=>window.location.reload());return;","save();show('loading');const generation=++rl159LoadGeneration;v115Paint().then(()=>{if(current==='loading'&&generation===rl159LoadGeneration)window.location.reload();});return;");
+let a=html.indexOf(' function launch(){'),b=html.indexOf(' function notify(',a);assert(a>=0&&b>a);let launch=html.slice(a,b);launch=replace(launch,"show('loading');\n  (async()=>","show('loading');const generation=++rl159LoadGeneration;const valid=()=>current==='loading'&&generation===rl159LoadGeneration;\n  (async()=>");launch=replace(launch,"if(current!=='loading')return;","if(!valid())return;",3);launch=replace(launch,"if(current==='loading')show('course');","if(valid())show('course');");html=html.slice(0,a)+launch+html.slice(b);
+h('<div class="v111-load-mark"><span>///</span><span>REDLINE / FLIGHT SYSTEMS</span></div>','<div class="v111-load-mark"><span>REDLINE</span></div>');
+h('LOADING CIRCUIT ASSETS · PLEASE KEEP THIS TAB OPEN','Preparing selected circuit and airframe');
+h("'CAREER XP',REDLINE_S4.skillXP(),'Skill progression'","'CAREER XP',REDLINE_S4.skillXP(),'Local skill progression'");
+h("'PASSPORT XP',REDLINE_PRODUCT.snapshot().xp,'Local profile'","'PASSPORT XP',REDLINE_PRODUCT.snapshot().xp,'Local profile (not ranked)'");
+h("window.REDLINE_RELEASE='v158-flight';","window.REDLINE_RELEASE='v159-interface-candidate';");
+h("window.REDLINE_UI_RELEASE=\"v136-iron-tide-flow\";","window.REDLINE_UI_RELEASE=\"v159-interface-candidate\";");
+h('<script src="./performance.js"></script>','<script src="./performance.js"></script><script src="./metrics159.js"></script>');
+h("current=screen;\n  if(screen!==","current=screen;window.REDLINE_METRICS159?.transition(screen,config.course,config.model);\n  if(screen!==");
+write('index.html',html);
+let d=read('delorean_runtime.js');
+d=replace(d,"anchor.name='DMC12_DRIVER_EYE';anchor.position.set(-.43,1.34,.32)","anchor.name='DMC12_CENTER_EYE';anchor.position.set(0,1.38,.32)");
+d=replace(d,"anchor.rotation.x=-.14","anchor.rotation.x=0");
+d=replace(d,"-.43,1.265,-.367","0,1.25,-.305");
+write('delorean_runtime.js',d);
+let c=read('flight158.css');c=c.slice(0,c.indexOf('/* Higher specificity'));
+c=c.replaceAll('body.rl-play:not(.rl-cockpit)','body.rl-play.rl-play').replaceAll('top-right','bottom-left').replace('left:auto!important;right:clamp(12px,2vw,32px)!important;top:clamp(58px,8vh,80px)!important;bottom:auto!important','left:clamp(12px,2vw,32px)!important;right:auto!important;top:auto!important;bottom:clamp(12px,2vh,24px)!important').replace('top:56px!important;right:10px!important','top:auto!important;bottom:10px!important;left:10px!important;right:auto!important').replace('#rl68Telemetry,#rlSpeedBox','#rl68Telemetry').replace('background:#08090bdc;padding:3px 13px;','background:transparent;padding:3px 13px;').replace('background:#0c0d10ad;','background:transparent;');
+c+='\n'+fs.readFileSync(path.join(__dirname,'race159.css'),'utf8');write('flight158.css',c);
+let perf=read('performance.js');perf=replace(perf,'p95Ms:count?a[Math.floor((count-1)*.95)]:null,slowFrames','p95Ms:count?a[Math.floor((count-1)*.95)]:null,p99Ms:count?a[Math.floor((count-1)*.99)]:null,slowFrames');write('performance.js',perf);
+write('metrics159.js',fs.readFileSync(path.join(__dirname,'metrics159.js'),'utf8'));
+write('FROST_VEIN_RELEASE.txt','REDLINE v159 interface release candidate. Network release 156, physics revision 153. Not approved for production until HANDOFF acceptance gates pass.\n');
+for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){if(!m[1].includes('src=')&&!m[1].includes('application/json')&&!m[1].includes('type="module"')&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i});}
+for(const n of ['delorean_runtime.js','performance.js','metrics159.js'])new vm.Script(read(n),{filename:n});
+const manifest={release:'v159-interface-candidate',networkRelease:156,physicsRevision:153,files:{}};
+function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
+write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
+console.log('REDLINE_V159_CANDIDATE_BUILD_PASS files='+Object.keys(manifest.files).length);
