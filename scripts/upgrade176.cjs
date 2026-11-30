@@ -31,17 +31,20 @@ module.exports=function upgrade177(out){
  s=rep(s,'base=mix(base,al*(.92+.16*rht.g),amount*colorStrength*fade);','base=mix(base,al*(.92+.16*rht.g),amount*colorStrength);');
  new vm.Script(s);write('assets/frost/shaders.js',s);
  let perf=read('performance.js');perf=rep(perf,'good>=240&&now-lastChange>=5000','good>=100&&now-lastChange>=2300');perf=rep(perf,'ratio+.06','ratio+.08');write('performance.js',perf);
- // Iron's mesh-only shader hooks must not be used by Three.SpriteMaterial:
- // the sprite vertex shader does not declare transformed or objectNormal.
- // Guard specifically the incompatible hook, not all shader compilation errors.
- let html=read('game.html');const match=html.match(/<script src="\.\/(assets\/engine163\/[a-f0-9]+\.js)"><\/script>/);assert(match);
- let engine=read(match[1]);
- const anchor='ironRuntime=await window.RL133_BUILD_IRON(THREE,S,Rn,cam,ironCollisions.add);';
- const guard="ironRuntime=await window.RL133_BUILD_IRON(THREE,S,Rn,cam,ironCollisions.add);const seen177=new Set();window.REDLINE_IRON_SHADER177={checked:0,corrected:0};S.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m?.isSpriteMaterial||seen177.has(m))continue;seen177.add(m);window.REDLINE_IRON_SHADER177.checked++;const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);m.onBeforeCompile=function(shader,renderer){const v=shader.vertexShader,f=shader.fragmentShader,u={...shader.uniforms};previous.call(this,shader,renderer);if(!v.includes('#include <begin_vertex>')&&!/\\\\bvec3\\\\s+transformed\\\\b/.test(v)&&/\\\\btransformed\\\\b/.test(shader.vertexShader)&&!shader.vertexShader.includes('#include <begin_vertex>')&&!/\\\\bvec3\\\\s+transformed\\\\b/.test(shader.vertexShader)){shader.vertexShader=v;shader.fragmentShader=f;shader.uniforms=u;window.REDLINE_IRON_SHADER177.corrected++;}};m.customProgramCacheKey=()=>cache()+'|sprite-safe177';m.needsUpdate=true;}});";
- // Use regular expressions as emitted JS rather than double-escaped string patterns.
- engine=rep(engine,anchor,guard.replaceAll('\\\\b','\\b').replaceAll('\\\\s','\\s'));
- new vm.Script(engine);
- const name='assets/engine163/'+crypto.createHash('sha256').update(engine).digest('hex').slice(0,24)+'.js';write(name,engine);if(name!==match[1])fs.unlinkSync(path.join(out,match[1]));write('game.html',html.replace(match[1],name));
+ // Iron Tide's global harbor fog chunk must work for both meshes and billboards.
+ // mvPosition includes instancing/skinning and is also defined by SpriteMaterial.
+ // The camera view transform is rigid; its inverse rotation is its transpose.
+ const packPath=path.join(out,'iron-tide.pack');
+ let iron=zlib.gunzipSync(fs.readFileSync(packPath)).toString('utf8');
+ const oldFog='vec4 harborFogLocal=vec4(transformed,1.0);\\n#ifdef USE_INSTANCING\\nharborFogLocal=instanceMatrix*harborFogLocal;\\n#endif\\nvHarborFogWorld=(modelMatrix*harborFogLocal).xyz;';
+ const newFog='vHarborFogWorld=cameraPosition+transpose(mat3(viewMatrix))*mvPosition.xyz;';
+ iron=rep(iron,oldFog,newFog);
+ const marker="T.ShaderChunk.fog_vertex=T.ShaderChunk.fog_vertex+";
+ const pos=iron.indexOf(marker);assert(pos>=0);
+ const lineEnd=iron.indexOf('\n',pos);assert(lineEnd>pos);
+ iron=iron.slice(0,lineEnd)+"\nwindow.REDLINE_IRON_SHADER177={fogSpace:'view-to-world',sharedSpriteCompatible:true};"+iron.slice(lineEnd);
+ new vm.Script(iron,{filename:'iron-tide.pack.js'});
+ fs.writeFileSync(packPath,zlib.gzipSync(Buffer.from(iron),{level:6}));
  // Keep race CSS byte-for-byte from v175 (no v176 HUD overrides).
  console.log('V177_FULL_MATERIAL_AND_NATIVE_HUD_PASS');
 };
