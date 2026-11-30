@@ -1,4 +1,4 @@
-name: REDLINE v170 authoritative ranked and regression
+name: REDLINE v172 unified interface and regression
 on:
   pull_request:
     branches: [frontend-v158-flight]
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [shell, cinematic, returning-entry, session-failures, ranked, native-fpv, grand, raven, iron, frost]
+        suite: [shell, cinematic, returning-entry, session-failures, ranked, ui172, native-fpv, grand, raven, iron, frost]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -39,6 +39,8 @@ jobs:
             node scripts/browser168-failures.cjs
           elif [ "$SUITE" = ranked ]; then
             node scripts/browser170-ranked.cjs
+          elif [ "$SUITE" = ui172 ]; then
+            node scripts/browser172-ui.cjs
           elif [ "$SUITE" = native-fpv ]; then
             node scripts/browser162-fpv.cjs
           else
@@ -47,7 +49,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v170-${{ matrix.suite }}
+          name: v172-${{ matrix.suite }}
           path: |
             v159-*.png
             v161-*.png
@@ -72,3 +74,5 @@ jobs:
             v169-*.json
             v170-*.png
             v170-*.json
+            v172-*.png
+            v172-*.json
