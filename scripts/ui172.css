@@ -1,0 +1,225 @@
+
+/* REDLINE v172: coherent menu system; native racing instrumentation remains untouched. */
+#rlScreens .u172-header{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:16px!important;padding:12px clamp(16px,3vw,44px)!important;min-height:66px;height:auto!important}
+#rlScreens .u172-header nav{display:flex!important;flex:1 1 auto;justify-content:center!important;gap:clamp(10px,2vw,32px)!important;overflow:visible!important}
+#rlScreens .u172-header nav button{display:flex;align-items:center;gap:7px;font-size:13px!important;text-transform:none!important;letter-spacing:.02em!important;min-height:44px}
+.u172-header nav svg{width:17px;height:17px;flex:none}.u172-tools{display:flex;align-items:center;gap:8px;flex:none}.u172-account{position:relative;font-size:13px}.u172-account summary{cursor:pointer;list-style:none;padding:12px;border:1px solid #555d68;border-radius:4px;color:#fff}.u172-account summary::after{content:' ▾';color:#b8bec8}.u172-account>div{position:absolute;top:100%;right:0;min-width:145px;z-index:100;display:grid;gap:4px;background:#171b22;border:1px solid #444b56;padding:8px}.u172-account button{padding:10px;color:#fff;background:#222832;border:0;text-align:left;cursor:pointer}
+#rlScreens .u172-home,#rlScreens .u172-play{width:min(1320px,100%);margin:auto;box-sizing:border-box;padding:clamp(18px,3vw,40px)!important;display:block!important;min-height:0!important}
+.u172-hero{isolation:isolate;position:relative;min-height:clamp(245px,34vw,365px);overflow:hidden;border:1px solid #353b45;border-radius:6px;background:linear-gradient(90deg,#090c12f7 0%,#0b0e16db 27%,#0b0e1633 75%),var(--art) center/cover no-repeat;display:flex;align-items:center}
+.u172-hero-copy{padding:clamp(20px,4vw,48px);max-width:76%;z-index:1}.u172-hero-copy small,.u172-page-heading small,.u172-eyebrow{color:#a9b1bd;font:700 11px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase}.u172-hero-copy h1{font:900 clamp(34px,5vw,64px)/1.05 system-ui;color:white;margin:10px 0 14px;letter-spacing:-.04em}.u172-hero-copy p{color:#d4d9e0;font:500 16px/1.5 system-ui;margin:0 0 22px}.u172-caption{position:absolute;bottom:16px;right:20px;font:600 12px system-ui;color:#eee;text-shadow:0 2px 6px #000}.u172-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.u172-actions button{min-height:44px}.u172-home-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin-top:16px}.u172-card{background:#151920;border:1px solid #383e48;border-radius:6px;padding:18px;min-width:0;color:#edf0f5}.u172-card h2{font:750 22px/1.2 system-ui;letter-spacing:-.03em;margin:8px 0}.u172-card p,.u172-note{font:400 14px/1.5 system-ui;color:#b6bdc8;margin:8px 0 14px}.u172-card-body{display:flex;gap:12px;align-items:center;margin:8px 0}.u172-card-body img{width:88px;height:65px;object-fit:cover;border-radius:4px}.u172-card progress{display:block;width:100%;height:6px;margin:12px 0 18px;accent-color:#ff4056}.u172-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;color:#b7beca;font:400 13px system-ui}.u172-page-heading h1{font:850 clamp(27px,4vw,42px)/1.1 system-ui;margin:6px 0;color:#fff}.u172-page-heading p{font:400 14px/1.5 system-ui;color:#b8c0cb;margin:0 0 16px}.u172-mode-row,.u172-online-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.u172-mode-row button,.u172-online-nav button{background:#171b22;border:1px solid #3b424d;border-radius:4px;padding:13px;display:grid;gap:4px;text-align:left;color:#f4f5f7;cursor:pointer;min-width:0;min-height:65px}.u172-mode-row button[aria-pressed=true],.u172-online-nav button[aria-pressed=true]{border-color:#ff4257;background:#301b24;box-shadow:inset 0 -2px #ff4257}.u172-mode-row b,.u172-online-nav b{font:700 15px system-ui}.u172-mode-row small,.u172-online-nav small{font:400 12px system-ui;color:#b4bcc8}.u172-circuits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.u172-circuits .v111-track-card{width:100%!important;height:clamp(125px,15vw,190px)!important;min-width:0!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;transform:none!important}.u172-circuits .v111-track-name strong{font-size:clamp(14px,1.7vw,21px)!important}.u172-setup{display:grid;grid-template-columns:1.15fr 1fr;gap:15px}.u172-setup #v111CourseOverview{padding:16px;background:#151920;border:1px solid #383e48;border-radius:6px;min-width:0}.u172-setup #v111CourseOverview h2{font-size:22px;margin:6px 0}.u172-setup #v111CourseOverview p{font-size:13px;line-height:1.5}.u172-setup .r157-route-map{max-height:95px!important;object-fit:contain;max-width:100%;margin:4px 0}.u172-setup-options label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font:500 14px system-ui;color:#dce0e6}.u172-setup-options select{max-width:65%;padding:10px;background:#20252e;border:1px solid #5a626e;color:white;font-size:14px;border-radius:3px}.u172-advanced{margin-top:12px;border-top:1px solid #353b45;padding-top:12px;color:#c5ccd6}.u172-advanced summary{cursor:pointer;font:600 13px system-ui;min-height:30px}.u172-advanced button{margin:5px}.u172-launch{position:sticky;bottom:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#11151ef5;border:1px solid #414651;border-radius:5px;padding:12px 16px;margin-top:16px}.u172-launch>div{display:grid;gap:4px}.u172-launch small{color:#b0b8c4}.u172-launch .v111-cta{min-width:180px;min-height:48px;max-width:45%;margin:0!important}.u172-launch b{font-size:14px!important}
+#rlScreens .v111-fleet.rl45-vehicle-page{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(230px,300px)!important;grid-template-rows:minmax(320px,1fr) auto!important;gap:14px!important;width:min(1440px,100%)!important;padding:18px clamp(18px,3vw,40px)!important;box-sizing:border-box;min-height:calc(100dvh - 86px)!important;height:auto!important}
+#rlScreens .v111-fleet-list{grid-column:1/-1;grid-row:2;display:block!important;padding:0!important;min-width:0;z-index:3;background:#10141ce8;border:1px solid #363d48;border-radius:5px;padding:12px!important}#rlScreens .v111-fleet-list h1{font-size:21px!important;margin:4px 0 9px!important}#rlScreens .v111-vertical-nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important}#rlScreens .v111-vertical-nav>.v111-nav-arrow{flex:none;transform:rotate(-90deg);width:30px!important;height:40px!important}
+#rlScreens #rl45ModelTrack{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;min-width:0!important;flex:1;touch-action:pan-x!important;scroll-snap-type:x proximity!important;gap:8px!important;scrollbar-width:thin!important}
+#rlScreens #rl45ModelTrack .v111-model-card{flex:0 0 145px!important;width:145px!important;min-height:100px!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:62px auto!important;gap:3px!important;padding:5px 8px!important;text-align:center!important;scroll-snap-align:center}
+#rlScreens #rl45ModelTrack .v112-model-preview{width:100%!important;height:62px!important;max-height:62px!important}#rlScreens #rl45ModelTrack img{width:100%!important;height:100%!important;object-fit:contain!important}#rlScreens #rl45ModelTrack .v111-model-card b{font-size:10px!important;white-space:normal!important}#rlScreens #rl45ModelTrack .v111-model-card small{display:none!important}#rlScreens #rl45ModelTrack::-webkit-scrollbar{height:6px!important}
+#rlScreens .v111-live-stage{grid-column:1;grid-row:1;min-height:320px!important;height:100%!important;max-height:none!important;width:100%!important}#rlScreens .v111-fleet-detail{grid-row:1;grid-column:2;min-width:0;max-height:none!important;padding:16px!important;background:#12171eea!important;border-radius:5px}#rlScreens .v111-fleet-detail h2{font-size:24px!important}#rlScreens .v111-fleet-detail .rl61-spec-grid{gap:6px!important}#rlScreens .v111-fleet-detail .v111-cta,#rlScreens .v111-fleet-detail .r157-btn{width:100%;margin-top:10px;min-height:44px}
+.u172-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;border-bottom:1px solid #414752;padding-bottom:8px}.u172-subnav button{background:transparent;border:1px solid transparent;color:#b5bec9;font:600 14px system-ui;padding:10px;cursor:pointer}.u172-subnav button[aria-current=page]{border-bottom-color:#ff4257;color:white}.u172-online-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.u172-online-grid{display:block!important}.u172-online-grid>[hidden],.p123-settings-main>section[hidden]{display:none!important}.u172-online-grid>div>section{width:100%;box-sizing:border-box}.u172-online-extras{margin:24px 0}.u172-ready{min-height:48px}.u172-online-grid .rl5-rank-panel h2,.u172-online-grid .rl5-private h2{font-size:26px!important}.u172-online-grid .rl5-rank-panel,.u172-online-grid .rl5-private{padding:22px!important}.u172-online-grid .rl-action{min-height:46px}.p123-settings-main .rl-setting-note{font-size:13px!important;line-height:1.45!important}.p123-settings-main .rl-setting{margin:12px 0!important}.p123-settings-main section h2{font-size:20px!important}
+html body.rl-play :is(#rlGameTop,#rlFlowModule,#rl153HUD,#navPointer,#rlSpeedBox,#maphud,#rlOnlineHud,#s4LiveObjective){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;text-shadow:0 1px 2px #000,0 2px 5px #000,0 0 8px #000!important;color:#fff!important}
+html body.rl-play :is(#rlGameTop,#rlFlowModule,#rl153HUD,#navPointer,#rlOnlineHud,#s4LiveObjective) :is(span,b,small,strong){text-shadow:0 1px 2px #000,0 2px 6px #000!important;line-height:1.3!important}
+html body.rl-play #rlRaceTime{font-variant-numeric:tabular-nums;font-size:clamp(21px,2.8vw,34px)!important;font-weight:800!important}
+html body.rl-play #rlGameTop small{font-size:clamp(11px,1vw,14px)!important;letter-spacing:.06em!important}
+html body.rl-play #rlSpeedValue{font-variant-numeric:tabular-nums!important}html body.rl-play #rlSpeedDial .rl-gauge-bezel,html body.rl-play #rlSpeedDial .rl-gauge-dial-bg{fill:transparent!important}
+html body.rl-play[data-u172-race=trial] :is(#rlAimHint,#rlReticle),html body.rl-play[data-u172-race=free] :is(#rlAimHint,#rlReticle,#rlGameTop,#rl153HUD,#navPointer){visibility:hidden!important}
+@media(max-width:850px){#rlScreens .u172-header{gap:8px!important;padding:10px 14px!important}#rlScreens .u172-header nav{gap:8px!important}#rlScreens .u172-header nav svg{display:none}.u172-header .v111-brand{font-size:18px!important}.u172-home-grid{grid-template-columns:1fr 1fr}.u172-home-grid article:first-child{grid-column:1/-1}}
+@media(max-width:700px){body.rl-menu #rlScreens{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}#rlScreens .u172-header{position:relative!important;top:auto!important;flex-wrap:nowrap!important;justify-content:space-between!important}#rlScreens .u172-header nav{position:fixed!important;bottom:0!important;top:auto!important;left:0;right:0;z-index:1200;display:flex!important;justify-content:space-around!important;align-items:stretch!important;gap:0!important;padding:7px 3px calc(7px + env(safe-area-inset-bottom))!important;background:#10141cf7;border-top:1px solid #454b56;flex-wrap:nowrap!important;min-height:64px!important}#rlScreens .u172-header nav button{flex:1 1 0!important;min-width:0!important;flex-direction:column;justify-content:center;gap:4px!important;padding:4px!important;font-size:11px!important;min-height:45px!important}#rlScreens .u172-header nav button svg{display:block;width:19px;height:19px}#rlScreens .u172-header nav button[aria-current=page]{color:#ff4b60!important}.u172-tools{gap:5px}.u172-tools .v111-icon-btn{width:33px!important;height:33px!important}.u172-account summary{padding:8px;max-width:90px;overflow:hidden;white-space:nowrap}.u172-home-grid,.u172-setup{grid-template-columns:1fr}.u172-home-grid article:first-child{grid-column:auto}.u172-hero-copy{padding:20px;max-width:100%}.u172-hero{min-height:245px;background:linear-gradient(90deg,#090c12e8,#090c1266),var(--art) center/cover no-repeat}.u172-caption{display:none}.u172-foot{align-items:flex-start;flex-direction:column}.u172-mode-row,.u172-circuits{grid-template-columns:repeat(2,minmax(0,1fr))}.u172-circuits .v111-track-card{height:125px!important}.u172-launch{bottom:calc(72px + env(safe-area-inset-bottom));padding:10px;gap:8px}.u172-launch .v111-cta{min-width:110px;max-width:50%;padding:8px!important}.u172-launch b{font-size:12px!important}#rlScreens .v111-fleet.rl45-vehicle-page{grid-template-columns:1fr!important;grid-template-rows:260px auto auto!important;min-height:0!important;padding:12px!important}#rlScreens .v111-live-stage{grid-column:1;grid-row:1;min-height:260px!important}#rlScreens .v111-fleet-list{grid-row:2;grid-column:1}#rlScreens .v111-fleet-detail{grid-row:3;grid-column:1}#rlScreens #rl45ModelTrack .v111-model-card{flex-basis:120px!important;width:120px!important}.u172-online-nav{gap:5px}.u172-online-nav button{padding:9px}.u172-online-nav small{font-size:10px}.u172-online-grid .rl5-rank-panel,.u172-online-grid .rl5-private{padding:14px!important}.u172-subnav button{font-size:12px;padding:8px}.p123-settings aside{display:flex!important;flex-wrap:wrap!important;gap:4px}.p123-settings{display:block!important}.p123-settings-main .rl-setting-note{margin-left:0!important}}
+@media(prefers-reduced-motion:reduce){#rlScreens .u172-home *,#rlScreens .u172-play *,#rlScreens .u172-header *{animation:none!important;transition:none!important}}
+
+
+/* Compact v173 layout, preserving the original transparent race HUD. */
+#rlScreens .u172-home,#rlScreens .u172-play{max-width:1280px!important;margin-inline:auto!important;width:100%!important;padding-inline:clamp(16px,3vw,32px)!important}
+#rlScreens .u172-page-heading h1{font-size:clamp(27px,3vw,38px)!important;line-height:1.12!important;margin:0 0 14px!important;letter-spacing:-.025em!important}
+#rlScreens .u172-hero{min-height:clamp(236px,26vw,318px)!important;border-radius:5px!important}
+#rlScreens .u172-hero-copy{padding:clamp(18px,3.6vw,40px)!important}
+#rlScreens .u172-hero-copy h1{font-size:clamp(33px,4.5vw,58px)!important}
+#rlScreens .u172-home-grid{grid-template-columns:1.2fr 1fr 1fr!important;align-items:stretch;gap:12px}
+#rlScreens .u172-home-grid .u172-card{display:flex;flex-direction:column;gap:7px;padding:16px!important}
+#rlScreens .u172-home-grid .u172-actions{margin-top:auto!important}
+#rlScreens .u172-home-grid h2{font-size:21px!important;margin:0!important}
+#rlScreens .u172-home-grid p{margin:2px 0 7px!important}
+#rlScreens .u172-home-grid .u172-card-body{margin:1px 0 7px!important}
+#rlScreens .u172-home-grid .u172-card-body img{width:74px;height:54px}
+#rlScreens .u172-mode-row{gap:8px;margin:8px 0 12px!important}
+#rlScreens .u172-mode-row button{min-height:44px!important;padding:10px 12px!important;display:flex!important;align-items:center;justify-content:center}
+#rlScreens .u172-mode-row b{font-size:14px!important;font-weight:650!important}
+#rlScreens .u172-circuits .v111-track-card{height:clamp(116px,12vw,156px)!important}
+#rlScreens .u172-circuits .v111-track-name{padding:12px!important}
+#rlScreens .u172-setup{gap:12px!important}
+#rlScreens .u172-setup .u172-card,#rlScreens .u172-setup #v111CourseOverview{padding:14px!important}
+#rlScreens .u172-setup h2{font-size:19px!important;margin:0 0 8px!important}
+#rlScreens .u172-setup .r157-route-map{max-height:78px!important}
+#rlScreens .u172-launch{padding:10px 14px!important;margin-top:12px!important}
+#rlScreens .u172-launch .v111-cta b{letter-spacing:0!important;font-style:normal!important}
+#rlScreens .u173-online-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#rlScreens .u173-online-heading h1{margin:0!important;font-size:clamp(28px,4vw,40px)!important}
+#rlScreens .u172-online-nav button{min-height:44px!important;text-align:center!important;padding:9px!important;justify-content:center!important}
+#rlScreens .u172-online-nav small{display:none!important}
+#rlScreens .u172-online-grid .rl5-rank-panel,#rlScreens .u172-online-grid .rl5-private{padding:16px!important}
+#rlScreens .u173-server{display:inline-flex;align-items:center;gap:7px;font:500 12px/1.35 system-ui;color:#b8c0cb;white-space:nowrap;margin:4px 0}
+#rlScreens .u173-server::before{content:'';width:7px;height:7px;border-radius:50%;background:#e5ac57;flex:none}
+#rlScreens .u173-server[data-state=ready]::before{background:#59bd86}
+#rlScreens .u173-server[data-state=unavailable]::before{background:#e65969}
+#rlScreens .u172-note:empty{display:none!important}
+#rlScreens .u172-subnav{margin-bottom:10px!important}
+#rlScreens .v111-fleet-list{padding:8px!important}
+#rlScreens .v111-fleet-detail{padding:14px!important}
+#rlScreens .v111-fleet-detail h2{font-size:22px!important}
+#rlScreens .v111-fleet-detail .v111-cta,#rlScreens .v111-fleet-detail .r157-btn{min-height:44px!important}
+@media(max-width:700px){#rlScreens .u172-home-grid{grid-template-columns:1fr!important}#rlScreens .u172-home-grid .u172-card{padding:14px!important}#rlScreens .u172-hero{min-height:215px!important}#rlScreens .u172-hero-copy{padding:18px!important}#rlScreens .u172-mode-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#rlScreens .u172-circuits .v111-track-card{height:112px!important}#rlScreens .u172-circuits .v111-track-name{padding:9px!important}#rlScreens .u172-setup-options label{gap:8px!important}#rlScreens .u172-launch{bottom:calc(66px + env(safe-area-inset-bottom))!important}#rlScreens .u173-online-heading{align-items:flex-start;flex-wrap:wrap}#rlScreens .u172-online-nav{gap:6px!important}}
+
+
+/* v174 art-directed menu polish. Only menu selectors: racing overlays remain transparent. */
+#rlScreens .u172-home,#rlScreens .u172-play{max-width:1440px!important;padding-inline:clamp(16px,3.4vw,50px)!important;background:transparent!important}
+#rlScreens .u172-hero{min-height:clamp(310px,35vw,435px)!important;border-radius:8px!important;background:linear-gradient(90deg,rgba(8,11,17,.96),rgba(8,11,17,.77) 34%,rgba(8,11,17,.06) 78%),linear-gradient(0deg,rgba(8,11,17,.65),transparent 35%),var(--art) center 55%/cover no-repeat!important;box-shadow:0 18px 36px #0004}
+#rlScreens .u172-hero-copy{max-width:76%;padding:clamp(22px,4vw,54px)!important}
+#rlScreens .u172-hero-copy h1{font-size:clamp(36px,5.4vw,78px)!important;line-height:.98!important;margin:12px 0 16px!important;letter-spacing:-.045em!important;text-wrap:balance}
+#rlScreens .u172-hero-copy p{margin:0 0 25px!important;color:#e5e7ed!important}
+#rlScreens .u172-hero-copy .r157-btn{min-height:48px!important;padding:12px 22px!important}
+#rlScreens .u172-home-grid{gap:16px!important;margin-top:18px!important}
+#rlScreens .u172-home-grid .u172-card{min-height:168px;border:1px solid #303743!important;background:linear-gradient(145deg,#1c222c,#11151c 72%)!important;padding:18px!important;box-shadow:0 8px 24px #0003}
+#rlScreens .u172-home-grid .u172-card:first-child{border-top-color:#a83d4a!important}
+#rlScreens .u172-home-grid .u172-card .u172-eyebrow{letter-spacing:.11em;font-size:10px;color:#aeb8c8}
+#rlScreens .u172-home-grid .u172-card-body img{width:96px;height:64px;border-radius:4px}
+#rlScreens .u172-home-grid .u172-card h2{font-size:clamp(17px,1.7vw,24px)!important;line-height:1.18!important}
+#rlScreens .u172-home-grid .u172-card progress{height:4px}
+#rlScreens .u172-foot{padding:12px 0!important}
+#rlScreens .u172-foot .r157-btn{min-height:36px!important}
+#rlScreens .u172-circuits .v111-track-card{height:clamp(135px,17vw,220px)!important;border-radius:6px!important;isolation:isolate}
+#rlScreens .u172-circuits .v111-track-card:not(.selected) .rl-pick-state{display:none!important}
+#rlScreens .u172-circuits .v111-track-card.selected{box-shadow:0 0 0 1px #ff4155,0 5px 18px #e92c4420!important}
+#rlScreens .u172-circuits .v111-track-name{background:linear-gradient(0deg,#0a0d14e8,#0a0d1400)!important;left:0!important;right:0!important;bottom:0!important;padding:18px 14px 12px!important}
+#rlScreens .u172-circuits .v111-track-name strong{font-size:clamp(15px,1.5vw,24px)!important}
+#rlScreens .u172-mode-row button{border-radius:5px!important;background:#151a22}
+#rlScreens .u172-mode-row button[aria-pressed=true]{background:linear-gradient(135deg,#3a202b,#201b23)!important}
+#rlScreens .u172-setup-options .v111-segment button{min-width:40px!important;min-height:36px!important;font-size:14px!important}
+#rlScreens .u172-setup-options label,#rlScreens .u172-setup-options .v111-setting-row{min-height:42px!important}
+#rlScreens .u172-setup #v111CourseOverview,#rlScreens .u172-setup-options{border-color:#303743!important;background:#151a22!important}
+#rlScreens .u172-setup .v111-micro{display:none!important}
+#rlScreens .u172-launch{background:#151a22!important;border-color:#303743!important}
+#rlScreens .u172-launch .v111-cta{min-width:205px!important}
+#rlScreens .u172-header nav button{color:#b9c1cd!important}
+#rlScreens .u172-header nav button[aria-current=page]{color:#fff!important}
+#rlScreens .u172-header nav button:hover{color:white!important}
+#rlScreens .u172-header .v111-brand{letter-spacing:-.055em!important}
+#rlScreens .rl5-menu,#rlScreens .rl5-lobby{max-width:1180px!important;width:100%!important;box-sizing:border-box;margin-inline:auto!important;padding-inline:clamp(16px,4vw,48px)!important;padding-top:104px!important}
+#rlScreens .u173-online-heading{margin-bottom:16px!important}
+#rlScreens .u172-online-nav{margin:12px 0!important}
+#rlScreens .rl5-menu .rl5-rank-panel,#rlScreens .rl5-menu .rl5-private,#rlScreens .rl5-menu .rl5-public-list{max-width:none!important;min-height:0!important;background:linear-gradient(145deg,#1b212c,#121720)!important;border-color:#343c49!important;border-radius:7px!important}
+#rlScreens .rl5-menu .rl5-rank-panel{padding:24px!important}
+#rlScreens .rl5-menu .rl5-callsign{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important}
+#rlScreens .rl5-menu .rl5-callsign input{min-width:0!important;flex:1!important}
+#rlScreens .rl5-menu .rl5-callsign label{white-space:nowrap!important}
+#rlScreens .rl5-menu .rl-net-status:empty,#rlScreens .rl5-lobby .rl-net-tip:empty{display:none!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#rlScreens .rl5-lobby .rl5-airframes:has(button:disabled):not(:has(button:not(:disabled))){display:none!important}
+#rlScreens .rl5-lobby .rl-net-actions{gap:12px!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action{min-height:48px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{min-height:150px!important}
+#rlScreens .p123 .rl-section-title,#rlScreens .p123 h1{letter-spacing:-.03em!important}
+#rlScreens .u172-subnav{margin-bottom:14px!important}
+#rlScreens :is(button,select,input):focus-visible{outline:2px solid #ff6679!important;outline-offset:3px!important}
+@media(max-width:700px){
+#rlScreens .u172-home,#rlScreens .u172-play{padding-inline:14px!important}
+#rlScreens .u172-hero{min-height:232px!important;background-position:center!important}
+#rlScreens .u172-hero-copy{max-width:100%;padding:18px!important}
+#rlScreens .u172-hero-copy h1{font-size:clamp(30px,8.8vw,42px)!important;margin:8px 0 12px!important}
+#rlScreens .u172-hero-copy p{margin-bottom:15px!important;font-size:13px!important}
+#rlScreens .u172-hero-copy .r157-btn{padding:10px 14px!important;min-height:44px!important}
+#rlScreens .u172-home-grid{gap:10px!important;margin-top:10px!important}
+#rlScreens .u172-home-grid .u172-card{min-height:0!important;padding:14px!important}
+#rlScreens .u172-home-grid .u172-card-body img{width:78px;height:54px}
+#rlScreens .u172-circuits .v111-track-card{height:128px!important}
+#rlScreens .u172-circuits .v111-track-name{padding:12px 8px 8px!important}
+#rlScreens .u172-circuits .v111-track-name strong{font-size:14px!important}
+#rlScreens .u172-launch .v111-cta{min-width:108px!important}
+#rlScreens .rl5-menu,#rlScreens .rl5-lobby{padding-top:20px!important;padding-inline:14px!important}
+#rlScreens .rl5-menu .rl5-rank-panel,#rlScreens .rl5-menu .rl5-private{padding:14px!important}
+#rlScreens .rl5-menu .rl5-callsign{gap:8px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{min-height:100px!important}
+}
+@media(prefers-reduced-motion:no-preference){#rlScreens .u172-mode-row button,#rlScreens .u172-circuits button,#rlScreens .u172-actions button{transition:border-color .15s,background-color .15s,box-shadow .15s!important}}
+
+
+/* Ranked search and lobby: no decorative controls, no repeated status text. */
+#rlScreens .rl5-menu #rank170Panel{position:relative;overflow:hidden;isolation:isolate;min-height:310px!important;padding:28px!important;background:radial-gradient(ellipse at 80% 50%,#28303d 0,#171c26 35%,#11161e 76%)!important}
+#rlScreens #rank170Panel>:not(.u174-radar){position:relative;z-index:1;max-width:55%}
+#rlScreens #rank170Panel h2{font-size:clamp(25px,3vw,38px)!important;line-height:1.08!important;margin:10px 0!important}
+#rlScreens #rank170Panel .u172-match-state{margin:24px 0 16px!important;font-size:16px!important}
+#rlScreens #rank170Panel .rl-action.primary,#rlScreens .rl5-lobby .rl-action.primary{display:flex!important;align-items:center!important;justify-content:space-between!important;background:#df3046!important;border:1px solid #fa4659!important;border-radius:4px!important;color:white!important;padding:12px 18px!important;min-height:48px!important;font-style:normal!important;max-width:320px!important}
+#rlScreens #rank170Panel .rl-action.primary b,#rlScreens .rl5-lobby .rl-action b{font-style:normal!important;font-size:15px!important}
+#rlScreens #rank170Panel .rl-action.primary:disabled,#rlScreens .rl5-lobby .rl-action.primary:disabled{opacity:.5!important}
+#rlScreens #rank170Panel.u174-searching [data-op=net-ranked]{display:none!important}
+#rlScreens #rank170Panel [data-op=net-rank-cancel170]{min-height:44px;padding:10px 18px!important;border-radius:4px}
+#rlScreens #rank170Panel .u174-radar{position:absolute;right:6%;top:50%;width:min(34%,340px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none}
+#rlScreens .u174-radar i{position:absolute;inset:3%;border:1px solid #8796ad36;border-radius:50%}
+#rlScreens .u174-radar i:nth-child(2){inset:17%}
+#rlScreens .u174-radar i:nth-child(3){inset:31%}
+#rlScreens .u174-radar span{position:absolute;inset:3%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 290deg,#ef425833 350deg,#f55a65aa 360deg);opacity:0}
+#rlScreens .u174-searching .u174-radar span{opacity:1;animation:u174Sweep 3s linear infinite}
+#rlScreens .u174-radar img{position:absolute;width:75%;height:75%;object-fit:contain;inset:12.5%;filter:drop-shadow(0 14px 14px #0008)}
+@keyframes u174Sweep{to{transform:rotate(360deg)}}
+#rlScreens .rl5-lobby .rl-section-title{font-size:clamp(36px,4.3vw,60px)!important;line-height:1.05!important;margin:12px 0 20px!important}
+#rlScreens .rl5-lobby .rl-net-roomrow{max-width:none!important;padding:14px 20px!important;margin:0 0 12px!important;border-radius:5px!important}
+#rlScreens .rl5-lobby .rl-net-code{font-size:clamp(24px,3.2vw,40px)!important;letter-spacing:.04em!important}
+#rlScreens .rl5-lobby .rl-net-muted{font-size:14px!important;color:#b9c3d0!important;text-transform:none!important;letter-spacing:0!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{gap:16px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{height:clamp(140px,20vw,230px)!important}
+#rlScreens .rl5-lobby .rl-net-actions{margin-top:20px!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action{border:1px solid #404956!important;border-radius:4px!important;padding:12px 18px!important;max-width:none!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action.primary{border-color:#fa4659!important;max-width:none!important}
+#rlScreens .rl5-lobby .rl-net-tip{font-size:13px!important}
+@media(max-width:700px){#rlScreens .rl5-menu #rank170Panel{padding:18px!important;min-height:0!important}#rlScreens #rank170Panel>:not(.u174-radar){max-width:100%}#rlScreens #rank170Panel .u174-radar{position:relative;right:auto;top:auto;width:150px;margin:4px auto;transform:none}#rlScreens #rank170Panel h2{font-size:25px!important}#rlScreens #rank170Panel .u172-match-state{margin:10px 0!important}#rlScreens .rl5-lobby .rl-section-title{font-size:32px!important;margin:10px 0!important}#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{gap:8px!important}#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{height:110px!important}#rlScreens .rl5-lobby .rl5-pilot-head{padding:8px!important}#rlScreens .rl5-lobby .rl5-pilot-head b{font-size:12px!important}#rlScreens .rl5-lobby .rl5-pilot-head small{font-size:9px!important}#rlScreens .rl5-lobby .rl5-pilot-foot{padding:7px!important;font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){#rlScreens .u174-radar span{animation:none!important}}
+
+/* v175: single focal point, recognizable equipped craft, reduced competition between actions. */
+#rlScreens .u172-hero:has(.u175-craft){background:radial-gradient(ellipse at 76% 42%,#353e4b 0%,#1a222e 34%,#0c1018 76%)!important}
+#rlScreens .u172-hero:has(.u175-craft)::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b1018f5,#0b1018a0 45%,#10182033),var(--art) center/cover;opacity:.22;pointer-events:none;z-index:-1}
+#rlScreens .u172-hero:has(.u175-craft) .u172-hero-copy{max-width:57%;position:relative;z-index:2}
+#rlScreens .u172-hero:has(.u175-craft) h1{font-size:clamp(34px,4.3vw,68px)!important}
+#rlScreens .u175-craft{position:absolute;right:1.5%;top:5%;width:48%;height:87%;display:grid;grid-template-rows:1fr auto;justify-items:center;pointer-events:none;z-index:1}
+#rlScreens .u175-craft img{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 22px 24px #0009)}
+#rlScreens .u175-craft span{font:600 10px/1.3 system-ui;letter-spacing:.17em;color:#c6cbd4;align-self:end}
+#rlScreens .u172-hero:has(.u175-craft) .u172-caption{left:clamp(22px,4vw,54px);right:auto;color:#aeb7c5;font-size:11px}
+#rlScreens .u172-home-grid .u172-card .r157-btn:not(.primary){background:#222934!important;border-color:#48515f!important}
+#rlScreens .u172-home-grid .u172-card:first-child .r157-btn:first-child{border-color:#e64b5c!important}
+#rlScreens .u172-home-grid .u172-card .u172-actions{gap:7px!important}
+#rlScreens .u172-home-grid .u172-card .u172-actions button{min-height:44px!important}
+#rlScreens .u172-home-grid .u172-card h2{font-style:normal!important}
+@media(min-width:701px) and (max-height:780px){#rlScreens .u172-hero{min-height:310px!important}#rlScreens .u172-home-grid .u172-card{min-height:154px!important}}
+@media(max-width:700px){#rlScreens .u172-hero:has(.u175-craft){display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0!important}#rlScreens .u175-craft{position:relative;right:auto;top:auto;width:100%;height:155px;margin-top:5px}#rlScreens .u175-craft span{display:none}#rlScreens .u172-hero:has(.u175-craft) .u172-hero-copy{max-width:100%;padding-top:0!important}#rlScreens .u172-hero:has(.u175-craft) .u172-hero-copy h1{font-size:clamp(30px,8vw,41px)!important}}
+
+/* v177 website polish, deliberately scoped to menus, never racing HUD. */
+#rlScreens .u172-hero:has(.u175-craft){isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#354253 0%,#1b2430 37%,#10151e 70%)!important;min-height:clamp(290px,31vw,405px)!important;border:1px solid #394350!important}
+#rlScreens .u172-hero:has(.u175-craft)::before{background:linear-gradient(110deg,#10151e,#19232e90 60%,#8c9bad10)!important;opacity:1!important;z-index:-1!important}
+#rlScreens .u172-hero:has(.u175-craft) .u172-hero-copy{max-width:53%;padding:clamp(24px,4vw,52px)!important}
+#rlScreens .u175-craft{right:2%;top:2%;width:49%;height:92%}
+#rlScreens .u175-craft img{filter:drop-shadow(0 22px 28px #000b)}
+#rlScreens .u175-craft span{font-size:11px;letter-spacing:.12em}
+#rlScreens .u172-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+#rlScreens .u172-home-grid .u172-card{min-height:170px!important;gap:8px!important;padding:18px!important}
+#rlScreens .u172-home-grid .u172-card h2{font-size:clamp(18px,1.8vw,25px)!important;letter-spacing:-.025em!important}
+#rlScreens .u172-home-grid .u172-card .u172-actions{margin-top:auto!important;flex-wrap:wrap}
+#rlScreens .u172-home-grid .u172-card .u172-actions button{flex:1 1 auto;min-width:0!important}
+#rlScreens .u172-header nav button[aria-current=page]{background:#242c38!important;border-radius:4px!important}
+#rlScreens .u172-mode-row button{min-height:48px!important}
+#rlScreens .u172-setup-options select{min-height:42px!important;max-width:100%!important}
+#rlScreens .u172-setup-options .v111-setting-row{gap:10px!important;align-items:center}
+#rlScreens .u172-launch{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#rlScreens .u172-launch .v111-cta{flex-shrink:0!important}
+#rlScreens .rl5-lobby .rl-net-roomrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap}
+#rlScreens .rl5-lobby .rl-net-actions{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action{flex:1 1 140px}
+#rlScreens .v111-fleet .rl-model-stage{border-radius:6px!important}
+@media(max-width:700px){
+#rlScreens .u172-hero:has(.u175-craft){min-height:0!important;gap:0}
+#rlScreens .u172-hero:has(.u175-craft) .u172-hero-copy{max-width:100%;padding:0 18px 26px!important}
+#rlScreens .u175-craft{position:relative;right:auto;top:auto;width:100%;height:138px;margin:0}
+#rlScreens .u172-home-grid{grid-template-columns:1fr!important;gap:8px!important}
+#rlScreens .u172-home-grid .u172-card{min-height:0!important;padding:13px!important;gap:5px!important}
+#rlScreens .u172-home-grid .u172-card-body{margin:0!important}
+#rlScreens .u172-home-grid .u172-card .u172-actions button{min-height:42px!important}
+#rlScreens .u172-home-grid .u172-card progress{margin:4px 0!important}
+#rlScreens .u172-launch{gap:8px!important}
+#rlScreens .u172-launch>div{min-width:0;flex:1}
+#rlScreens .u172-launch #u172RaceSummary{font-size:12px!important;line-height:1.3!important}
+#rlScreens .u172-launch .v111-cta{min-width:104px!important}
+}

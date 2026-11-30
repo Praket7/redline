@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=function(out){
+ const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(out,p),'utf8'),write=(p,s)=>fs.writeFileSync(path.join(out,p),s);
+ function rep(s,a,b,n=1){assert.equal(s.split(a).length-1,n,'v165 '+a.slice(0,100));return s.split(a).join(b)}
+ let session=read('session159.js');
+ session=rep(session,"const e=Error(data?.msg||data?.message||data?.error_description||'Account request failed');e.status=response.status;throw e;","const code=data?.error_code||data?.code||data?.error||'';let message=data?.msg||data?.message||data?.error_description||'Account request failed';if(response.status===429||code==='over_email_send_rate_limit'||code==='over_request_rate_limit')message='Email request limit reached. Wait before requesting another email; if your email was already confirmed, sign in instead.';else if(code==='email_address_not_authorized')message='The authentication email service cannot send to this address. REDLINE needs a configured mail provider.';else if(code==='otp_expired'||/email link is invalid or has expired/i.test(message))message='This link has expired or was already used. Try signing in first; if your email is still unconfirmed, request a fresh link.';const e=Error(message);e.code=code;e.status=response.status;throw e;");
+ session=rep(session,"async function resend(email){await auth('resend?redirect_to='+encodeURIComponent(CALLBACK),{type:'signup',email});}","let lastResend=0;async function resend(email){if(Date.now()-lastResend<60000)throw Error('Wait 60 seconds between confirmation requests.');await auth('resend?redirect_to='+encodeURIComponent(CALLBACK),{type:'signup',email});lastResend=Date.now();}");
+ write('session159.js',session);
+ let shell=read('shell159.js');
+ shell=rep(shell,"Check your email to verify your account, then sign in. If the link opens localhost, return here and sign in or use the email link help below.","If your email is new and unconfirmed, check your inbox and spam for the confirmation link. If you already verified your email, select Sign in. If the link fails, use the verification help below.");
+ shell=rep(shell,"If your account needs confirmation, a fresh email has been requested.","A fresh confirmation email has been requested if your account is unconfirmed. Check your inbox and spam. Already verified? Sign in instead.");
+ write('shell159.js',shell);
+ const src=path.join(root,'assets/fleet165'),manifestPath=path.join(src,'manifest.json');
+ let html=read('game.html');const match=html.match(/<script src="\.\/(assets\/engine163\/[a-f0-9]+\.js)"><\/script>/);assert(match);let engine=read(match[1]);
+ if(fs.existsSync(manifestPath)){
+  const m=JSON.parse(fs.readFileSync(manifestPath,'utf8')),dir=path.join(out,'assets/fleet165');fs.mkdirSync(dir,{recursive:true});const urls={},meta={};
+  for(const id of ['kestrel','blade','copper','spirit','delorean']){const x=m.files[id];assert(x.clear>640*360*.3&&x.opaque>2000&&x.triangles>1000);const bytes=fs.readFileSync(path.join(src,x.file));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),x.sha256);const file=id+'-'+x.sha256.slice(0,12)+'.webp';fs.writeFileSync(path.join(dir,file),bytes);urls[id]='assets/fleet165/'+file;meta[id]={width:x.width,height:x.height,opaque:x.opaque,transparent:x.clear,source:'exact-flight-glb'};}
+  const a=engine.indexOf('const v111Thumbs=Object.create(null);'),b=engine.indexOf('function v112RenderThumbnail',a);assert(a>=0&&b>a);engine=engine.slice(0,a)+'const v111Thumbs='+JSON.stringify(urls)+';\n const v112ThumbnailStatus={generated:'+JSON.stringify(meta)+',errors:{},pending:false,loading:null};\n function v115CacheThumbs(){}\n window.REDLINE_V112_THUMBNAILS=()=>({generated:{...v112ThumbnailStatus.generated},errors:{},pending:false});\n '+engine.slice(b);
+  const c=engine.indexOf('function v112ScheduleThumbnails(){'),d=engine.indexOf('const v111ArtCache=',c);assert(c>=0&&d>c);engine=engine.slice(0,c)+'function v112ScheduleThumbnails(){/* Prebaked exact transparent fleet: no runtime model decoding or stale image cache. */}\n '+engine.slice(d);
+  console.log('V165_STATIC_FLEET_PASS',JSON.stringify(urls));
+ }else console.log('V165_FLEET_BAKE_PENDING');
+ engine=engine.replaceAll('v164-streamlined-candidate','v165-fleet-candidate');const name='assets/engine163/'+crypto.createHash('sha256').update(engine).digest('hex').slice(0,24)+'.js';new vm.Script(engine,{filename:name});write(name,engine);if(name!==match[1])fs.unlinkSync(path.join(out,match[1]));html=html.replace(match[1],name).replaceAll('v164-streamlined-candidate','v165-fleet-candidate');write('game.html',html);
+ let css=read('flight158.css');css+='\n.rl5-ship img[data-rl5-ship],.v112-model-preview img{background:transparent!important;object-fit:contain!important}.rl5-ship img[data-rl5-ship]{animation:rl5-float 4s ease-in-out infinite!important;mix-blend-mode:normal!important}@media(prefers-reduced-motion:reduce){.rl5-ship img[data-rl5-ship]{animation:none!important}}\n';write('flight158.css',css);
+ for(const p of ['session159.js','shell159.js'])new vm.Script(read(p),{filename:p});
+ console.log('V165_AUTH_FEEDBACK_PASS');
+};

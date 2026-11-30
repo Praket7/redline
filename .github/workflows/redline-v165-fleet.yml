@@ -1,0 +1,42 @@
+name: REDLINE v165 floating fleet bake
+on:
+  pull_request:
+    branches: [frontend-v158-flight]
+    paths: ['scripts/bake165.cjs','.github/workflows/redline-v165-fleet.yml']
+permissions:
+  contents: write
+concurrency:
+  group: redline-v165-fleet
+  cancel-in-progress: true
+jobs:
+  fleet:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'frontend-v159-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: frontend-v159-release
+      - id: check
+        run: |
+          if test -f assets/fleet165/manifest.json; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.ready != 'true'
+        run: REDLINE_BAKE=1 node scripts/build159.cjs
+      - if: steps.check.outputs.ready != 'true'
+        run: npm install --no-save playwright@1.51.1 && npx playwright install --with-deps chromium
+      - if: steps.check.outputs.ready != 'true'
+        run: |
+          python3 -m http.server 8765 --directory dist159 >/tmp/fleet165-http.log 2>&1 &
+          node scripts/bake165.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v165-transparent-fleet
+          path: assets/fleet165/
+      - if: steps.check.outputs.ready != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/fleet165
+          git commit -m "v165 verified transparent original vehicle art"
+          git pull --rebase origin frontend-v159-release
+          git push origin HEAD:frontend-v159-release
