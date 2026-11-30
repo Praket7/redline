@@ -65,3 +65,75 @@ html body.rl-play[data-u172-race=trial] :is(#rlAimHint,#rlReticle),html body.rl-
 #rlScreens .v111-fleet-detail h2{font-size:22px!important}
 #rlScreens .v111-fleet-detail .v111-cta,#rlScreens .v111-fleet-detail .r157-btn{min-height:44px!important}
 @media(max-width:700px){#rlScreens .u172-home-grid{grid-template-columns:1fr!important}#rlScreens .u172-home-grid .u172-card{padding:14px!important}#rlScreens .u172-hero{min-height:215px!important}#rlScreens .u172-hero-copy{padding:18px!important}#rlScreens .u172-mode-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#rlScreens .u172-circuits .v111-track-card{height:112px!important}#rlScreens .u172-circuits .v111-track-name{padding:9px!important}#rlScreens .u172-setup-options label{gap:8px!important}#rlScreens .u172-launch{bottom:calc(66px + env(safe-area-inset-bottom))!important}#rlScreens .u173-online-heading{align-items:flex-start;flex-wrap:wrap}#rlScreens .u172-online-nav{gap:6px!important}}
+
+
+/* v174 art-directed menu polish. Only menu selectors: racing overlays remain transparent. */
+#rlScreens .u172-home,#rlScreens .u172-play{max-width:1440px!important;padding-inline:clamp(16px,3.4vw,50px)!important;background:transparent!important}
+#rlScreens .u172-hero{min-height:clamp(310px,35vw,435px)!important;border-radius:8px!important;background:linear-gradient(90deg,rgba(8,11,17,.96),rgba(8,11,17,.77) 34%,rgba(8,11,17,.06) 78%),linear-gradient(0deg,rgba(8,11,17,.65),transparent 35%),var(--art) center 55%/cover no-repeat!important;box-shadow:0 18px 36px #0004}
+#rlScreens .u172-hero-copy{max-width:76%;padding:clamp(22px,4vw,54px)!important}
+#rlScreens .u172-hero-copy h1{font-size:clamp(36px,5.4vw,78px)!important;line-height:.98!important;margin:12px 0 16px!important;letter-spacing:-.045em!important;text-wrap:balance}
+#rlScreens .u172-hero-copy p{margin:0 0 25px!important;color:#e5e7ed!important}
+#rlScreens .u172-hero-copy .r157-btn{min-height:48px!important;padding:12px 22px!important}
+#rlScreens .u172-home-grid{gap:16px!important;margin-top:18px!important}
+#rlScreens .u172-home-grid .u172-card{min-height:168px;border:1px solid #303743!important;background:linear-gradient(145deg,#1c222c,#11151c 72%)!important;padding:18px!important;box-shadow:0 8px 24px #0003}
+#rlScreens .u172-home-grid .u172-card:first-child{border-top-color:#a83d4a!important}
+#rlScreens .u172-home-grid .u172-card .u172-eyebrow{letter-spacing:.11em;font-size:10px;color:#aeb8c8}
+#rlScreens .u172-home-grid .u172-card-body img{width:96px;height:64px;border-radius:4px}
+#rlScreens .u172-home-grid .u172-card h2{font-size:clamp(17px,1.7vw,24px)!important;line-height:1.18!important}
+#rlScreens .u172-home-grid .u172-card progress{height:4px}
+#rlScreens .u172-foot{padding:12px 0!important}
+#rlScreens .u172-foot .r157-btn{min-height:36px!important}
+#rlScreens .u172-circuits .v111-track-card{height:clamp(135px,17vw,220px)!important;border-radius:6px!important;isolation:isolate}
+#rlScreens .u172-circuits .v111-track-card:not(.selected) .rl-pick-state{display:none!important}
+#rlScreens .u172-circuits .v111-track-card.selected{box-shadow:0 0 0 1px #ff4155,0 5px 18px #e92c4420!important}
+#rlScreens .u172-circuits .v111-track-name{background:linear-gradient(0deg,#0a0d14e8,#0a0d1400)!important;left:0!important;right:0!important;bottom:0!important;padding:18px 14px 12px!important}
+#rlScreens .u172-circuits .v111-track-name strong{font-size:clamp(15px,1.5vw,24px)!important}
+#rlScreens .u172-mode-row button{border-radius:5px!important;background:#151a22}
+#rlScreens .u172-mode-row button[aria-pressed=true]{background:linear-gradient(135deg,#3a202b,#201b23)!important}
+#rlScreens .u172-setup-options .v111-segment button{min-width:40px!important;min-height:36px!important;font-size:14px!important}
+#rlScreens .u172-setup-options label,#rlScreens .u172-setup-options .v111-setting-row{min-height:42px!important}
+#rlScreens .u172-setup #v111CourseOverview,#rlScreens .u172-setup-options{border-color:#303743!important;background:#151a22!important}
+#rlScreens .u172-setup .v111-micro{display:none!important}
+#rlScreens .u172-launch{background:#151a22!important;border-color:#303743!important}
+#rlScreens .u172-launch .v111-cta{min-width:205px!important}
+#rlScreens .u172-header nav button{color:#b9c1cd!important}
+#rlScreens .u172-header nav button[aria-current=page]{color:#fff!important}
+#rlScreens .u172-header nav button:hover{color:white!important}
+#rlScreens .u172-header .v111-brand{letter-spacing:-.055em!important}
+#rlScreens .rl5-menu,#rlScreens .rl5-lobby{max-width:1180px!important;width:100%!important;box-sizing:border-box;margin-inline:auto!important;padding-inline:clamp(16px,4vw,48px)!important;padding-top:104px!important}
+#rlScreens .u173-online-heading{margin-bottom:16px!important}
+#rlScreens .u172-online-nav{margin:12px 0!important}
+#rlScreens .rl5-menu .rl5-rank-panel,#rlScreens .rl5-menu .rl5-private,#rlScreens .rl5-menu .rl5-public-list{max-width:none!important;min-height:0!important;background:linear-gradient(145deg,#1b212c,#121720)!important;border-color:#343c49!important;border-radius:7px!important}
+#rlScreens .rl5-menu .rl5-rank-panel{padding:24px!important}
+#rlScreens .rl5-menu .rl5-callsign{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important}
+#rlScreens .rl5-menu .rl5-callsign input{min-width:0!important;flex:1!important}
+#rlScreens .rl5-menu .rl5-callsign label{white-space:nowrap!important}
+#rlScreens .rl5-menu .rl-net-status:empty,#rlScreens .rl5-lobby .rl-net-tip:empty{display:none!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#rlScreens .rl5-lobby .rl5-airframes:has(button:disabled):not(:has(button:not(:disabled))){display:none!important}
+#rlScreens .rl5-lobby .rl-net-actions{gap:12px!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action{min-height:48px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{min-height:150px!important}
+#rlScreens .p123 .rl-section-title,#rlScreens .p123 h1{letter-spacing:-.03em!important}
+#rlScreens .u172-subnav{margin-bottom:14px!important}
+#rlScreens :is(button,select,input):focus-visible{outline:2px solid #ff6679!important;outline-offset:3px!important}
+@media(max-width:700px){
+#rlScreens .u172-home,#rlScreens .u172-play{padding-inline:14px!important}
+#rlScreens .u172-hero{min-height:232px!important;background-position:center!important}
+#rlScreens .u172-hero-copy{max-width:100%;padding:18px!important}
+#rlScreens .u172-hero-copy h1{font-size:clamp(30px,8.8vw,42px)!important;margin:8px 0 12px!important}
+#rlScreens .u172-hero-copy p{margin-bottom:15px!important;font-size:13px!important}
+#rlScreens .u172-hero-copy .r157-btn{padding:10px 14px!important;min-height:44px!important}
+#rlScreens .u172-home-grid{gap:10px!important;margin-top:10px!important}
+#rlScreens .u172-home-grid .u172-card{min-height:0!important;padding:14px!important}
+#rlScreens .u172-home-grid .u172-card-body img{width:78px;height:54px}
+#rlScreens .u172-circuits .v111-track-card{height:128px!important}
+#rlScreens .u172-circuits .v111-track-name{padding:12px 8px 8px!important}
+#rlScreens .u172-circuits .v111-track-name strong{font-size:14px!important}
+#rlScreens .u172-launch .v111-cta{min-width:108px!important}
+#rlScreens .rl5-menu,#rlScreens .rl5-lobby{padding-top:20px!important;padding-inline:14px!important}
+#rlScreens .rl5-menu .rl5-rank-panel,#rlScreens .rl5-menu .rl5-private{padding:14px!important}
+#rlScreens .rl5-menu .rl5-callsign{gap:8px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{min-height:100px!important}
+}
+@media(prefers-reduced-motion:no-preference){#rlScreens .u172-mode-row button,#rlScreens .u172-circuits button,#rlScreens .u172-actions button{transition:border-color .15s,background-color .15s,box-shadow .15s!important}}
