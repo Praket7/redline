@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cryp
 module.exports=function(out){
  const read=p=>fs.readFileSync(path.join(out,p),'utf8'),write=(p,s)=>fs.writeFileSync(path.join(out,p),s);
  const t=JSON.parse(fs.readFileSync(path.join(__dirname,'ui172-templates.json'),'utf8'));
- function rep(s,a,b){assert.equal(s.split(a).length-1,1,'v172 '+a.slice(0,120));return s.replace(a,b)}
+ function rep(s,a,b){assert.equal(s.split(a).length-1,1,'v172 '+a.slice(0,120));return s.replace(a,()=>b)}
  function span(s,a,b,v){const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i,'v172 span '+a);return s.slice(0,i)+v+'\n '+s.slice(j)}
  let html=read('game.html'),m=html.match(/<script src="\.\/(assets\/engine163\/[a-f0-9]+\.js)"><\/script>/);assert(m);let s=read(m[1]),home=read('home169.js');
  function common(x){x=span(x,'const head=()=>','const title=',t.nav);return x;}
@@ -33,7 +33,7 @@ module.exports=function(out){
  s=rep(s,"if(el.dataset.p123Section){screens.querySelectorAll('[data-p123-section]').forEach(b=>b.classList.toggle('active',b===el));screens.querySelector('#p123-'+el.dataset.p123Section)?.scrollIntoView({behavior:config.reducedMotion?'instant':'smooth',block:'start'});return;}","if(el.dataset.p123Section){ui172Settings(el.dataset.p123Section);return;}");
  s=rep(s,"function show(screen){",fs.readFileSync(path.join(__dirname,'ui172-decorate.js'),'utf8')+'\n function show(screen){');
  // Simplify end-of-race actions without losing the replay or data analysis.
- s=rep(s,'<button class="v111-surface" data-op="replay"><span class="v112-action-symbol">↻</span> RESTART</button>','<button class="v111-cta" data-op="replay"><b>\${REDLINE_S4.selection()?.mode===\\'daily\\'?\\'Retry challenge\\':\\'Race again\\'}</b></button>'.replaceAll("\\'","'").replace('\\$','$'));
+ s=rep(s,"<button class=\"v111-surface\" data-op=\"replay\"><span class=\"v112-action-symbol\">↻</span> RESTART</button>","<button class=\"v111-cta\" data-op=\"replay\"><b>${REDLINE_S4.selection()?.mode==='daily'?'Retry challenge':'Race again'}</b></button>");
  s=rep(s,'<button class="v111-cta" data-op="track-menu"><b>NEXT RACE</b>','<button class="v111-surface" data-op="track-menu"><b>Change setup</b>');
  // Mode-aware overlay styling does not touch native cockpit geometry/instruments.
  s=rep(s,"function frame(dt){s4UpdateHud();","function frame(dt){s4UpdateHud();if(current==='race'){const special=REDLINE_S4.selection()?.mode;document.body.dataset.u172Race=REDLINE_ONLINE.isRacing?'online':special==='free'?'free':special==='combat'?'combat':config.bots===0?'trial':'race';}");
