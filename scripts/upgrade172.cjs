@@ -55,8 +55,19 @@ module.exports=function(out){
  home=rep(home,"if(op==='quick157'){enter('course',{race:true});return;}","if(op==='quick157'||op==='daily-race172'){enter('course',{race:true,daily:op==='daily-race172'});return;}");
  // Auth form still owns guest credentials. The guest enters online directly.
  let shell=read('shell159.js');shell=shell.replaceAll('Continue as guest','Play online as guest');
+
+ // Fit the real hangar camera to the actual preview viewport, including mobile.
+ s=rep(s,"const v115CameraKey=screen+'|'+innerWidth+'|'+innerHeight;","const stage172=screen==='solo'?document.querySelector('.rl-garage .rl-model-stage')?.getBoundingClientRect():null;const v115CameraKey=screen+'|'+innerWidth+'|'+innerHeight+'|'+(stage172?[Math.round(stage172.left),Math.round(stage172.top),Math.round(stage172.width),Math.round(stage172.height),model?.uuid].join('|'):'');");
+ s=rep(s,"if(compact){left=w*.05;right=w*.95;}","if(compact&&!stage172){left=w*.05;right=w*.95;}if(stage172&&stage172.width>40){left=stage172.left+12;right=stage172.right-12;}");
+ s=rep(s,"const boundedR=Math.min(150,r);","const body172=screen==='solo'&&model?v115WorldBody(model):null;const size172=body172?.getSize(new THREE.Vector3());const center172=body172?.getCenter(new THREE.Vector3());const height172=Math.max(120,(stage172?.height||h)*.78);const fit172=size172?Math.max(22,Math.hypot(size172.x,size172.z)*.66/(tangent*available/h),size172.y*.85/(tangent*height172/h)):r;const boundedR=Math.min(150,screen==='solo'&&stage172?fit172:r);");
+ s=rep(s,"if(!compact&&(screen==='landing'||screen==='solo'))camera.setViewOffset(w,h,w*.5-focusX,0,w,h);","if(screen==='solo'&&stage172)camera.setViewOffset(w,h,w*.5-focusX,h*.5-(stage172.top+stage172.height*.48),w,h);else if(!compact&&(screen==='landing'||screen==='solo'))camera.setViewOffset(w,h,w*.5-focusX,0,w,h);");
+ s=rep(s,"camera.lookAt(new THREE.Vector3(5,screen==='solo'?7.2:6.0,4));camera.updateMatrixWorld(true);","camera.lookAt(center172||new THREE.Vector3(5,screen==='solo'?7.2:6.0,4));camera.updateMatrixWorld(true);");
+ s=s.replace("const personal=screens.querySelector('.v111-personal');","const personal=screens.querySelector('[data-op=\"test-flight172\"]');");
+ // The daily race's constraints must survive an engine/map handoff.
+ s=rep(s,"if(!REDLINE_ONLINE.isRacing)launch();","if(!REDLINE_ONLINE.isRacing){if(REDLINE_S4.selection()?.mode==='daily'){REDLINE_S2.setGhost('off');}launch();}");
+
  // Style sheets are applied last on both the engine and lightweight home.
- const css=fs.readFileSync(path.join(__dirname,'ui172.css'),'utf8');
+ const css=fs.readFileSync(path.join(__dirname,'ui172.css'),'utf8')+"\n/* Final spacing and focus pass: fixed header has its own reserved space. */\n@media(min-width:701px){#rlScreens .u172-play{padding-top:94px!important}#rlScreens .u172-header nav button{display:flex!important;align-items:center;gap:7px!important}}\n#rlScreens .rl5-menu .rl-section-title,#rlScreens .p123 h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important}\n#rlScreens .rl5-menu .rl-back{display:none!important}\n#rlScreens .rl5-menu .rl5-rank-panel{max-width:780px;margin-inline:auto}\n#rlScreens .u172-match-state{font-size:16px!important;line-height:1.5!important;color:#f5f5f5!important}\n#rlScreens .rl5-menu #rlOnlineName{max-width:340px}\n#rlScreens .v111-fleet-list .v111-nav-arrow svg{transform:rotate(-90deg)}\n#rlScreens .v111-fleet .rl-model-stage{overflow:hidden}\n@media(max-width:700px){#rlScreens .u172-play{padding-top:24px!important}#rlScreens .u172-header nav button{display:flex!important;flex-direction:column!important}}\n";
  for(const f of ['flight158.css','home169.css'])write(f,read(f)+'\n'+css);
  for(const [n,v] of [['home169.js',home],['shell159.js',shell]]){new vm.Script(v,{filename:n});write(n,v)}
  const file='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';new vm.Script(s,{filename:file});write(file,s);if(file!==m[1])fs.unlinkSync(path.join(out,m[1]));write('game.html',html.replace(m[1],file));console.log('V172_UI_BUILD_PASS');
