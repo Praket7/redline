@@ -28,6 +28,18 @@ module.exports=function(out){
  s=rep(s,'<details class="v111-personal"><summary>PILOT & TRAIL SETTINGS</summary>\${REDLINE_PRODUCT.garageModule()}</details>'.replace('\\$','$'),'');
  s=rep(s,'<button class="v111-cta" data-op="course-next"><b>CHOOSE CIRCUIT</b>', '<button class="r157-btn" data-op="test-flight172">Test flight</button><button class="v111-cta" data-op="course-next"><b>Race setup</b>');
  s=s.replace("['TURN @ 120',stats.turnDeg,'°/S'","['HANDLING',stats.turnDeg,'°/S'").replace("['ACCEL',stats.acceleration,'U/S²'","['ACCELERATION',stats.acceleration,'U/S²'").replace("['BOOST TARGET',stats.boostSpeed","['BOOST SPEED',stats.boostSpeed");
+
+ // Hide queue actions unless relevant; never show a false active ranked service.
+ s=rep(s,"<button class=\"rl5-small\" data-op=\"net-rank-cancel170\" '+(!signed?'disabled':'')+'>Cancel queue</button><button class=\"rl5-small\" data-op=\"net-rank-rejoin\" '+(!signed?'disabled':'')+'>Resume queue / match</button>","'+(signed&&rank170Busy?'<button class=\"rl5-small\" data-op=\"net-rank-cancel170\">Cancel queue</button>':signed&&rank170Profile?.queue?'<button class=\"rl5-small\" data-op=\"net-rank-rejoin\">Resume queue / match</button><button class=\"rl5-small\" data-op=\"net-rank-cancel170\">Cancel queue</button>':'')+'");
+ s=rep(s,"<p role=\"status\" id=\"rank170Status\">","<p class=\"u172-match-state\" role=\"status\" id=\"rank170Status\">");
+ // Saved settings are restored on leaving a fixed event, not when retrying it.
+ s=rep(s,"function go(target){","function go(target){if(['landing','course','solo','career','multiplayer'].includes(target)&&!REDLINE_ONLINE.isRacing)restoreDaily172(false);");
+ home=rep(home,"config=readConfig();","config=readConfig();restoreDaily172(true);");
+ // Eliminate the 160 ms course-menu flash on pending direct launch.
+ s=rep(s,"setTimeout(()=>{if(!REDLINE_ONLINE.isRacing)launch();},160);","if(!REDLINE_ONLINE.isRacing)launch();");
+ // Keep old data-management tools accessible; use the current central account session for sign-out.
+ s=s.replace('Race rivals with tactical systems and a hit objective.','Race rivals and land at least one direct hit.').replace('Local skill progression','Career challenge points').replace('Local profile (not ranked)','Local player XP').replace('Flight Passport total','Local race total').replace("rank=best.length?'LOCAL ONLY':'UNRANKED'","rank=best.length?'Local records':'No records yet'").replace('No sessions recorded in this version yet.','Complete your first race to see your results here.');
+
  // Career links and settings section behavior are shared for all pages.
  s=rep(s,"screens.scrollTop=0;if(screen==='career')","ui172Decorate(screen);screens.scrollTop=0;if(screen==='career')");
  s=rep(s,"if(el.dataset.p123Section){screens.querySelectorAll('[data-p123-section]').forEach(b=>b.classList.toggle('active',b===el));screens.querySelector('#p123-'+el.dataset.p123Section)?.scrollIntoView({behavior:config.reducedMotion?'instant':'smooth',block:'start'});return;}","if(el.dataset.p123Section){ui172Settings(el.dataset.p123Section);return;}");
