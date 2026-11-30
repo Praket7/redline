@@ -119,6 +119,18 @@ module.exports=function(out){
  s=s.replace("CASUAL SHARED WORLD · All human pilots share authoritative movement, gates, hazards and combat.","");
  s=s.replace("Swipe or use arrow keys. Selecting an aircraft equips it for your next race.","Select aircraft");
 
+
+ // v174 final ranked presentation: keep semantic buttons and existing RPCs, reduce redundant copy.
+ s=rep(s,'<section class="rl5-rank-panel" id="rank170Panel"><div><div><small>COMPETITIVE / SEASON ONE</small>',"<section class=\"rl5-rank-panel '+(rank170Busy?'u174-searching':'')+'\" id=\"rank170Panel\"><div><div><small>SEASON 01</small>");
+ s=rep(s,"<p class=\"u172-match-state\" role=\"status\" id=\"rank170Status\">","<div class=\"u174-radar\" aria-hidden=\"true\"><i></i><i></i><i></i><span></span><img src=\"assets/fleet165/kestrel.webp\" alt=\"\"></div><p class=\"u172-match-state\" role=\"status\" id=\"rank170Status\">");
+ s=rep(s,"<b>FIND RANKED MATCH</b><span>→</span>","<b>Find ranked match</b><span>→</span>");
+ s=rep(s,"<div class=\"rl-overline\">REDLINE / \${ranked?'RANKED':'PRIVATE ROOM'}</div>".replace('\\$','$'),"");
+ s=rep(s,"<span class=\"rl-net-label\">\${ranked?'SKILL-BASED MATCHMAKING':'ROOM CODE / SHARE WITH FRIENDS'}</span>".replace('\\$','$'),"<span class=\"rl-net-label\">\${ranked?'CIRCUIT':'ROOM CODE'}</span>".replace('\\$','$'));
+ s=rep(s,"\${courseName()} · \${totalGates()} CHECKPOINTS · \${host?'YOU ARE THE HOST':'WAITING FOR HOST'} · \${members.length}/\${cap} PILOTS · \${safeText(status)} · \${networkLabel()} \${onlineFresh()?'● LIVE':'○ CONNECTING'}".replaceAll('\\$','$'),"\${ranked?'3 laps · ':courseName()+' · '}\${members.length}/\${cap} pilots · \${members.filter(p=>p.ready&&p.online).length} ready · \${SHARED.connected?'Connected':'Connecting…'}".replaceAll('\\$','$'));
+ s=rep(s,"<b>START RACE</b><span>\${allReady?'SYNCED COUNTDOWN':'WAIT FOR READY'}</span>".replace('\\$','$'),"<b>Start race</b><span>\${allReady?'→':'Waiting for pilots'}</span>".replace('\\$','$'));
+ s=rep(s,"<b>\${self?.ready?'MARK NOT READY':'READY UP'}</b><span>\${self?.ready?'✓ READY':'SET READY'}</span>".replaceAll('\\$','$'),"<b>\${self?.ready?'Not ready':'Ready'}</b><span>\${self?.ready?'✓':'→'}</span>".replaceAll('\\$','$'));
+ s=rep(s,"<small>\${rankName(prof)} \${p.id===room.host_id?'· HOST':''}</small>".replaceAll('\\$','$'),"<small>\${prof?rankName(prof):ranked?'Rating pending':''} \${p.id===room.host_id?'· HOST':''}</small>".replaceAll('\\$','$'));
+
  // Style sheets are applied last on both the engine and lightweight home.
  const css=fs.readFileSync(path.join(__dirname,'ui172.css'),'utf8')+"\n/* Final spacing and focus pass: fixed header has its own reserved space. */\n@media(min-width:701px){#rlScreens .u172-play{padding-top:94px!important}#rlScreens .u172-header nav button{display:flex!important;align-items:center;gap:7px!important}}\n#rlScreens .rl5-menu .rl-section-title,#rlScreens .p123 h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important}\n#rlScreens .rl5-menu .rl-back{display:none!important}\n#rlScreens .rl5-menu .rl5-rank-panel{max-width:780px;margin-inline:auto}\n#rlScreens .u172-match-state{font-size:16px!important;line-height:1.5!important;color:#f5f5f5!important}\n#rlScreens .rl5-menu #rlOnlineName{max-width:340px}\n#rlScreens .v111-fleet-list .v111-nav-arrow svg{transform:none!important}\n#rlScreens .v111-fleet .rl-model-stage{overflow:hidden}\n@media(max-width:700px){#rlScreens .u172-play{padding-top:24px!important}#rlScreens .u172-header nav button{display:flex!important;flex-direction:column!important}}\n";
  for(const f of ['flight158.css','home169.css'])write(f,read(f)+'\n'+css);
