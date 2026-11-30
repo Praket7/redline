@@ -137,3 +137,35 @@ html body.rl-play[data-u172-race=trial] :is(#rlAimHint,#rlReticle),html body.rl-
 #rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{min-height:100px!important}
 }
 @media(prefers-reduced-motion:no-preference){#rlScreens .u172-mode-row button,#rlScreens .u172-circuits button,#rlScreens .u172-actions button{transition:border-color .15s,background-color .15s,box-shadow .15s!important}}
+
+
+/* Ranked search and lobby: no decorative controls, no repeated status text. */
+#rlScreens .rl5-menu #rank170Panel{position:relative;overflow:hidden;isolation:isolate;min-height:310px!important;padding:28px!important;background:radial-gradient(ellipse at 80% 50%,#28303d 0,#171c26 35%,#11161e 76%)!important}
+#rlScreens #rank170Panel>:not(.u174-radar){position:relative;z-index:1;max-width:55%}
+#rlScreens #rank170Panel h2{font-size:clamp(25px,3vw,38px)!important;line-height:1.08!important;margin:10px 0!important}
+#rlScreens #rank170Panel .u172-match-state{margin:24px 0 16px!important;font-size:16px!important}
+#rlScreens #rank170Panel .rl-action.primary,#rlScreens .rl5-lobby .rl-action.primary{display:flex!important;align-items:center!important;justify-content:space-between!important;background:#df3046!important;border:1px solid #fa4659!important;border-radius:4px!important;color:white!important;padding:12px 18px!important;min-height:48px!important;font-style:normal!important;max-width:320px!important}
+#rlScreens #rank170Panel .rl-action.primary b,#rlScreens .rl5-lobby .rl-action b{font-style:normal!important;font-size:15px!important}
+#rlScreens #rank170Panel .rl-action.primary:disabled,#rlScreens .rl5-lobby .rl-action.primary:disabled{opacity:.5!important}
+#rlScreens #rank170Panel.u174-searching [data-op=net-ranked]{display:none!important}
+#rlScreens #rank170Panel [data-op=net-rank-cancel170]{min-height:44px;padding:10px 18px!important;border-radius:4px}
+#rlScreens #rank170Panel .u174-radar{position:absolute;right:6%;top:50%;width:min(34%,340px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none}
+#rlScreens .u174-radar i{position:absolute;inset:3%;border:1px solid #8796ad36;border-radius:50%}
+#rlScreens .u174-radar i:nth-child(2){inset:17%}
+#rlScreens .u174-radar i:nth-child(3){inset:31%}
+#rlScreens .u174-radar span{position:absolute;inset:3%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 290deg,#ef425833 350deg,#f55a65aa 360deg);opacity:0}
+#rlScreens .u174-searching .u174-radar span{opacity:1;animation:u174Sweep 3s linear infinite}
+#rlScreens .u174-radar img{position:absolute;width:75%;height:75%;object-fit:contain;inset:12.5%;filter:drop-shadow(0 14px 14px #0008)}
+@keyframes u174Sweep{to{transform:rotate(360deg)}}
+#rlScreens .rl5-lobby .rl-section-title{font-size:clamp(36px,4.3vw,60px)!important;line-height:1.05!important;margin:12px 0 20px!important}
+#rlScreens .rl5-lobby .rl-net-roomrow{max-width:none!important;padding:14px 20px!important;margin:0 0 12px!important;border-radius:5px!important}
+#rlScreens .rl5-lobby .rl-net-code{font-size:clamp(24px,3.2vw,40px)!important;letter-spacing:.04em!important}
+#rlScreens .rl5-lobby .rl-net-muted{font-size:14px!important;color:#b9c3d0!important;text-transform:none!important;letter-spacing:0!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{gap:16px!important}
+#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{height:clamp(140px,20vw,230px)!important}
+#rlScreens .rl5-lobby .rl-net-actions{margin-top:20px!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action{border:1px solid #404956!important;border-radius:4px!important;padding:12px 18px!important;max-width:none!important}
+#rlScreens .rl5-lobby .rl-net-actions .rl-action.primary{border-color:#fa4659!important;max-width:none!important}
+#rlScreens .rl5-lobby .rl-net-tip{font-size:13px!important}
+@media(max-width:700px){#rlScreens .rl5-menu #rank170Panel{padding:18px!important;min-height:0!important}#rlScreens #rank170Panel>:not(.u174-radar){max-width:100%}#rlScreens #rank170Panel .u174-radar{position:relative;right:auto;top:auto;width:150px;margin:4px auto;transform:none}#rlScreens #rank170Panel h2{font-size:25px!important}#rlScreens #rank170Panel .u172-match-state{margin:10px 0!important}#rlScreens .rl5-lobby .rl-section-title{font-size:32px!important;margin:10px 0!important}#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"]{gap:8px!important}#rlScreens .rl5-lobby .rl-net-pilots[data-cap="2"] .rl5-ship{height:110px!important}#rlScreens .rl5-lobby .rl5-pilot-head{padding:8px!important}#rlScreens .rl5-lobby .rl5-pilot-head b{font-size:12px!important}#rlScreens .rl5-lobby .rl5-pilot-head small{font-size:9px!important}#rlScreens .rl5-lobby .rl5-pilot-foot{padding:7px!important;font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){#rlScreens .u174-radar span{animation:none!important}}
