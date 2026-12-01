@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=function(out){
+const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s);
+let html=read('game.html'),engine=html.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],s=read(engine);
+const rep=(a,b)=>{assert.equal(s.split(a).length-1,1,'v200 '+a.slice(0,100));s=s.replace(a,()=>b);};
+for(const id of ['podracer','apex','batmobile','skycar'])rep('assets/fleet165/'+id+'.webp','assets/fleet165/'+id+'-v200.webp');
+rep("key.intensity*=.38;rim.intensity*=.42;fill.intensity*=.55;ambient.intensity*=.82;scene.environmentIntensity=.78;const ceilingProfile=x=>archY(x);",
+"// One stable studio lighting rig; no inverse-distance spikes or architectural lights in vehicle shaders.\n for(const l of [...scene.children])if(l.isLight&&l!==ambient)scene.remove(l);ambient.intensity=.70;ambient.color.setHex(0xe0e7f0);ambient.groundColor.setHex(0x343944);const r200Light=(color,intensity,pos)=>{const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.target.position.set(5,7.6,4);scene.add(l,l.target);};r200Light(0xfff5e9,1.55,[-13,24,-15]);r200Light(0xd7e5ff,.85,[20,23,30]);r200Light(0xe6edff,.48,[18,16,-21]);scene.environmentIntensity=.65;const ceilingProfile=x=>archY(x);");
+rep("floorMat.customProgramCacheKey=()=> 'redline-v116-stable-planar-floor';",
+"floorMat.customProgramCacheKey=()=> 'redline-v116-stable-planar-floor';\n // Architecture is color-stable and inexpensive: its textured dark palette is independent of vehicle lighting.\n floorMat.color.setHex(0x626d79);wallMat.color.setHex(0x46515e);roofMat.color.setHex(0x46505d);const r200StudioMaterials=new Map();scene.traverse(o=>{if(!o.isMesh)return;const convert=m=>{if(!m?.isMeshStandardMaterial&&!m?.isMeshPhysicalMaterial)return m;if(!r200StudioMaterials.has(m)){const b=new THREE.MeshBasicMaterial({color:m.color.clone(),map:m.map,side:m.side,opacity:m.opacity,transparent:m.transparent,vertexColors:m.vertexColors,depthWrite:m.depthWrite,toneMapped:false});b.name='REDLINE dark architecture '+m.name;r200StudioMaterials.set(m,b);}return r200StudioMaterials.get(m);};o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);o.castShadow=false;o.receiveShadow=false;});shadow.visible=true;penumbra.visible=true;");
+rep("const cap=REDLINE_MOBILE?.66:.88;","const cap=REDLINE_MOBILE?.60:.75;");
+rep("renderer.toneMappingExposure=.82;","renderer.toneMappingExposure=.78;");
+rep("renderer.shadowMap.enabled=!window.REDLINE_SOFTWARE161;renderer.shadowMap.autoUpdate=false;\n   renderer.shadowMap.needsUpdate=refresh;\n   if(refresh){key.shadow.needsUpdate=true;v115LastShadow=now;v115ShadowKey=shadowKey;v115Perf.shadowUpdates++;}",
+"renderer.shadowMap.enabled=false;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;");
+rep("exposure:.82};window.REDLINE_HANGAR_QA.reflection=","exposure:.78,studio:'fixed-dark-architecture',lights:scene.children.filter(o=>o.isLight).length,shadowPasses:v115Perf.shadowUpdates};window.REDLINE_HANGAR_QA.reflection=");
+rep("return{scene,camera,update,beginExit,renderHangar,","return{scene,camera,update,beginExit,renderHangar,get moving(){return !!(showroomSwitch||showroomExit||showroomDrag||!showroomSelectionInitialized||!model?.visible||visibleAirframe!==(window.redlineUI?.config.model||'kestrel')||elapsed<1.5);},");
+rep("const menuScreen=redlineUI.current,showroomVisible=menuScreen==='solo';\n   if(showroomVisible||menuScreen!==v115MenuScreen)REDLINE_SHOWROOM.update(dt);\n   else window.REDLINE_SHOWROOM.noteHiddenFrame();",
+"const menuScreen=redlineUI.current,showroomVisible=menuScreen==='solo',menuChanged=menuScreen!==v115MenuScreen;\n   r200MenuElapsed=Math.min(.18,r200MenuElapsed+dt);const moving=REDLINE_SHOWROOM.moving,updateInterval=moving?1/30:1/12;\n   if(menuChanged||(showroomVisible&&r200MenuElapsed>=updateInterval)){REDLINE_SHOWROOM.update(Math.min(.12,r200MenuElapsed));r200MenuElapsed=0;}else if(!showroomVisible)window.REDLINE_SHOWROOM.noteHiddenFrame();");
+rep("let r199LoadQueue=Promise.resolve(),r199Evictions=0,r199PeakRigs=0,r199MenuDpr=null;","let r199LoadQueue=Promise.resolve(),r199Evictions=0,r199PeakRigs=0,r199MenuDpr=null,r200MenuElapsed=0;");
+rep("n-lastMenuFrame152>=(window.REDLINE_SOFTWARE161?120:60)","n-lastMenuFrame152>=(REDLINE_SHOWROOM.moving?(window.REDLINE_SOFTWARE161?80:40):125)");
+s=s.replaceAll("window.REDLINE_RELEASE='v199-hangar-stability-release'","window.REDLINE_RELEASE='v200-color-stable-showroom'");new vm.Script(s);const next='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';write(next,s);fs.unlinkSync(path.join(out,engine));html=html.replace(engine,next);
+html=html.replace('</head>','<style id="r200-fleet-cutouts">#rlScreens #rl45ModelTrack .v112-model-preview{background:transparent!important}#rlScreens #rl45ModelTrack .v112-model-preview img{background:transparent!important;filter:none!important;object-fit:contain!important}</style></head>');write('game.html',html);
+for(const id of ['podracer','apex','batmobile','skycar'])assert(fs.existsSync(path.join(out,'assets/fleet165/'+id+'-v200.webp')));
+console.log('V200_COLOR_STABLE_STUDIO_AND_ALPHA_CARDS_PASS');
+};
