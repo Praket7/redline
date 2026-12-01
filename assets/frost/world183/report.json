@@ -1,0 +1,18 @@
+{
+  "sourceBytes": 109857972,
+  "baseBytes": 35582461,
+  "detailBytes": 34449417,
+  "maxError": 0.0016311981953549548,
+  "quantized": 365,
+  "hybrid": 1305,
+  "worldTiles": 332,
+  "worldOriginal": 1642938,
+  "worldFull": 1532979,
+  "worldProxy": 688830,
+  "worldMaxError": 0.0019999933429062366,
+  "baseTriangles": 2539929,
+  "fullTriangles": 4355056,
+  "count": 1315,
+  "baseMeshes": 951,
+  "streamTiles": 364
+}
