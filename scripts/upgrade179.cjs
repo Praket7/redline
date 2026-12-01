@@ -1,0 +1,50 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+module.exports=function(out){
+const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s),rep=(s,a,b)=>{assert.equal(s.split(a).length-1,1,'v179 anchor '+a.slice(0,110));return s.replace(a,()=>b);};
+const frost=path.join(out,'assets/frost'),original=JSON.parse(read('assets/frost/meshes.json')),optimized=JSON.parse(read('assets/frost/geometry179/meshes.json'));
+require('./verify179.cjs')(frost);
+assert.equal(original.meshes.length,optimized.meshes.length);
+assert(optimized.triangles<original.triangles);
+for(let i=0;i<original.meshes.length;i++){const a=original.meshes[i],b=optimized.meshes[i];assert.equal(a.name,b.name);assert.deepEqual(a.bounds,b.bounds);if(!/^spruce-(detail|mid):/.test(a.name)){assert.equal(a.vertices,b.vertices);assert.equal(a.triangles,b.triangles);assert.equal(a.bytes,b.bytes);}}
+write('assets/frost/meshes.json',JSON.stringify(optimized));
+// Keep original source packs in Git; the deployed build uses only the versioned optimized packs.
+for(const n of original.packs)fs.rmSync(path.join(frost,n));
+const snowDir=path.join(frost,'snow179');
+for(const n of ['atlas-diff.webp','atlas-nor_gl.jpg','atlas-rough.jpg'])assert(fs.existsSync(path.join(snowDir,n)),n);
+for(const n of fs.readdirSync(snowDir))if(!['atlas-diff.webp','atlas-nor_gl.jpg','atlas-rough.jpg','sources.json'].includes(n))fs.rmSync(path.join(snowDir,n));
+for(const n of ['atlas-diff.jpg','atlas-nor_gl.jpg','atlas-rough.jpg'])fs.rmSync(path.join(frost,n));
+let f=read('assets/frost/runtime.js');
+f=rep(f,"const [manifest,exported]=await Promise.all([json('meshes.json'),prep()]);","const started=performance.now();const manifestPromise=json('meshes.json'),collisionPromise=prep();");
+f=rep(f,"let names=['atlas-diff.jpg','atlas-nor_gl.jpg','atlas-rough.jpg','sky-log.png','winter-panorama.jpg','spruce-atlas.png','env-prefilter.png'];let tx=await Promise.all(names.map(n=>loader.loadAsync(BASE+n)));","let names=['snow179/atlas-diff.webp','snow179/atlas-nor_gl.jpg','snow179/atlas-rough.jpg','sky-log.png','winter-panorama.jpg','spruce-atlas.png','env-prefilter.png'];const texturePromise=Promise.all(names.map(n=>loader.loadAsync(BASE+n)));const [manifest,exported,tx]=await Promise.all([manifestPromise,collisionPromise,texturePromise]);stats.assetPrepMs=performance.now()-started;stats.snowSources=['Snow003','Snow015'];");
+f=rep(f,"stats.textureNames=names.slice();","stats.textureNames=names.slice();stats.geometryRevision='179-forest-qem';stats.originalTriangles="+original.triangles+";");
+const a=f.indexOf("const worker=new Worker(BASE+'mesh161-worker.js');"),b=f.indexOf("stats.worker=true;",a);assert(a>=0&&b>a);
+f=f.slice(0,a)+`const workerCount=Math.min(3,Math.max(1,Math.floor((navigator.hardwareConcurrency||4)/3)));const pool=Array.from({length:workerCount},()=>{const worker=new Worker(BASE+'mesh161-worker.js');let seq=0,pending=null;worker.onmessage=({data})=>{if(!pending||pending.id!==data.id)return;const p=pending;pending=null;data.ok?p.resolve(data):p.reject(Error(data.error));};worker.onerror=e=>{if(pending){const p=pending;pending=null;p.reject(Error(e.message||'Frost worker failed'));}};return {worker,work:(message,transfer=[])=>new Promise((resolve,reject)=>{const id=++seq;pending={id,resolve,reject};worker.postMessage({...message,id},transfer);})};});const close=()=>pool.forEach(w=>w.worker.terminate());window.addEventListener('pagehide',close,{once:true});stats.workerCount=workerCount;`+f.slice(b);
+f=rep(f,"let nextPack=binary(manifest.packs[0]);try{for(let p=0;p<manifest.packs.length;p++){const pack=await nextPack;if(p+1<manifest.packs.length)nextPack=binary(manifest.packs[p+1]);await work({kind:'pack',bytes:pack},[pack]);for(const item of manifest.meshes.filter(m=>m.pack===p)){","let packCursor=0;const packItems=Array.from({length:manifest.packs.length},()=>[]);for(const item of manifest.meshes)packItems[item.pack].push(item);const decodeStart=performance.now();try{await Promise.all(pool.map(async({work})=>{for(;;){const p=packCursor++;if(p>=manifest.packs.length)break;const pack=await binary(manifest.packs[p]);await work({kind:'pack',bytes:pack},[pack]);for(const item of packItems[p]){");
+f=rep(f,"}}finally{close();window.removeEventListener('pagehide',close);}","}}));stats.meshDecodeMs=performance.now()-decodeStart;}finally{close();window.removeEventListener('pagehide',close);}");
+f=rep(f,"mesh.onBeforeRender=(_r,_s,c)=>{uniforms.eye.value.copy(c.position).divideScalar(SCALE);uniforms.objectOffset.value.copy(mesh.position);(isGlass?glass:mat).uniformsNeedUpdate=true};","mesh.onBeforeRender=(_r,_s,c)=>setViewUniforms(c,mesh.position,isGlass?glass:mat);if(!cabin){mesh.updateMatrix();mesh.matrixAutoUpdate=false;}");
+f=rep(f,"const cabins=[];let rendered=0;","const cabins=[];let rendered=0;const viewScratch=new T.Vector3();function setViewUniforms(c,offset,material){viewScratch.copy(c.position).divideScalar(SCALE);if(!uniforms.eye.value.equals(viewScratch)||!uniforms.objectOffset.value.equals(offset)){uniforms.eye.value.copy(viewScratch);uniforms.objectOffset.value.copy(offset);material.uniformsNeedUpdate=true;}}");
+f=rep(f,"shadowRoot.add(shadow)","if(!cabin){shadow.updateMatrix();shadow.matrixAutoUpdate=false;}shadowRoot.add(shadow)");
+f=rep(f,"reflection.onBeforeRender=(_r,_s,c)=>{uniforms.eye.value.copy(c.position).divideScalar(SCALE);uniforms.objectOffset.value.copy(reflection.position);mat.uniformsNeedUpdate=true};reflectionRoot.add(reflection)","reflection.onBeforeRender=(_r,_s,c)=>setViewUniforms(c,reflection.position,mat);if(!cabin){reflection.updateMatrix();reflection.matrixAutoUpdate=false;}reflectionRoot.add(reflection)");
+f=rep(f,"mesh.userData.frostCenter=geom.boundingSphere.center.clone();","mesh.userData.frostCenter=geom.boundingSphere.center.clone();");
+f=rep(f,"if(cabin)cabins.push({mesh,shadow,reflection,cabin});","mesh.userData.frostShadow=shadow;mesh.userData.frostReflection=reflection;if(cabin)cabins.push({mesh,shadow,reflection,cabin});");
+f=rep(f,"const dist=Math.max(0,eye.distanceTo(c.clone().add(mesh.position))-r);","viewScratch.copy(c).add(mesh.position);const dist=Math.max(0,eye.distanceTo(viewScratch)-r);");
+f=rep(f,"if(mesh.visible)visible++;","if(mesh.userData.frostShadow)mesh.userData.frostShadow.visible=mesh.visible;if(mesh.userData.frostReflection)mesh.userData.frostReflection.visible=mesh.visible;if(mesh.visible)visible++;");
+f=rep(f,"const cap=window.REDLINE_SOFTWARE161?250:370;","const cap=window.REDLINE_SOFTWARE161?200:uniforms.qualityLevel.value===2?235:uniforms.qualityLevel.value===1?300:370;");
+f=rep(f,"(detail?cap:950)","(detail?cap:uniforms.qualityLevel.value===2?740:950)");
+f=rep(f,"stats.phase='ready';","stats.phase='ready';stats.totalBuildMs=performance.now()-started;");
+new vm.Script(f);write('assets/frost/runtime.js',f);
+let w=read('assets/frost/mesh161-worker.js');
+w=rep(w,"self.onmessage=async","const halfLUT=new Float32Array(65536);for(let i=0;i<halfLUT.length;i++)halfLUT[i]=half(i);\nself.onmessage=async");
+w=rep(w,"pack.slice(item.offset,item.offset+item.bytes)","new Uint8Array(pack,item.offset,item.bytes)");
+w=rep(w,"half(view.getUint16(at+18+j*2,true))","halfLUT[view.getUint16(at+18+j*2,true)]");
+new vm.Script(w);write('assets/frost/mesh161-worker.js',w);
+let s=read('assets/frost/shaders.js');
+s=rep(s,"vec3 w=pow(abs(n),vec3(4.));w/=max(.0001,w.x+w.y+w.z);return tileSample(tex,p.zy*scale,tile,worldDX.zy*scale,worldDY.zy*scale)*w.x+tileSample(tex,p.xz*scale,tile,worldDX.xz*scale,worldDY.xz*scale)*w.y+tileSample(tex,p.xy*scale,tile,worldDX.xy*scale,worldDY.xy*scale)*w.z;","vec3 w=pow(abs(n),vec3(4.));w/=max(.0001,w.x+w.y+w.z);if(w.y>.97)return tileSample(tex,p.xz*scale,tile,worldDX.xz*scale,worldDY.xz*scale);if(w.x>.97)return tileSample(tex,p.zy*scale,tile,worldDX.zy*scale,worldDY.zy*scale);if(w.z>.97)return tileSample(tex,p.xy*scale,tile,worldDX.xy*scale,worldDY.xy*scale);return tileSample(tex,p.zy*scale,tile,worldDX.zy*scale,worldDY.zy*scale)*w.x+tileSample(tex,p.xz*scale,tile,worldDX.xz*scale,worldDY.xz*scale)*w.y+tileSample(tex,p.xy*scale,tile,worldDX.xy*scale,worldDY.xy*scale)*w.z;");
+s=rep(s,"grad+=scanGrad(p,gn,tile,scale)*normalStrength*amount*fade*(1.-smoothstep(100.,650.,d));","float normalFade=fade*(1.-smoothstep(100.,650.,d));if(normalFade>.015)grad+=scanGrad(p,gn,tile,scale)*normalStrength*amount*normalFade;");
+s=rep(s,"float scale=mix(.42,.035,smoothstep(45.,650.,d));","float scale=.32;"); // stable world-space UV: no texture swimming as the camera moves
+s=rep(s,"scanLayer(8,scale,snowWeight,.96,.66","scanLayer(8,scale,snowWeight,.99,.80");
+s=rep(s,"scanLayer(9,.55,packedScan*.53,.91,.85","scanLayer(9,.55,packedScan*.68,.88,.85");
+new vm.Script(s);write('assets/frost/shaders.js',s);
+console.log('V179_FROST_OPTIMIZATION_PASS triangles='+optimized.triangles+' packs='+optimized.packs.length);
+};

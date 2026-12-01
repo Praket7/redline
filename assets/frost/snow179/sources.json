@@ -1,0 +1,50 @@
+{
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "asset": "Snow003",
+      "atlasTile": 8,
+      "source": "https://ambientcg.com/view?id=Snow003",
+      "license": "CC0-1.0",
+      "files": {
+        "Color": {
+          "file": "Snow003-Color.jpg",
+          "sha256": "675daabff0eb65fb8ef1563fbc5681003a198a02ba38ae965ad19ea5199782b7"
+        },
+        "NormalGL": {
+          "file": "Snow003-NormalGL.jpg",
+          "sha256": "a47a7159f9a29d4a79da80e62924e910e6950f6b38c69699b0c559ab221838d0"
+        },
+        "Roughness": {
+          "file": "Snow003-Roughness.jpg",
+          "sha256": "b3925081b995b151dacca649d3d30b81fbc062a0161bfb3f19f1296031aade97"
+        }
+      }
+    },
+    {
+      "asset": "Snow015",
+      "atlasTile": 9,
+      "source": "https://ambientcg.com/view?id=Snow015",
+      "license": "CC0-1.0",
+      "files": {
+        "Color": {
+          "file": "Snow015-Color.jpg",
+          "sha256": "e346e382d7dfe6d3bc91bee79977682ede86436bdf5730d8d45b70b4b364118c"
+        },
+        "NormalGL": {
+          "file": "Snow015-NormalGL.jpg",
+          "sha256": "7404152391bf5d0386130ce1da962c97fe60116ebd66b0b477882a067ab8a82a"
+        },
+        "Roughness": {
+          "file": "Snow015-Roughness.jpg",
+          "sha256": "201febfd4d5e71b6136735aa7db0c40defbdddcee0cb9d4e059bbd4645d12ab4"
+        },
+        "AmbientOcclusion": {
+          "file": "Snow015-AmbientOcclusion.jpg",
+          "sha256": "c9da923a5a74007d8af750262c32ae438ac95a1df99f60b208e8661cd12ab928"
+        }
+      }
+    }
+  ],
+  "notes": "1K source channels, wrapped 16-pixel gutters; AO in G, authored snow transmission in B. Original nonsnow atlas tiles retained."
+}

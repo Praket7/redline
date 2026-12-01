@@ -1,0 +1,800 @@
+{
+  "originalTriangles": 6457048,
+  "optimizedTriangles": 4355056,
+  "originalBytes": 165227475,
+  "optimizedBytes": 97431712,
+  "foliage": [
+    {
+      "name": "spruce-detail:-6:4",
+      "oldTriangles": 167960,
+      "newTriangles": 70543,
+      "oldBytes": 4890837,
+      "newBytes": 2125266,
+      "error": 0.00022005123901180923
+    },
+    {
+      "name": "spruce-detail:-5:5",
+      "oldTriangles": 545376,
+      "newTriangles": 229057,
+      "oldBytes": 16239393,
+      "newBytes": 6844187,
+      "error": 0.00021996369468979537
+    },
+    {
+      "name": "spruce-detail:-5:6",
+      "oldTriangles": 359632,
+      "newTriangles": 151045,
+      "oldBytes": 10722237,
+      "newBytes": 4540531,
+      "error": 0.0002242553309770301
+    },
+    {
+      "name": "spruce-detail:-6:6",
+      "oldTriangles": 484276,
+      "newTriangles": 203394,
+      "oldBytes": 15864906,
+      "newBytes": 6763370,
+      "error": 0.00039504855521954596
+    },
+    {
+      "name": "spruce-detail:-6:5",
+      "oldTriangles": 108332,
+      "newTriangles": 45496,
+      "oldBytes": 3316971,
+      "newBytes": 1450781,
+      "error": 0.00022424194321502
+    },
+    {
+      "name": "spruce-detail:-5:7",
+      "oldTriangles": 15808,
+      "newTriangles": 6638,
+      "oldBytes": 436941,
+      "newBytes": 200865,
+      "error": 0.00028285704320296645
+    },
+    {
+      "name": "spruce-detail:-4:6",
+      "oldTriangles": 11856,
+      "newTriangles": 4978,
+      "oldBytes": 323371,
+      "newBytes": 151574,
+      "error": 0.0002290805714437738
+    },
+    {
+      "name": "spruce-detail:-5:4",
+      "oldTriangles": 148200,
+      "newTriangles": 62244,
+      "oldBytes": 4385590,
+      "newBytes": 1892504,
+      "error": 0.00023036429774947464
+    },
+    {
+      "name": "spruce-detail:-4:5",
+      "oldTriangles": 21736,
+      "newTriangles": 9128,
+      "oldBytes": 609095,
+      "newBytes": 276314,
+      "error": 0.00020695698913186789
+    },
+    {
+      "name": "spruce-detail:-4:4",
+      "oldTriangles": 59280,
+      "newTriangles": 24896,
+      "oldBytes": 1727571,
+      "newBytes": 760486,
+      "error": 0.00022869139502290636
+    },
+    {
+      "name": "spruce-detail:-6:7",
+      "oldTriangles": 3952,
+      "newTriangles": 1658,
+      "oldBytes": 96409,
+      "newBytes": 50100,
+      "error": 0.0010310269426554441
+    },
+    {
+      "name": "spruce-detail:-1:-1",
+      "oldTriangles": 100776,
+      "newTriangles": 42324,
+      "oldBytes": 3042026,
+      "newBytes": 1332051,
+      "error": 0.00022834804258309305
+    },
+    {
+      "name": "spruce-detail:-4:3",
+      "oldTriangles": 82992,
+      "newTriangles": 34855,
+      "oldBytes": 2421912,
+      "newBytes": 1044546,
+      "error": 0.00019775984401348978
+    },
+    {
+      "name": "spruce-detail:-3:1",
+      "oldTriangles": 51376,
+      "newTriangles": 21576,
+      "oldBytes": 1512089,
+      "newBytes": 651664,
+      "error": 0.00020228985522408038
+    },
+    {
+      "name": "spruce-detail:-1:0",
+      "oldTriangles": 110656,
+      "newTriangles": 46473,
+      "oldBytes": 3354898,
+      "newBytes": 1461366,
+      "error": 0.00024823230342008173
+    },
+    {
+      "name": "spruce-detail:-2:1",
+      "oldTriangles": 134368,
+      "newTriangles": 56434,
+      "oldBytes": 4034311,
+      "newBytes": 1734399,
+      "error": 0.00022796803386881948
+    },
+    {
+      "name": "spruce-detail:-1:-2",
+      "oldTriangles": 15808,
+      "newTriangles": 6638,
+      "oldBytes": 459516,
+      "newBytes": 206593,
+      "error": 0.00041353137930855155
+    },
+    {
+      "name": "spruce-detail:-2:0",
+      "oldTriangles": 108680,
+      "newTriangles": 45645,
+      "oldBytes": 3257866,
+      "newBytes": 1391963,
+      "error": 0.00021579003077931702
+    },
+    {
+      "name": "spruce-detail:1:-2",
+      "oldTriangles": 73112,
+      "newTriangles": 30705,
+      "oldBytes": 2163127,
+      "newBytes": 932852,
+      "error": 0.0002272883284604177
+    },
+    {
+      "name": "spruce-detail:-2:2",
+      "oldTriangles": 67184,
+      "newTriangles": 28216,
+      "oldBytes": 1995266,
+      "newBytes": 858749,
+      "error": 0.00023633772798348218
+    },
+    {
+      "name": "spruce-detail:-1:1",
+      "oldTriangles": 29640,
+      "newTriangles": 12448,
+      "oldBytes": 870895,
+      "newBytes": 385223,
+      "error": 0.0003452325181569904
+    },
+    {
+      "name": "spruce-detail:1:-3",
+      "oldTriangles": 37544,
+      "newTriangles": 15768,
+      "oldBytes": 1083986,
+      "newBytes": 468584,
+      "error": 0.00026445896946825087
+    },
+    {
+      "name": "spruce-detail:0:-1",
+      "oldTriangles": 67184,
+      "newTriangles": 28216,
+      "oldBytes": 2025861,
+      "newBytes": 893068,
+      "error": 0.00023634529497940093
+    },
+    {
+      "name": "spruce-detail:0:-2",
+      "oldTriangles": 104728,
+      "newTriangles": 43975,
+      "oldBytes": 3155416,
+      "newBytes": 1383042,
+      "error": 0.00024089563521556556
+    },
+    {
+      "name": "spruce-detail:2:-3",
+      "oldTriangles": 25688,
+      "newTriangles": 10786,
+      "oldBytes": 732605,
+      "newBytes": 326309,
+      "error": 0.0002796318440232426
+    },
+    {
+      "name": "spruce-detail:0:0",
+      "oldTriangles": 11856,
+      "newTriangles": 4978,
+      "oldBytes": 341516,
+      "newBytes": 154648,
+      "error": 0.0005352516891434789
+    },
+    {
+      "name": "spruce-detail:-3:2",
+      "oldTriangles": 86944,
+      "newTriangles": 36513,
+      "oldBytes": 2578979,
+      "newBytes": 1107695,
+      "error": 0.00022005417849868536
+    },
+    {
+      "name": "spruce-detail:-4:2",
+      "oldTriangles": 21736,
+      "newTriangles": 9128,
+      "oldBytes": 610756,
+      "newBytes": 277199,
+      "error": 0.00043075240682810545
+    },
+    {
+      "name": "spruce-detail:-3:3",
+      "oldTriangles": 41496,
+      "newTriangles": 17427,
+      "oldBytes": 1208419,
+      "newBytes": 530674,
+      "error": 0.0002200043381890282
+    },
+    {
+      "name": "spruce-detail:-5:3",
+      "oldTriangles": 19760,
+      "newTriangles": 8298,
+      "oldBytes": 554115,
+      "newBytes": 252101,
+      "error": 0.0003759348765015602
+    },
+    {
+      "name": "spruce-detail:-2:-1",
+      "oldTriangles": 3952,
+      "newTriangles": 1658,
+      "oldBytes": 103338,
+      "newBytes": 53107,
+      "error": 0.0007907205144874752
+    },
+    {
+      "name": "spruce-detail:1:-1",
+      "oldTriangles": 3952,
+      "newTriangles": 1658,
+      "oldBytes": 102074,
+      "newBytes": 51148,
+      "error": 0.001577664283104241
+    },
+    {
+      "name": "spruce-mid:0:-2",
+      "oldTriangles": 17226,
+      "newTriangles": 10680,
+      "oldBytes": 718691,
+      "newBytes": 395173,
+      "error": 0.0017600099090486765
+    },
+    {
+      "name": "spruce-mid:-4:3",
+      "oldTriangles": 13464,
+      "newTriangles": 8346,
+      "oldBytes": 553009,
+      "newBytes": 303005,
+      "error": 0.0021201528143137693
+    },
+    {
+      "name": "spruce-mid:-3:1",
+      "oldTriangles": 26136,
+      "newTriangles": 16204,
+      "oldBytes": 1097101,
+      "newBytes": 598674,
+      "error": 0.002126975217834115
+    },
+    {
+      "name": "spruce-mid:-5:4",
+      "oldTriangles": 19404,
+      "newTriangles": 12030,
+      "oldBytes": 809756,
+      "newBytes": 439712,
+      "error": 0.0021274052560329437
+    },
+    {
+      "name": "spruce-mid:-1:-1",
+      "oldTriangles": 19404,
+      "newTriangles": 12030,
+      "oldBytes": 814980,
+      "newBytes": 453640,
+      "error": 0.0021238867193460464
+    },
+    {
+      "name": "spruce-mid:1:-3",
+      "oldTriangles": 2970,
+      "newTriangles": 1841,
+      "oldBytes": 111277,
+      "newBytes": 67213,
+      "error": 0.002007222967222333
+    },
+    {
+      "name": "spruce-mid:-4:2",
+      "oldTriangles": 10692,
+      "newTriangles": 6629,
+      "oldBytes": 438385,
+      "newBytes": 242015,
+      "error": 0.0020177157130092382
+    },
+    {
+      "name": "spruce-mid:-3:2",
+      "oldTriangles": 19206,
+      "newTriangles": 11907,
+      "oldBytes": 804482,
+      "newBytes": 437086,
+      "error": 0.002012966200709343
+    },
+    {
+      "name": "spruce-mid:-2:1",
+      "oldTriangles": 31878,
+      "newTriangles": 19764,
+      "oldBytes": 1341860,
+      "newBytes": 731894,
+      "error": 0.0020711873658001423
+    },
+    {
+      "name": "spruce-mid:-1:0",
+      "oldTriangles": 15642,
+      "newTriangles": 9698,
+      "oldBytes": 654700,
+      "newBytes": 365937,
+      "error": 0.0021830773912370205
+    },
+    {
+      "name": "spruce-mid:-4:4",
+      "oldTriangles": 16038,
+      "newTriangles": 9943,
+      "oldBytes": 664671,
+      "newBytes": 362872,
+      "error": 0.002070395974442363
+    },
+    {
+      "name": "spruce-mid:-3:3",
+      "oldTriangles": 18612,
+      "newTriangles": 11539,
+      "oldBytes": 772552,
+      "newBytes": 420032,
+      "error": 0.0021824240684509277
+    },
+    {
+      "name": "spruce-mid:-1:1",
+      "oldTriangles": 2772,
+      "newTriangles": 2135,
+      "oldBytes": 105943,
+      "newBytes": 78115,
+      "error": 0.0024879840202629566
+    },
+    {
+      "name": "spruce-mid:-2:0",
+      "oldTriangles": 12870,
+      "newTriangles": 7978,
+      "oldBytes": 534285,
+      "newBytes": 298887,
+      "error": 0.002489747479557991
+    },
+    {
+      "name": "spruce-mid:-5:5",
+      "oldTriangles": 12078,
+      "newTriangles": 7488,
+      "oldBytes": 498183,
+      "newBytes": 272052,
+      "error": 0.0021240205969661474
+    },
+    {
+      "name": "spruce-mid:0:-1",
+      "oldTriangles": 7524,
+      "newTriangles": 4661,
+      "oldBytes": 306503,
+      "newBytes": 174366,
+      "error": 0.0024399699177592993
+    },
+    {
+      "name": "spruce-mid:1:-2",
+      "oldTriangles": 2376,
+      "newTriangles": 1515,
+      "oldBytes": 87566,
+      "newBytes": 55733,
+      "error": 0.002488604513928294
+    },
+    {
+      "name": "spruce-mid:-1:-2",
+      "oldTriangles": 21582,
+      "newTriangles": 13380,
+      "oldBytes": 902107,
+      "newBytes": 495650,
+      "error": 0.0016911900602281094
+    },
+    {
+      "name": "spruce-mid:2:-3",
+      "oldTriangles": 1386,
+      "newTriangles": 1080,
+      "oldBytes": 47937,
+      "newBytes": 38048,
+      "error": 0.0024756931234151125
+    },
+    {
+      "name": "spruce-mid:-2:2",
+      "oldTriangles": 7920,
+      "newTriangles": 5496,
+      "oldBytes": 321142,
+      "newBytes": 200719,
+      "error": 0.002489686943590641
+    },
+    {
+      "name": "spruce-mid:-5:3",
+      "oldTriangles": 2178,
+      "newTriangles": 1746,
+      "oldBytes": 79811,
+      "newBytes": 61576,
+      "error": 0.00248361355625093
+    },
+    {
+      "name": "spruce-mid:-4:5",
+      "oldTriangles": 11484,
+      "newTriangles": 7120,
+      "oldBytes": 468158,
+      "newBytes": 256907,
+      "error": 0.0023376825265586376
+    },
+    {
+      "name": "spruce-mid:-6:5",
+      "oldTriangles": 990,
+      "newTriangles": 613,
+      "oldBytes": 34212,
+      "newBytes": 22176,
+      "error": 0.0018560896860435605
+    },
+    {
+      "name": "spruce-mid:-6:4",
+      "oldTriangles": 18810,
+      "newTriangles": 11662,
+      "oldBytes": 781984,
+      "newBytes": 425330,
+      "error": 0.0020712341647595167
+    },
+    {
+      "name": "spruce-mid:-3:4",
+      "oldTriangles": 5940,
+      "newTriangles": 3682,
+      "oldBytes": 236257,
+      "newBytes": 135340,
+      "error": 0.0022831468377262354
+    },
+    {
+      "name": "spruce-mid:-4:1",
+      "oldTriangles": 19800,
+      "newTriangles": 12276,
+      "oldBytes": 826258,
+      "newBytes": 452000,
+      "error": 0.00239162496291101
+    },
+    {
+      "name": "spruce-mid:-5:1",
+      "oldTriangles": 3960,
+      "newTriangles": 2557,
+      "oldBytes": 153500,
+      "newBytes": 94772,
+      "error": 0.002487927209585905
+    },
+    {
+      "name": "spruce-mid:-5:0",
+      "oldTriangles": 2178,
+      "newTriangles": 1614,
+      "oldBytes": 80559,
+      "newBytes": 58846,
+      "error": 0.002481937874108553
+    },
+    {
+      "name": "spruce-mid:-4:0",
+      "oldTriangles": 22572,
+      "newTriangles": 13994,
+      "oldBytes": 939226,
+      "newBytes": 517874,
+      "error": 0.00223561841994524
+    },
+    {
+      "name": "spruce-mid:-3:0",
+      "oldTriangles": 12672,
+      "newTriangles": 7855,
+      "oldBytes": 524149,
+      "newBytes": 292341,
+      "error": 0.0021283207461237907
+    },
+    {
+      "name": "spruce-mid:-4:-1",
+      "oldTriangles": 2970,
+      "newTriangles": 2052,
+      "oldBytes": 113352,
+      "newBytes": 76585,
+      "error": 0.0024603998754173517
+    },
+    {
+      "name": "spruce-mid:-3:-1",
+      "oldTriangles": 16632,
+      "newTriangles": 10311,
+      "oldBytes": 695153,
+      "newBytes": 385752,
+      "error": 0.002285770606249571
+    },
+    {
+      "name": "spruce-mid:-2:-2",
+      "oldTriangles": 8118,
+      "newTriangles": 5033,
+      "oldBytes": 326765,
+      "newBytes": 185185,
+      "error": 0.002182035706937313
+    },
+    {
+      "name": "spruce-mid:-2:-1",
+      "oldTriangles": 13662,
+      "newTriangles": 8470,
+      "oldBytes": 565717,
+      "newBytes": 315112,
+      "error": 0.0020130020566284657
+    },
+    {
+      "name": "spruce-mid:0:-3",
+      "oldTriangles": 1782,
+      "newTriangles": 1297,
+      "oldBytes": 64928,
+      "newBytes": 47651,
+      "error": 0.0024864948354661465
+    },
+    {
+      "name": "spruce-mid:5:-2",
+      "oldTriangles": 2772,
+      "newTriangles": 1718,
+      "oldBytes": 103052,
+      "newBytes": 62206,
+      "error": 0.0016877761809155345
+    },
+    {
+      "name": "spruce-mid:4:-2",
+      "oldTriangles": 3366,
+      "newTriangles": 2188,
+      "oldBytes": 128292,
+      "newBytes": 80205,
+      "error": 0.002485894598066807
+    },
+    {
+      "name": "spruce-mid:5:-1",
+      "oldTriangles": 13860,
+      "newTriangles": 8593,
+      "oldBytes": 572373,
+      "newBytes": 318659,
+      "error": 0.0019530555000528693
+    },
+    {
+      "name": "spruce-mid:4:-1",
+      "oldTriangles": 17424,
+      "newTriangles": 10802,
+      "oldBytes": 728427,
+      "newBytes": 401773,
+      "error": 0.0018184611108154058
+    },
+    {
+      "name": "spruce-mid:4:0",
+      "oldTriangles": 29700,
+      "newTriangles": 18414,
+      "oldBytes": 1243009,
+      "newBytes": 681459,
+      "error": 0.0020126882009208202
+    },
+    {
+      "name": "spruce-mid:5:0",
+      "oldTriangles": 14058,
+      "newTriangles": 8979,
+      "oldBytes": 578743,
+      "newBytes": 332290,
+      "error": 0.002483909483999014
+    },
+    {
+      "name": "spruce-mid:3:1",
+      "oldTriangles": 13068,
+      "newTriangles": 8098,
+      "oldBytes": 534376,
+      "newBytes": 295726,
+      "error": 0.0024388893507421017
+    },
+    {
+      "name": "spruce-mid:3:0",
+      "oldTriangles": 3564,
+      "newTriangles": 2209,
+      "oldBytes": 135469,
+      "newBytes": 80957,
+      "error": 0.002123767277225852
+    },
+    {
+      "name": "spruce-mid:2:3",
+      "oldTriangles": 594,
+      "newTriangles": 438,
+      "oldBytes": 20510,
+      "newBytes": 16299,
+      "error": 0.0024072222877293825
+    },
+    {
+      "name": "spruce-mid:0:4",
+      "oldTriangles": 9504,
+      "newTriangles": 6316,
+      "oldBytes": 387223,
+      "newBytes": 228564,
+      "error": 0.002490118145942688
+    },
+    {
+      "name": "spruce-mid:-1:3",
+      "oldTriangles": 13068,
+      "newTriangles": 8101,
+      "oldBytes": 541083,
+      "newBytes": 298372,
+      "error": 0.002071302616968751
+    },
+    {
+      "name": "spruce-mid:0:3",
+      "oldTriangles": 5742,
+      "newTriangles": 3735,
+      "oldBytes": 228265,
+      "newBytes": 137483,
+      "error": 0.0024861101992428303
+    },
+    {
+      "name": "spruce-mid:-1:4",
+      "oldTriangles": 16830,
+      "newTriangles": 10434,
+      "oldBytes": 703599,
+      "newBytes": 384087,
+      "error": 0.0021212343126535416
+    },
+    {
+      "name": "spruce-mid:-2:4",
+      "oldTriangles": 22176,
+      "newTriangles": 13748,
+      "oldBytes": 924767,
+      "newBytes": 500156,
+      "error": 0.002012937795370817
+    },
+    {
+      "name": "spruce-mid:-2:3",
+      "oldTriangles": 7326,
+      "newTriangles": 5081,
+      "oldBytes": 293977,
+      "newBytes": 183713,
+      "error": 0.0024843914434313774
+    },
+    {
+      "name": "spruce-mid:-2:5",
+      "oldTriangles": 10494,
+      "newTriangles": 6923,
+      "oldBytes": 428079,
+      "newBytes": 250231,
+      "error": 0.002487983088940382
+    },
+    {
+      "name": "spruce-mid:-3:5",
+      "oldTriangles": 17622,
+      "newTriangles": 10924,
+      "oldBytes": 732813,
+      "newBytes": 397247,
+      "error": 0.0020702951587736607
+    },
+    {
+      "name": "spruce-mid:-3:6",
+      "oldTriangles": 14256,
+      "newTriangles": 8838,
+      "oldBytes": 590866,
+      "newBytes": 321894,
+      "error": 0.0022374093532562256
+    },
+    {
+      "name": "spruce-mid:-4:6",
+      "oldTriangles": 25542,
+      "newTriangles": 15836,
+      "oldBytes": 1065910,
+      "newBytes": 571497,
+      "error": 0.0021836499217897654
+    },
+    {
+      "name": "spruce-mid:-4:7",
+      "oldTriangles": 19998,
+      "newTriangles": 12397,
+      "oldBytes": 831406,
+      "newBytes": 448421,
+      "error": 0.002128233201801777
+    },
+    {
+      "name": "spruce-mid:-3:7",
+      "oldTriangles": 6930,
+      "newTriangles": 4950,
+      "oldBytes": 275305,
+      "newBytes": 177079,
+      "error": 0.002485854085534811
+    },
+    {
+      "name": "spruce-mid:-5:7",
+      "oldTriangles": 27720,
+      "newTriangles": 17186,
+      "oldBytes": 1162559,
+      "newBytes": 624205,
+      "error": 0.002070536371320486
+    },
+    {
+      "name": "spruce-mid:-5:6",
+      "oldTriangles": 12474,
+      "newTriangles": 7733,
+      "oldBytes": 515361,
+      "newBytes": 281236,
+      "error": 0.0019002401968464255
+    },
+    {
+      "name": "spruce-mid:-6:7",
+      "oldTriangles": 18810,
+      "newTriangles": 11662,
+      "oldBytes": 779583,
+      "newBytes": 422895,
+      "error": 0.002290132222697139
+    },
+    {
+      "name": "spruce-mid:-6:6",
+      "oldTriangles": 6930,
+      "newTriangles": 4425,
+      "oldBytes": 276345,
+      "newBytes": 160423,
+      "error": 0.0024824205320328474
+    },
+    {
+      "name": "spruce-mid:-8:3",
+      "oldTriangles": 6732,
+      "newTriangles": 4450,
+      "oldBytes": 268011,
+      "newBytes": 162146,
+      "error": 0.0024946758057922125
+    },
+    {
+      "name": "spruce-mid:-7:3",
+      "oldTriangles": 2772,
+      "newTriangles": 1749,
+      "oldBytes": 103834,
+      "newBytes": 64092,
+      "error": 0.002481639152392745
+    },
+    {
+      "name": "spruce-mid:-7:4",
+      "oldTriangles": 594,
+      "newTriangles": 502,
+      "oldBytes": 20424,
+      "newBytes": 18016,
+      "error": 0.002203219337388873
+    },
+    {
+      "name": "spruce-mid:3:-1",
+      "oldTriangles": 7326,
+      "newTriangles": 4589,
+      "oldBytes": 295971,
+      "newBytes": 170889,
+      "error": 0.0024854906369000673
+    },
+    {
+      "name": "spruce-mid:-1:-3",
+      "oldTriangles": 792,
+      "newTriangles": 612,
+      "oldBytes": 27554,
+      "newBytes": 22080,
+      "error": 0.002396852243691683
+    },
+    {
+      "name": "spruce-mid:-3:-2",
+      "oldTriangles": 594,
+      "newTriangles": 512,
+      "oldBytes": 20802,
+      "newBytes": 18325,
+      "error": 0.002027231967076659
+    },
+    {
+      "name": "spruce-mid:4:1",
+      "oldTriangles": 792,
+      "newTriangles": 642,
+      "oldBytes": 27143,
+      "newBytes": 22965,
+      "error": 0.0024864710867404938
+    }
+  ]
+}
