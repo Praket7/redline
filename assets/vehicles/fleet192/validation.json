@@ -1,0 +1,110 @@
+{
+  "podracer": {
+    "vehicle.glb": {
+      "triangles": 74776,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "e254128ae97c4c1469e8dc619e096581d2522bd005f526f899817f55479d5c68"
+    },
+    "vehicle_lod1.glb": {
+      "triangles": 57496,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "a4c1aabec7db6063f1939a07dc25c76bcb6bcfd770679a88a5e45c9732505a1e"
+    },
+    "browser": {
+      "renderer": "Canvas software",
+      "triangles": 74776,
+      "telemetry_changed": true,
+      "look_around_changed": true,
+      "errors": [],
+      "dashboard_and_seat_captures": true,
+      "detail_capture_errors": []
+    }
+  },
+  "apex": {
+    "vehicle.glb": {
+      "triangles": 65670,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "70e6b322f833e3a8aca3ffc468590a1f8cf2d44b62505ad995f847f653441ce6"
+    },
+    "vehicle_lod1.glb": {
+      "triangles": 41690,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "887c4a4706276282cc616d6c84faf9435b83eccfd1992acbe15bcddbc93f188e"
+    },
+    "browser": {
+      "renderer": "Canvas software",
+      "triangles": 65670,
+      "telemetry_changed": true,
+      "look_around_changed": true,
+      "errors": [],
+      "dashboard_and_seat_captures": true,
+      "detail_capture_errors": []
+    }
+  },
+  "batmobile": {
+    "vehicle.glb": {
+      "triangles": 64437,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "08de9fbce22837e154c11f2f5f80974a9dcbdac893f8de483118ac5b6495f9ec"
+    },
+    "vehicle_lod1.glb": {
+      "triangles": 42329,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "ce6fdbfbbdfd1fe853a9054f907e066f2e34bc26de1b288c58057f2af38038a5"
+    },
+    "browser": {
+      "renderer": "Canvas software",
+      "triangles": 64437,
+      "telemetry_changed": true,
+      "look_around_changed": true,
+      "errors": [],
+      "dashboard_and_seat_captures": true,
+      "detail_capture_errors": []
+    }
+  },
+  "skycar": {
+    "vehicle.glb": {
+      "triangles": 116416,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "60eeac2a1a239e5f763242251d907f42ce321d55e2d3ff4b037a4f0a44d3fe6e"
+    },
+    "vehicle_lod1.glb": {
+      "triangles": 77860,
+      "degenerate_faces": 0,
+      "source_non_cockpit_geometry_preserved": true,
+      "original_animations_preserved": true,
+      "dashboard_binding_preserved": true,
+      "sha256": "578658e7e1fdf79029fcfbdced4bf6a06ce94863409876728aa01c0e9d97a9b6"
+    },
+    "browser": {
+      "renderer": "Canvas software",
+      "triangles": 116416,
+      "telemetry_changed": true,
+      "look_around_changed": true,
+      "errors": [],
+      "dashboard_and_seat_captures": true,
+      "detail_capture_errors": []
+    }
+  }
+}

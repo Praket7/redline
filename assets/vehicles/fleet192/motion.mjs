@@ -1,0 +1,7 @@
+// Pure deterministic visual dynamics, metres and radians. Not a flight solver.
+export const clamp01=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
+export function engineOffset(side,t,throttle=0,steer=0){const a=clamp01(throttle),s=Math.max(-1,Math.min(1,Number.isFinite(steer)?steer:0));return [side*(.015+.055*a)*Math.sin(t*3.4+side*.9)+s*.085*a,.028*a*Math.sin(t*5.1+side*1.5),.075*a*Math.sin(t*2.6+side*1.8)-side*s*.06*a];}
+export function cableOffset(spec,z,t,throttle,steer){let u=clamp01((z-spec.startZ)/(spec.endZ-spec.startZ)),d=engineOffset(spec.side,t,throttle,steer),w=1-u;return [w*d[0],w*d[1]+.025*clamp01(throttle)*Math.sin(Math.PI*u)*Math.sin(t*7+u*8+spec.side),w*d[2]];}
+export function poseState(spec,t,state={}){const throttle=clamp01(state.throttle01??state.boost01??0);if(spec.type==='engine')return {translation:engineOffset(spec.side,t,throttle,state.steer),angle:0};if(spec.type==='canopy')return {translation:[0,0,0],angle:spec.maxAngle*clamp01(state.canopy01)};if(spec.type==='nacelle')return {translation:[0,0,0],angle:spec.maxAngle*clamp01(state.hover01)};return {translation:[0,0,0],angle:0};}
+export function rotateX(v,a){const c=Math.cos(a),s=Math.sin(a);return [v[0],c*v[1]-s*v[2],s*v[1]+c*v[2]];}
+export function binderOffset(x,t,throttle,steer){const u=clamp01((x+1.73)/3.46),l=engineOffset(-1,t,throttle,steer),r=engineOffset(1,t,throttle,steer);return l.map((v,i)=>(1-u)*v+u*r[i]);}
