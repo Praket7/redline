@@ -21,7 +21,7 @@ for(const model of Object.keys(next.A.all)){
 }
 assert(html.includes('REDLINE_NETWORK_RELEASE=156'),'network release');assert(html.includes('id="rlSpeedDial"')&&html.includes('dmcCabin158'),'runtime integration');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-for(const entry of fs.readdirSync(root,{withFileTypes:true})){if(entry.isDirectory()){if(entry.name==='assets')fs.cpSync(path.join(root,entry.name),path.join(out,entry.name),{recursive:true});continue;}if(/\.(js|css|html|pack|txt|md|json)$/.test(entry.name)&&!['index.html','vercel.json','FROST_VEIN_MANIFEST.json'].includes(entry.name))fs.copyFileSync(path.join(root,entry.name),path.join(out,entry.name));}
+for(const entry of fs.readdirSync(root,{withFileTypes:true})){if(entry.isDirectory()){if(entry.name==='assets')fs.cpSync(path.join(root,entry.name),path.join(out,entry.name),{recursive:true});continue;}if(new Set(['authority-config.js','course153.js','delorean_mirrors.js','delorean_runtime.js','design157.css','environment156.js','flight158.css','flight_prediction.js','flow.js','iron-tide.pack','performance.js','presentation157.js','rivals154.js','score.js','shared_world_client.js','spatial156.js']).has(entry.name))fs.copyFileSync(path.join(root,entry.name),path.join(out,entry.name));}
 fs.writeFileSync(path.join(out,'index.html'),html);
 for(const file of ['delorean_runtime.js','performance.js'])new vm.Script(fs.readFileSync(path.join(out,file),'utf8'),{filename:file});
 const manifest={release:'v158-flight',networkRelease:156,physicsRevision:153,files:{}};
