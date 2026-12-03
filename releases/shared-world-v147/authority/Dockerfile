@@ -13,6 +13,7 @@ RUN base64 -d release155.payload.b64 > /tmp/release155.zip && echo "e5eca827d541
 RUN base64 -d release156.payload.b64 > /tmp/release156.zip && echo "78fe2a0cb9054b8f68201800d43579e6c32f872b2ae988b9544a8e62cfe0e711  /tmp/release156.zip" | sha256sum -c - && python3 -m zipfile -e /tmp/release156.zip /app && rm /tmp/release156.zip
 RUN python3 patch159.py && python3 test_account159.py && python3 patch170.py && python3 patch193.py
 RUN python3 patch206.py && REDLINE_REQUIRE_AUTH=0 python test206_backpressure.py
+RUN python3 patch207.py && REDLINE_REQUIRE_AUTH=0 python test207_settlement.py
 RUN node test_fleet193.cjs && REDLINE_REQUIRE_AUTH=0 python test_fleet193.py
 RUN node test_environment156.cjs && REDLINE_REQUIRE_AUTH=0 python test_gateway156.py
 RUN node test_collision.cjs && node test_frost.cjs && node test_course153.cjs && node test_formats155.cjs
