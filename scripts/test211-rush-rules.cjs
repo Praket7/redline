@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),R=require('../rush211.js');
+const s=R.station('A','charge',[0,0,0],2,[1,0,0]);
+const pilot=(id,over={})=>({id,from:[-15,0,0],to:[15,0,0],speed:150,gate:2,lap:1,...over});
+assert.equal(R.collect(s,[pilot('player',{gate:1})],0),null);
+assert.equal(R.collect(s,[pilot('player',{speed:10})],0),null);
+assert.equal(R.collect(s,[pilot('player',{from:[15,0,0],to:[-15,0,0]})],0),null);
+assert.equal(R.collect(s,[pilot('player',{from:[-15,12,0],to:[15,12,0]})],0),null);
+assert.equal(R.collect(s,[pilot('player'),pilot('a',{from:[-5,0,0]})],0).id,'a');
+assert.equal(R.collect(s,[pilot('player')],300),null);
+assert.equal(R.collect(s,[pilot('a')],361),null);
+assert.equal(R.collect(s,[pilot('player')],361).kind,'charge');
+assert.equal(R.collect(s,[pilot('a',{lap:2})],721).id,'a');
+R.reset(s);assert.equal(s.count,0);assert.equal(s.claimed.size,0);assert.equal(s.ready,0);
+let f={energy:.9,earned:0,chain:3},v={energy:.9};R.reward(f,v,R.TYPES.charge);assert.equal(v.energy,1);assert.equal(f.energy,6.9);
+f={energy:98,earned:0,chain:0};R.reward(f,v,R.TYPES.pulse);assert.equal(f.energy,100);assert.equal(f.earned,2);
+assert.equal(R.routeSaving([[0,0,0],[3,0,0],[3,4,0]]),2);
+const h={id:'cargo',phase:37,period:420};assert.deepEqual(R.phase(h,1234),R.phase(h,1234));assert.notEqual(R.phase(h,1234).phase,R.phase(h,5678).phase);assert.equal(h.phase,37);
+console.log('PASS: swept claims, direction/sector/speed checks, first-arrival arbitration, per-lap limit, cooldown, caps, measured route saving and deterministic hazard phase.');
+
+let d={energy:20,earned:0,chain:0,lastGate:1,lastImpact:-999,draft:.8},v2={energy:.5};for(let t=0;t<66;t+=6)assert.equal(R.draftReward(d,v2,t),null);assert.equal(R.draftReward(d,v2,66).kind,'WAKE SURGE');assert.equal(R.draftReward(d,v2,66),null);assert.equal(R.draftReward(d,v2,120),null);d.lastGate++;d.lastImpact=120;assert.equal(R.draftReward(d,v2,126),null);assert(v2.energy<=1);console.log('WAKE REWARD PASS');
