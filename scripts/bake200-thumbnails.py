@@ -1,6 +1,6 @@
 import bpy, math, pathlib, sys
 from mathutils import Vector
-root=pathlib.Path('/Users/pcg/Projects/redline-v173-test')
+root=pathlib.Path(__file__).resolve().parents[1]
 out=root/'assets/fleet165'
 out.mkdir(exist_ok=True)
 for id in ('podracer','apex','batmobile','skycar'):

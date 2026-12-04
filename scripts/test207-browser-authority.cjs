@@ -1,6 +1,6 @@
 'use strict';
 const {chromium}=require('playwright'),{spawn}=require('node:child_process'),assert=require('node:assert/strict'),fs=require('node:fs');
-const authority=process.env.REDLINE_LOCAL_AUTHORITY||'/Users/pcg/Projects/redline-authority-v193-test';
+const authority=process.env.REDLINE_LOCAL_AUTHORITY||require('node:path').resolve(__dirname,'../../authority-test');
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const models=['kestrel','blade','copper','spirit','delorean','podracer','apex','batmobile','skycar'];
 async function run(){

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';import zlib from 'node:zlib';import {MeshoptSimplifier as S} from '/Users/pcg/Projects/redline-v179-tools/node_modules/meshoptimizer/index.js';
+import fs from 'node:fs';import zlib from 'node:zlib';import {MeshoptSimplifier as S} from '../../tools/v179/node_modules/meshoptimizer/index.js';
 await S.ready;const dir='assets/frost/',dest=dir+'geometry179/';fs.mkdirSync(dest,{recursive:true});const m=JSON.parse(fs.readFileSync(dir+'meshes.json')),oldPacks=m.packs.slice(),outPacks=[],outMeshes=[],report=[];let parts=[],bytes=0,packNo=0;
 const half=x=>{let s=x&32768?-1:1,e=(x>>10)&31,m=x&1023;return e===0?s*m*2**-24:e===31?(m?NaN:s*Infinity):s*(1+m/1024)*2**(e-15)};
 function flush(){if(!parts.length)return;const f='geometry179/mesh-'+String(packNo++).padStart(2,'0')+'.pack';fs.writeFileSync(dir+f,Buffer.concat(parts,bytes));outPacks.push(f);parts=[];bytes=0;}
