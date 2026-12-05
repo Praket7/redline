@@ -1,0 +1,49 @@
+
+/* REDLINE v226 — opaque rendered hangar photographs, no map/craft overlays. */
+body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero{display:grid!important;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:stretch!important;padding:0!important;background:#11161d!important;min-height:360px!important;isolation:isolate;border:1px solid #323a45;overflow:hidden}
+body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero::before,body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero::after{display:none!important}
+#rlScreens .r226-hero .u172-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;padding:42px 36px 62px!important;align-self:center;z-index:1}
+#rlScreens .r226-hero h1{font-size:clamp(33px,4.8vw,68px)!important;letter-spacing:-.055em!important;line-height:1.02!important;max-width:100%;overflow-wrap:normal;text-wrap:balance}
+#rlScreens .r226-hero .u172-hero-copy p{font-size:15px!important;line-height:1.45}
+#rlScreens .r226-hero .u172-caption{left:36px!important;bottom:20px!important}
+#rlScreens .r226-hero-media{margin:0!important;position:relative;overflow:hidden;min-width:0;min-height:360px;background:#151b22;display:flex;flex-direction:column}
+#rlScreens .r226-hero-media img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;position:absolute;inset:0}
+#rlScreens .r226-hero-media figcaption{position:absolute;left:0;right:0;bottom:0;padding:13px 18px;text-align:right;background:#11161dbd;font-size:11px;color:#e9edf3;font-weight:650;letter-spacing:.08em}
+#rlScreens .r224-craft-art{background:#161d25!important;aspect-ratio:16/9!important}
+#rlScreens .r224-craft-art::before,#rlScreens .r224-craft-art::after{content:none!important;display:none!important}
+#rlScreens .r224-craft-art img,#rlScreens .r224-craft.locked .r224-craft-art img{position:static!important;inset:auto!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;display:block}
+#rlScreens .r224-craft-number{background:#11171ac9;border-radius:3px;padding:3px 5px;color:#eef1f5!important}
+#rlScreens .r224-craft.locked .r224-craft-text{background:#14191f}
+#rlScreens .r224-craft.selected .r224-craft-text{background:#24191f}
+#rlScreens .v112-model-preview{background:#141b21!important;overflow:hidden}
+#rlScreens .v112-model-preview img{object-fit:cover!important;filter:none!important}
+#rlScreens .r224-online #rank170Panel.r226-ranked-panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr)!important;gap:0!important;padding:0!important;min-height:0!important;background:#151a21!important;border:1px solid #363e49!important;overflow:hidden}
+#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-copy{padding:26px 28px 24px!important;grid-column:1!important;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+#rlScreens .r226-season{font:650 10px/1.3 system-ui;letter-spacing:.11em;color:#aab4c1}
+#rlScreens .r226-season span{color:#f54a62;padding:0 3px}
+#rlScreens .r226-ranked-panel h2{font:790 clamp(25px,3vw,42px)/1.08 system-ui!important;letter-spacing:-.04em!important;margin:0!important;text-transform:none!important}
+#rlScreens .r226-rank-stats{display:flex;gap:24px;border-top:1px solid #363d47;border-bottom:1px solid #363d47;padding:12px 0;margin:4px 0;width:100%}
+#rlScreens .r226-rank-stats>div{display:flex;flex-direction:column;gap:4px}
+#rlScreens .r226-rank-stats strong{font:750 25px/1 system-ui;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#rlScreens .r226-rank-stats small{font:650 10px/1.2 system-ui;letter-spacing:.08em;color:#aab4c1}
+#rlScreens .r226-rank-format{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#aab4c1}
+#rlScreens .r226-rank-format b{font-size:16px;color:#f5f6f7}
+#rlScreens .r226-rank-status{font-size:13px;line-height:1.4;color:#b9c2ce;display:flex;gap:8px;align-items:center;margin:5px 0 0}
+#rlScreens .r226-rank-status i{height:6px;width:6px;border-radius:50%;background:#a7b0bd;flex:none}
+#rlScreens .r226-ranked-panel .rl-action{margin:2px 0!important;min-height:44px!important;max-width:420px!important}
+#rlScreens .r226-rank-rule{font-size:11px!important;margin:2px 0!important;color:#a0aab8!important}
+#rlScreens .r226-rank-image{position:relative;margin:0!important;grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;align-self:stretch;background:#151b22}
+#rlScreens .r226-rank-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#rlScreens .r226-rank-image figcaption{position:absolute;left:0;right:0;bottom:0;background:#0f151bdd;padding:12px 18px;display:flex;flex-direction:column;gap:4px}
+#rlScreens .r226-rank-image figcaption small{font-size:10px;letter-spacing:.08em;color:#b0bac8}
+#rlScreens .r226-rank-image figcaption strong{font-size:17px;font-weight:700}
+#rlScreens .r226-rank-history{grid-column:1/-1;padding:15px 28px;border-top:1px solid #363e49}
+#rlScreens .r224-online .rl5-callsign{background:none!important;gap:10px;margin-bottom:18px!important}
+#rlScreens .r224-online .rl5-callsign label{background:none!important;letter-spacing:.06em!important}
+#rlScreens .r224-online .u173-online-heading h1{font-size:clamp(32px,3.5vw,44px)!important}
+@media(max-width:850px){body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero{grid-template-columns:1fr!important;min-height:0!important}#rlScreens .r226-hero-media{min-height:0!important;aspect-ratio:16/9;grid-row:1}#rlScreens .r226-hero .u172-hero-copy{padding:25px 21px 52px!important}#rlScreens .r226-hero .u172-caption{left:21px!important;bottom:16px!important}#rlScreens .r224-online #rank170Panel.r226-ranked-panel{grid-template-columns:1fr!important}#rlScreens .r226-rank-image{grid-column:1;grid-row:1;aspect-ratio:16/9}#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-copy{grid-row:2;padding:20px!important}#rlScreens .r226-rank-stats{gap:18px}}
+
+/* Override legacy radar panel sizing; use the whole image column. */
+#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image{width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important;align-self:stretch!important;aspect-ratio:auto!important;min-height:290px!important}
+#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image img{width:100%!important;max-width:none!important;height:100%!important;object-fit:cover!important}
+@media(max-width:850px){#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image{aspect-ratio:16/9!important;min-height:0!important}}
