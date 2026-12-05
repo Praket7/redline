@@ -1,0 +1,8 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{create}=require('./runtime222-performance');
+const tests=[];
+function runner(){const c=create();let now=0,tier='balanced',cap=1;c.sample(now,tier,cap);return {c,step(n,dt){for(let i=0;i<n;i++){let d=typeof dt==='function'?dt(i):dt;now+=d;c.sample(now,tier,cap,d);}return c.stats();},cap(v){cap=v;now+=16.67;return c.sample(now,tier,cap,16.67);},tier(v){tier=v;now+=16.67;return c.sample(now,tier,cap,16.67);},pause(){c.suspend();now+=90000;return c.sample(now,tier,cap);}};}
+let a=runner();a.step(600,16.67);a.step(1,400);let x=a.step(600,16.67);assert.equal(x.level,0);assert.equal(x.ratio,1);tests.push({case:'isolated hitch',...x});
+a=runner();x=a.step(1500,i=>i%7===0?24:17);assert.equal(x.level,2);assert(x.ratio<1&&x.ratio>=.5);tests.push({case:'persistent tail latency',...x});let lower=x.ratio;x=a.step(6000,16.67);assert.equal(x.level,0);assert.equal(x.ratio,1);tests.push({case:'stable recovery',...x});
+a=runner();a.step(300,16.67);a.pause();x=a.step(600,16.67);assert.equal(x.level,0);assert.equal(x.ratio,1);tests.push({case:'pause resume',...x});assert.equal(a.cap(.75).ratio,.75);assert.equal(a.tier('performance').level,1);assert.equal(a.c.ratio,.75);tests.push({case:'cap and tier',...a.c.stats()});
+a=runner();x=a.step(6000,35);assert.equal(x.ratio,.5);assert.equal(x.level,2);tests.push({case:'resolution floor',...x});a.c.reset();assert.equal(a.c.stats().sampleCount,0);assert.equal(a.c.stats().frames,0);console.log('V222_PERF_TESTS_PASS',JSON.stringify(tests));if(process.env.REDLINE_PERF_TEST_OUT)fs.writeFileSync(process.env.REDLINE_PERF_TEST_OUT,JSON.stringify(tests,null,2));
