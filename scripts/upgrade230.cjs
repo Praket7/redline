@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=function(out){
+ const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s);
+ const edit=(s,a,b)=>{assert.equal(s.split(a).length-1,1,'v230 anchor '+a.slice(0,110));return s.replace(a,()=>b)};
+ let h=read('game.html'),old=h.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],s=read(old);
+ const source=fs.readFileSync(path.join(__dirname,'telemetry230.js'),'utf8'),d='$'+'{';
+ s=edit(s,'let r229Frozen=null,r229Saved=null;',source+'\nlet r229Frozen=null,r229Saved=null;');
+ s=edit(s,'lastSample:-Infinity,lastLapSample:-Infinity,recoveries:0,lapRecoveries:0,topSpeed:0,rulesChanged:false','lastSample:-Infinity,lastLapSample:-Infinity,recoveries:0,lapRecoveries:0,topSpeed:0,rulesChanged:false,telemetry:REDLINE_TELEMETRY230.create()');
+ s=edit(s,'if(key()!==session.key)session.rulesChanged=true;session.topSpeed=',"if(key()!==session.key)session.rulesChanged=true;if(r229Frozen?.eligible&&(r229Key()!==r229Frozen.key||rivalLevel154()!==r229Frozen.level))r229Frozen.eligible=false;if(!REDLINE_SHARED_WORLD.racing)REDLINE_TELEMETRY230.sample(session.telemetry,t,st.spd,!!FL.boosting,!!lastVectorCommand?.brake,st.lastContactFrame===time);session.topSpeed=");
+ s=edit(s,'reference:session.reference?.splits||null,clean};','reference:session.reference?.splits||null,clean,telemetry:REDLINE_TELEMETRY230.finish(session.telemetry,t)};');
+ s=edit(s,'session.events.push({kind,time:round(raceT)});','REDLINE_TELEMETRY230.event(session.telemetry,kind,raceT);session.events.push({kind,time:round(raceT)});');
+ s=edit(s,"if(off>r&&off<Math.max(250,r*4))clashSpeak('MISSED CHECKPOINT · RETURN TO RING',1800,'missed');","if(off>r&&off<Math.max(250,r*4)){REDLINE_S2.event('MISSED CHECKPOINT');clashSpeak('MISSED CHECKPOINT · RETURN TO RING',1800,'missed');}");
+ s=edit(s,'<details><summary>SECTOR COMPARISON',d+'r230TelemetryHTML(r.telemetry)}<details><summary>SECTOR COMPARISON');
+ s=edit(s,'function r229StatusText(){', 'function r230TelemetryHTML(x){if(!REDLINE_TELEMETRY230.valid(x))return "";return "<div class=\\"r230-driving\\"><b>DRIVING REVIEW</b><div>BOOST "+x.boostPct+"% · BRAKE "+x.brakePct+"% · CONTACTS "+x.contacts+" · MISSED GATES "+x.misses+" · LASER STRIKES "+x.strikes+"</div><p>"+REDLINE_TELEMETRY230.advice(x)+"</p></div>";}\nfunction r230DifficultyText(){const level=rivalLevel154();return level==="adaptive"?(r229StatusText()+" · Adjusts between completed races, never during one."):({cadet:"A forgiving pace for learning the course.",club:"Balanced competitive racing.",elite:"Fastest fixed-skill rivals."}[level]||"");}\nfunction r230RefreshDifficulty(){const el=document.getElementById("r230PaceHint");if(el)el.textContent=r230DifficultyText();}\nfunction r229StatusText(){');
+ const i=s.indexOf('function rivalDifficultyHTML154(){'),j=s.indexOf('\n document.addEventListener',i);
+ assert(i>=0&&j>i);const part=s.slice(i,j),bt=String.fromCharCode(96);
+ s=s.slice(0,i)+edit(part,'</select></div>'+bt,'</select></div><p id="r230PaceHint" class="r230-pace-hint">'+d+'r230DifficultyText()}</p>'+bt)+s.slice(j);
+ s=edit(s,"function updateGarageChoices(animateScroll=true){","function updateGarageChoices(animateScroll=true){r230RefreshDifficulty();");
+ s=edit(s,"window.REDLINE_RIVAL_LEVEL154=e.target.value;","window.REDLINE_RIVAL_LEVEL154=e.target.value;queueMicrotask(r230RefreshDifficulty);");
+ s=edit(s,"if((gamepad?.fire||(touchLive&&touch.fire))&&st.cd<=0)fire();","if((gamepad?.fire||(touchLive&&touch.fire))&&st.cd<=0&&!document.hidden&&document.hasFocus())fire();");
+ h=edit(h,'</head>','<style>.r230-pace-hint{color:#b9c1cc;font-size:11px;line-height:1.5;margin:5px 0 12px}.r230-driving{margin:12px 0;padding:12px 0;border-block:1px solid #48525d;font-size:11px;line-height:1.7;color:#c7cdd5}.r230-driving b{color:#fff}.r230-driving p{margin:5px 0;color:#fff}</style></head>');
+ new vm.Script(s);
+ const next='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';write(next,s);fs.unlinkSync(path.join(out,old));write('game.html',h.replace(old,next));console.log('V230_RACE_REVIEW_PASS');
+};
