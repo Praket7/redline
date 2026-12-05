@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=function(out){
+ const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s),source=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
+ const edit=(s,a,b)=>{assert.equal(s.split(a).length-1,1,'v231 anchor '+a.slice(0,100));return s.replace(a,()=>b)};
+ let h=read('game.html'),old=h.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],s=read(old),d='$'+'{';
+ s=edit(s,'let r229Frozen=null,r229Saved=null;',source('study231.js')+'\n'+source('study231-runtime.js')+'\nlet r229Frozen=null,r229Saved=null;');
+ s=edit(s,'function resetClash(){r229Begin();','function resetClash(){r229Begin();r231Start();');
+ s=edit(s,'function r229Settle(f,bots){','function r229Settle(f,bots){if(r231Settle(f,bots))return;');
+ s=edit(s,'if(count!==f.last||f.done){f.last=count;redlineUI.refresh214();}','if(count!==f.last||f.done){f.last=count;redlineUI.refresh214();if(f.done)r231Refresh();}');
+ s=edit(s,'session.topSpeed=Math.max(session.topSpeed,Math.abs(st.spd));','r231Capture(t);session.topSpeed=Math.max(session.topSpeed,Math.abs(st.spd));');
+ s=edit(s,'return {begin,currentRecord,courseHTML,summary:', 'return {begin,currentRecord,courseHTML,studySnapshot:()=>latest?{time:latest.time,clean:latest.clean,rulesChanged:latest.rulesChanged,telemetry:latest.telemetry,sectors:latest.splits.map(x=>x.split)}:null,summary:');
+ s=edit(s,'if(!gp||!gp.axes||!gp.buttons)return null;','if(!gp||!gp.axes||!gp.buttons)return null;r231Gamepad(gp);');
+ s=edit(s,'function updateGarageChoices(animateScroll=true){r230RefreshDifficulty();','function updateGarageChoices(animateScroll=true){r230RefreshDifficulty();r231Refresh();');
+ s=edit(s,'queueMicrotask(r230RefreshDifficulty);','queueMicrotask(()=>{r230RefreshDifficulty();r231Refresh();});');
+ s=edit(s,'<details class="u172-advanced"><summary>Advanced</summary>',d+'[\'race\',\'combat\'].includes(mode)?r231SetupHTML():\'\'}<details class="u172-advanced"><summary>Advanced</summary>');
+ s=edit(s,'</section></div><div class="v111-result-actions">','</section></div>'+d+'r231ResultHTML()}<div class="v111-result-actions">');
+ const css='<style>.r231-panel{border-top:1px solid #424953;margin:12px 0 8px;padding:12px 0;color:#e1e5ec;font:12px/1.5 system-ui,sans-serif;min-width:0}.r231-panel summary{cursor:pointer;font-weight:700}.r231-panel p{margin:6px 0}.r231-stage{font-weight:750;color:#fff}.r231-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.r231-panel button{font:inherit;font-weight:650;color:#fff;background:#242b34;border:1px solid #697581;padding:7px 10px;cursor:pointer;border-radius:4px}.r231-panel button:hover,.r231-panel button:focus-visible{border-color:#fff}.r231-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.r231-form p{grid-column:1/-1}.r231-form label{display:flex;flex-direction:column;gap:4px;min-width:0}.r231-form select{background:#1c222b;color:#fff;max-width:100%;padding:6px;border:1px solid #697581}.r231-form button{grid-column:1/-1;justify-self:start}.r231-results{margin:12px 0;padding:12px;background:#171c23;border:1px solid #424953;border-radius:5px}@media(max-width:600px){.r231-form{grid-template-columns:1fr}}</style>';
+ h=edit(h,'</head>',css+'</head>');
+ new vm.Script(s);
+ const next='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';write(next,s);fs.unlinkSync(path.join(out,old));write('game.html',h.replace(old,next));console.log('V231_HUMAN_PLAYTEST_PASS');
+};
