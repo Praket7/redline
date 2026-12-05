@@ -16,5 +16,5 @@ for(const id of ['kestrel','copper','blade','spirit','apex','podracer','batmobil
  const data=Buffer.from(v.data.split(',')[1],'base64');assert(data.length>20000,id+' too small');fs.writeFileSync(path.join(dst,id+'.webp'),data);
  const {data:_,...row}=v;report.push({id,bytes:data.length,...row});console.log('RENDER',JSON.stringify(report.at(-1)));
 }
-fs.writeFileSync('../evidence/v226/hangar-renders.json',JSON.stringify({report,errors},null,2));assert.deepEqual(errors,[]);
+fs.writeFileSync('../evidence/v227/hangar-renders.json',JSON.stringify({report,errors},null,2));assert.deepEqual(errors,[]);
 }finally{await b.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

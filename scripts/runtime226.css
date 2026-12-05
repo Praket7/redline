@@ -47,3 +47,13 @@ body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero::before,body
 #rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image{width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important;align-self:stretch!important;aspect-ratio:auto!important;min-height:290px!important}
 #rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image img{width:100%!important;max-width:none!important;height:100%!important;object-fit:cover!important}
 @media(max-width:850px){#rlScreens #rank170Panel.r226-ranked-panel .r226-rank-image{aspect-ratio:16/9!important;min-height:0!important}}
+
+/* Shared home typography across lightweight and fully-loaded engine. */
+#rlScreens .r226-hero h1{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-weight:850!important;font-style:italic!important;font-size:clamp(30px,4.15vw,60px)!important;letter-spacing:-.06em!important;text-wrap:normal!important;line-height:1.05!important}
+#rlScreens .r226-hero .u172-hero-copy{min-width:0!important}
+#rlScreens .r226-hero-media figcaption{background:linear-gradient(transparent,#11161de6)!important;padding-top:24px!important}
+@media(min-width:851px) and (max-width:1150px){#rlScreens .r226-hero h1{font-size:clamp(28px,4vw,46px)!important}#rlScreens .r226-hero .u172-hero-copy{padding-inline:24px!important}}
+
+/* Keep identical hero type across initial menu and engine. */
+body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero .u172-hero-copy h1{font:italic 850 clamp(30px,4.15vw,60px)/1.05 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.06em!important;margin:12px 0 16px!important;text-wrap:normal!important}
+@media(min-width:851px) and (max-width:1150px){body[data-redline-screen="landing"] #rlScreens .u172-hero.r226-hero .u172-hero-copy h1{font-size:clamp(28px,4vw,46px)!important}}

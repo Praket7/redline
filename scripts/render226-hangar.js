@@ -4,9 +4,9 @@ function r226HangarRender(id){
  const W=1280,H=720,scene=new THREE.Scene(),root=source.clone(true);scene.background=new THREE.Color(0x171c21);scene.environment=REDLINE_SHOWROOM.scene.environment;
  root.visible=true;root.position.set(0,0,0);root.rotation.set(0,id==='spirit'?-.20:id==='kestrel'?Math.PI:0,0);root.scale.setScalar(1);
  const materialCopies=new Map(),bounds=new THREE.Box3();scene.add(root);root.updateMatrixWorld(true);
- root.traverse(o=>{if(!o.isMesh)return;if(/exhaust|plume|jet[_ -]?flame|particle|trail|heat[_ -]?distort|glow cone|thrust_r202|flame|thrusterfx|jetfx|jetcore|jetouter|ionfx|afterburner/i.test(o.name||'')||(/jet|flame|exhaust|plume|particle/i.test(o.material?.name||'')&&o.material?.transparent)){o.visible=false;return;}
+ root.traverse(o=>{if(!o.isMesh)return;if((o.material?.transparent&&(/flame|plume/i.test(o.material?.name||'')||(!o.name&&!o.material?.name&&/CylinderGeometry|TorusGeometry|CircleGeometry/.test(o.geometry?.type||''))))){o.visible=false;return;}if(/exhaust_(core|shell|ion_ring)|plume|jet[_ -]?flame|particle|trail|heat[_ -]?distort|glow cone|thrust_r202|flame|thrusterfx|jetfx|jetcore|jetouter|ionfx|afterburner/i.test(o.name||'')||(/jet|flame|exhaust|plume|particle/i.test(o.material?.name||'')&&o.material?.transparent)){o.visible=false;return;}
   let v=o;while(v&&v!==root){if(!v.visible)return;v=v.parent;}if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bounds.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));o.castShadow=true;o.receiveShadow=true;
-  const fix=m=>{if(materialCopies.has(m))return materialCopies.get(m);const c=m.clone();if(c.isMeshStandardMaterial){c.envMapIntensity=Math.min(1.5,Math.max(.75,c.envMapIntensity||1));if(id==='spirit'&&c.color&&c.color.r<.025&&c.color.g<.025)c.color.multiplyScalar(1.8);}materialCopies.set(m,c);return c;};o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);
+  const fix=m=>{if(materialCopies.has(m))return materialCopies.get(m);const c=m.clone();if(c.isMeshStandardMaterial){c.envMapIntensity=Math.min(1.5,Math.max(.75,c.envMapIntensity||1));if(id==='spirit'&&c.color&&/^SPIRIT\/SKIN/.test(c.name)){c.color.setHex(0x667681);c.metalness=.72;c.roughness=.34;c.envMapIntensity=.9;}else if(id==='spirit'&&c.color&&c.color.r<.025&&c.color.g<.025)c.color.multiplyScalar(2.0);}materialCopies.set(m,c);return c;};o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);
  });
  if(bounds.isEmpty())throw Error('empty craft');const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=8.0/Math.max(size.x,size.y,size.z);root.scale.setScalar(scale);root.position.set(-center.x*scale,.78-bounds.min.y*scale,-center.z*scale);root.updateMatrixWorld(true);
  let seed=2261;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -25,9 +25,9 @@ function r226HangarRender(id){
  for(const z of [-5.8,5.8])box(0,.01,z,10.4,.022,.13,white);
  // Service equipment integrated into the actual room, not a UI backdrop.
  for(const x of [-12,12]){box(x,.76,10,2.4,1.52,1.6,dark);for(let y=.25;y<1.5;y+=.35)box(x,y,9.17,2.15,.035,.12,steel);box(x,1.62,10,2.6,.18,1.8,steel);box(x+1.7,.9,10.6,.6,1.8,.7,yellow);}
- const ambient=new THREE.HemisphereLight(0xb8d0e2,0x534c42,.62);scene.add(ambient);
+ const ambient=new THREE.HemisphereLight(0xb8d0e2,0x534c42,.47);scene.add(ambient);
  const key=new THREE.DirectionalLight(0xffe2ba,2.5);key.position.set(-6,8,-4);key.target.position.set(0,1,0);scene.add(key,key.target);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-9;key.shadow.camera.right=9;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=.1;key.shadow.camera.far=35;key.shadow.bias=-.0005;key.shadow.normalBias=.025;key.shadow.radius=4;
- for(const [col,power,xyz] of [[0xafd6ff,1.15,[7,5,-2]],[0xe4edff,2.8,[0,5,8]],[0xf9e6cd,.5,[-3,1,-9]]]){const l=new THREE.DirectionalLight(col,power);l.position.set(...xyz);scene.add(l);}
+ for(const [col,power,xyz] of [[0xafd6ff,1.15,[7,5,-2]],[0xe4edff,2.3,[0,5,8]],[0xf9e6cd,.5,[-3,1,-9]]]){const l=new THREE.DirectionalLight(col,power);l.position.set(...xyz);scene.add(l);}
  // Actual workshop clutter, restrained, off the marked aircraft bay.
  const rubber=new THREE.MeshStandardMaterial({color:0x151719,roughness:.93}),red=new THREE.MeshStandardMaterial({color:0x7c2828,metalness:.45,roughness:.55}),al=new THREE.MeshStandardMaterial({color:0x79858b,metalness:.84,roughness:.39});mats.push(rubber,red,al);
  for(const [x,z] of [[-10,8],[10,8],[-12,-3]]){box(x,.75,z,2.4,1.5,1.1,red);box(x,1.56,z,2.55,.12,1.3,al);for(let y=.35;y<1.5;y+=.28)box(x,y,z-.57,2.15,.055,.14,al);for(const dx of [-.9,.9])box(x+dx,.12,z,.28,.24,.8,rubber);}
@@ -38,8 +38,8 @@ function r226HangarRender(id){
  const signTex=new THREE.CanvasTexture(sign);signTex.colorSpace=THREE.SRGBColorSpace;const sm=new THREE.MeshStandardMaterial({map:signTex,roughness:.7});mats.push(sm);box(-4.2,4.1,12.6,2.2,1.1,.04,sm);
  const b=new THREE.Box3().setFromObject(root),h=size.y*scale;
  const cam=new THREE.PerspectiveCamera(37,W/H,.1,90),aim=new THREE.Vector3(0,Math.max(1.45,h*.55+.35),0);
- const dir=new THREE.Vector3(id==='copper'?.58:id==='spirit'?.48:.65,id==='spirit'?.44:id==='copper'?.20:.25,-1).normalize();
- const distance=Math.max(10.4,h*1.75+3.8);cam.position.copy(aim).addScaledVector(dir,distance);cam.lookAt(aim);
+ const dir=new THREE.Vector3(id==='copper'?.58:id==='spirit'?.63:.65,id==='spirit'?.66:id==='copper'?.20:.25,-1).normalize();
+ const distance=Math.max(id==='spirit'?9.5:10.4,h*1.75+3.8);cam.position.copy(aim).addScaledVector(dir,distance);cam.lookAt(aim);
  const target=new THREE.WebGLRenderTarget(W,H,{format:THREE.RGBAFormat,type:THREE.UnsignedByteType,depthBuffer:true});target.texture.colorSpace=THREE.SRGBColorSpace;
  const prev=Rn.getRenderTarget(),clear=Rn.getClearColor(new THREE.Color()).clone(),alpha=Rn.getClearAlpha(),auto=Rn.autoClear,shadow=Rn.shadowMap.enabled,vp=Rn.getViewport(new THREE.Vector4()),sc=Rn.getScissor(new THREE.Vector4()),scTest=Rn.getScissorTest(),pix=new Uint8Array(W*H*4);
  try{Rn.shadowMap.enabled=true;Rn.shadowMap.needsUpdate=true;Rn.autoClear=true;Rn.setRenderTarget(target);Rn.setScissorTest(false);Rn.setClearColor(0x171c21,1);Rn.clear();Rn.render(scene,cam);Rn.readRenderTargetPixels(target,0,0,W,H,pix);}
