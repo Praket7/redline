@@ -15,6 +15,7 @@ RUN python3 patch159.py && python3 test_account159.py && python3 patch170.py && 
 RUN python3 patch206.py && REDLINE_REQUIRE_AUTH=0 python test206_backpressure.py
 RUN python3 patch207.py && REDLINE_REQUIRE_AUTH=0 python test207_settlement.py
 RUN python3 patch225.py && python3 test225_ranked.py
+RUN python3 patch242.py && REDLINE_REQUIRE_AUTH=0 python3 test242_network.py
 RUN node test_fleet193.cjs && REDLINE_REQUIRE_AUTH=0 python test_fleet193.py
 RUN node test_environment156.cjs && REDLINE_REQUIRE_AUTH=0 python test_gateway156.py
 RUN node test_collision.cjs && node test_frost.cjs && node test_course153.cjs && node test_formats155.cjs
