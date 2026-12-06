@@ -16,7 +16,7 @@ function createState(){
  function end(kind,id){if(!Object.hasOwn(slots,kind)||slots[kind]!==id)return false;slots[kind]=null;axes[kind]={x:0,y:0};return true;}
  function press(action,id){if(!active||!['boost','fire'].includes(action)||held.has(id)||Object.values(slots).includes(id))return false;held.set(id,action);return true;}
  const release=id=>held.delete(id);
- function snapshot(){return{enabled:active,throttle:-axes.move.y,strafe:axes.move.x,lift:-axes.attitude.y,steer:axes.attitude.x,boost:[...held.values()].includes('boost'),fire:[...held.values()].includes('fire'),brake:false};}
+ function snapshot(){return{enabled:active,throttle:-axes.move.y||0,strafe:axes.move.x||0,lift:-axes.attitude.y||0,steer:axes.attitude.x||0,boost:[...held.values()].includes('boost'),fire:[...held.values()].includes('fire'),brake:false};}
  return{begin,move,end,press,release,reset,snapshot,setActive(next){next=!!next;if(active===next)return false;active=next;if(!active)reset();return true;},get active(){return active;},get stickId(){return slots.move;},beginStick:id=>begin('move',id),moveStick:(id,x,y,r)=>move('move',id,x,y,r),endStick:id=>end('move',id)};
 }
 const doc=root.document,state=createState(),pointers=new Map(),bases={};let available=false,container=null,last=0;
