@@ -174,6 +174,7 @@ require('./upgrade262.cjs')(out);
 require('./upgrade263.cjs')(out);
 require('./upgrade264.cjs')(out);
 require('./upgrade266-mobile.cjs')(out);
+require('./upgrade267-mobile.cjs')(out);
 write('FROST_VEIN_RELEASE.txt','REDLINE v266 mobile hotfix and stage two forest and world-streaming geometry and real snow PBR materials; original race HUD. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
 const manifest={release:'v266-mobile-hotfix',networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
