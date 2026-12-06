@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=function(out){
+const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s);
+const edit=(s,a,b)=>{assert.equal(s.split(a).length-1,1,'v248 anchor '+a.slice(0,90));return s.replace(a,()=>b)};
+let h=read('game.html'),old=h.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],s=read(old);
+// Preserve gameplay and authoritative clock. Reduce work exclusively in presentation.
+s=edit(s,'function drawRedlineScene(dt=1/60){','let r248PolishAt=-Infinity,r248PolishModel=null,r248PolishChildren=-1,r248GroundAt=-Infinity,r248PauseRenderAt=-Infinity,r248WasPaused=false;const r248Counters={polishPasses:0,groundPasses:0,pausedFramesSkipped:0,targetReleases:0};function drawRedlineScene(dt=1/60){');
+s=edit(s,'if(!IRON)window.REDLINE_V103_GROUND.update(cam,qualityTier,performance.now()/1000);','if(!IRON&&(now-r248GroundAt>=Math.min(50,budget.radarMs)||now<r248GroundAt)){r248GroundAt=now;r248Counters.groundPasses++;window.REDLINE_V103_GROUND.update(cam,qualityTier,now/1000);}');
+s=edit(s,' REDLINE_V103_VISUALS.polishMaterials(THREE,dr);',' const model248=redlineActiveAirframe();if(model248!==r248PolishModel||dr.children.length!==r248PolishChildren||now-r248PolishAt>=500){r248PolishAt=now;r248PolishModel=model248;r248PolishChildren=dr.children.length;r248Counters.polishPasses++;REDLINE_V103_VISUALS.polishMaterials(THREE,dr);}');
+s=edit(s,' }else RIVER_UNIFORMS.refractEnabled.value=0;',' }else{RIVER_UNIFORMS.refractEnabled.value=0;if(refractionTarget){RIVER_UNIFORMS.sceneColor.value=null;refractionTarget.dispose();refractionTarget=null;r248Counters.targetReleases++;}}');
+s=edit(s,"const cap=Math.min(devicePixelRatio,window.REDLINE_SOFTWARE161?.50:qualityTier==='ultra'?1.15:qualityTier==='performance'?.68:1);","const pixelBudget=REDLINE_MOBILE?700000:2100000,cap=Math.max(.5,Math.min(devicePixelRatio,Math.sqrt(pixelBudget/Math.max(1,innerWidth*innerHeight)),window.REDLINE_SOFTWARE161?.50:qualityTier==='ultra'?1.15:qualityTier==='performance'?.68:REDLINE_MOBILE?.82:1));");
+s=edit(s,"    if(!document.hidden)redlineRenderInterpolated(dt,stepResult.alpha);","    const paused248=mode==='pause'&&!REDLINE_SHARED_WORLD.racing;const needsRender248=!paused248||!r248WasPaused||n-r248PauseRenderAt>=200||captureNextFrame;if(!document.hidden&&needsRender248){redlineRenderInterpolated(dt,stepResult.alpha);r248PauseRenderAt=n;}else if(paused248)r248Counters.pausedFramesSkipped++;r248WasPaused=paused248;");
+s=edit(s,'window.REDLINE_QUALITY_BUDGET=()=>REDLINE_PERF152.budgets(perf152.level);','window.REDLINE_QUALITY_BUDGET=()=>REDLINE_PERF152.budgets(perf152.level);window.REDLINE_PERF248=()=>({...r248Counters,pixelRatio:Rn.getPixelRatio(),pixels:Rn.domElement.width*Rn.domElement.height,renderTargets:refractionTarget?1:0,textures:Rn.info.memory.textures,geometries:Rn.info.memory.geometries});');
+// Idle hidden HTML menus have no scene work, but don't delay results settlement or showroom animation.
+s=edit(s,'const menuScreen=redlineUI.current,showroomVisible=menuScreen===\'solo\',menuChanged=menuScreen!==v115MenuScreen;','const menuScreen=redlineUI.current,showroomVisible=menuScreen===\'solo\',menuChanged=menuScreen!==v115MenuScreen;');
+s=edit(s,'function rsz(){const r=Rn.getPixelRatio();RTg.setSize(Math.floor(innerWidth*r),Math.floor(innerHeight*r))}','function rsz(){const r=Rn.getPixelRatio(),w=Math.max(1,Math.floor(innerWidth*r)),h=Math.max(1,Math.floor(innerHeight*r));if(RTg.width!==w||RTg.height!==h)RTg.setSize(w,h)}');
+// Drop optional queued fleet loads when the requested selection has changed before work begins.
+// Do not cancel an active race selection or a shared in-flight promise.
+s=edit(s,"const p=r199LoadQueue.then(async()=>{const mod=await import(location.origin+'/assets/vehicles/fleet192/redline_vehicles.mjs');","const p=r199LoadQueue.then(async()=>{const selected=window.redlineUI?.config?.model;if(selected&&selected!==id&&window.redlineUI?.current==='solo')throw Object.assign(new Error('Aircraft selection superseded'),{name:'AbortError'});const mod=await import(location.origin+'/assets/vehicles/fleet192/redline_vehicles.mjs');");
+s=s.replaceAll("r192Load(config.model).catch(e=>notify('VEHICLE LOAD FAILED',e.message,'warning'))","r192Load(config.model).catch(e=>{if(e.name!=='AbortError')notify('VEHICLE LOAD FAILED',e.message,'warning')})");
+new vm.Script(s);const next='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';write(next,s);fs.unlinkSync(path.join(out,old));write('game.html',h.replace(old,next));console.log('V248_RENDER_BUDGET_PASS');
+};
