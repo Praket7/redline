@@ -17,7 +17,7 @@ await p.locator('[data-r263-primary]').click();assert.equal(await p.evaluate(()=
 await p.evaluate(()=>{mode='count';cd=2;});await contextLoss();await p.evaluate(()=>Rn.domElement.dispatchEvent(new Event('webglcontextrestored')));await p.locator('[data-r263-primary]').click();assert.equal(await p.evaluate(()=>mode),'count');
 await p.evaluate(()=>{mode='pause';redlineUI.show('course');window.REDLINE_KESTREL_PROMISE162=Promise.reject(Error('fixture asset unavailable'));window.REDLINE_KESTREL_PROMISE162.catch(()=>{});});
 await p.locator('[data-op="launch"]').first().click();await p.waitForSelector('#r263Recovery[data-issue="load"]',{timeout:15000});
-const failure=await p.evaluate(()=>REDLINE_RECOVERY_STATUS263());assert(failure.visible);assert.equal(failure.issue,'load');assert.equal(failure.report.release,263);assert.equal(failure.report.course,'grand');
+const failure=await p.evaluate(()=>REDLINE_RECOVERY_STATUS263());assert(failure.visible);assert.equal(failure.issue,'load');assert.equal(failure.report.release,Number(process.env.REDLINE_EXPECTED_RELEASE||265));assert.equal(failure.report.course,'grand');
 await p.screenshot({path:evidence+'/race-retry.jpg',type:'jpeg',quality:84});
 await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);const mobile=await p.locator('#r263Recovery section').evaluate(el=>{const r=el.getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,screen:innerWidth,height:r.height,button:[...el.querySelectorAll('button:not([hidden])')].map(b=>b.offsetHeight)};});assert(mobile.left>=0&&mobile.right<=mobile.screen+1);assert(mobile.button.every(h=>h>=44));
 await p.screenshot({path:evidence+'/mobile-retry.jpg',type:'jpeg',quality:84});
