@@ -1,0 +1,25 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path');
+const root=path.resolve(process.env.REDLINE_PERF_ROOT||'dist159'),port=Number(process.env.REDLINE_QA_PORT||8842),server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!f.startsWith(root+path.sep))return res.writeHead(403).end();try{res.setHeader('Content-Type',{'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.mjs':'text/javascript','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.glb':'model/gltf-binary','.wasm':'application/wasm'}[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)}catch{res.writeHead(404).end()}});server.listen(port,'127.0.0.1');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});try{const course=process.env.REDLINE_TEST_COURSE||'grand',level=process.env.REDLINE_TEST_LEVEL||'club',tag=process.env.REDLINE_TEST_TAG||'v209',seconds=Number(process.env.REDLINE_TEST_SECONDS||90);const p=await b.newPage({viewport:process.env.REDLINE_MOBILE_QA?{width:844,height:390}:{width:1440,height:810},deviceScaleFactor:process.env.REDLINE_MOBILE_QA?2:1,isMobile:!!process.env.REDLINE_MOBILE_QA,hasTouch:!!process.env.REDLINE_MOBILE_QA,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.addInitScript(({course,level})=>{if(!sessionStorage.getItem('race210')){sessionStorage.setItem('race210','1');localStorage.setItem('redline_v16_options',JSON.stringify({course,model:'kestrel',bots:7,v211PackDefault:true,view:0,autoPointerLock:false,reducedMotion:true,handlingMode:'expert',v158HandlingDefault:true}));localStorage.setItem('redline_rival_difficulty154',level);localStorage.setItem('redline_rival_difficulty210',level);localStorage.setItem('redline159.auth',JSON.stringify({access_token:'fixture-access',refresh_token:'fixture-refresh',expires_at:Date.now()/1000+3600,user:{id:'fixture'}}));sessionStorage.setItem('redline159.target','course');}},{course,level});
+await p.route('https://redline-shared-authority.onrender.com/**',r=>r.fulfill({status:200,json:{ok:true}}));await p.route('https://gudzbisvhrvmduvbtcrh.supabase.co/**',r=>{const n=new URL(r.request().url()).pathname.split('/').at(-1);return r.fulfill({status:200,json:n==='user'?{id:'fixture',email_confirmed_at:'2026-01-01',is_anonymous:false}:n==='redline_account_status_v128'?{linked:false}:[]})});
+await p.goto('http://127.0.0.1:'+port+'/game.html',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>['game-ready','hangar-ready','mobile-menu-ready','menu-ready'].includes(window.REDLINE_BOOT_PHASE)&&!!window.redlineUI,{},{timeout:90000});await p.evaluate(()=>{redlineUI.config.bots=7;redlineUI.config.autoPointerLock=false;redlineUI.show('course')});await p.locator('[data-u172-mode="race"]').click();await p.locator('[data-op="launch"]').first().click();await p.waitForFunction(()=>redlineUI.current==='race'&&mode==='run',{},{timeout:90000});
+const before=await p.evaluate(()=>({perf:REDLINE_PERF248(),time:raceT,ticks:REDLINE_SIM_DIAGNOSTICS().ticks}));
+await p.waitForTimeout(1500);
+const running=await p.evaluate(()=>({perf:REDLINE_PERF248(),time:raceT,ticks:REDLINE_SIM_DIAGNOSTICS().ticks}));
+assert(running.perf.polishPasses-before.perf.polishPasses<=5);assert(running.ticks>before.ticks+60);
+const paused=await p.evaluate(()=>{mode='pause';return {perf:REDLINE_PERF248(),time:raceT,ticks:REDLINE_SIM_DIAGNOSTICS().ticks}});
+await p.waitForTimeout(1400);
+const frozen=await p.evaluate(()=>({perf:REDLINE_PERF248(),time:raceT,ticks:REDLINE_SIM_DIAGNOSTICS().ticks}));
+assert.equal(frozen.time,paused.time);assert(frozen.perf.pausedFramesSkipped-paused.perf.pausedFramesSkipped>=45);
+await p.evaluate(()=>{mode='run';qualityTier='ultra';perf152.reset();});
+await p.waitForTimeout(500);
+const ultra=await p.evaluate(()=>REDLINE_PERF248());
+await p.evaluate(()=>{qualityTier='performance';perf152.reset();});
+await p.waitForTimeout(500);
+const low=await p.evaluate(()=>REDLINE_PERF248());
+if(ultra.renderTargets>0){assert.equal(low.renderTargets,0);assert(low.targetReleases>ultra.targetReleases);}
+const cancelled=await p.evaluate(async()=>{mode='pause';redlineUI.config.model='kestrel';redlineUI.show('solo');const pending=r192Load('skycar');const outcome=await pending.then(()=>({cancelled:false}),e=>({cancelled:e.name==='AbortError'}));return {...outcome,resident:R192_RIGS.has('skycar'),pending:R192_LOADING.has('skycar')};});
+assert(cancelled.cancelled&&!cancelled.resident&&!cancelled.pending);assert.deepEqual(errors,[]);
+const result={before,running,paused,frozen,ultra,low,cancelled,errors};fs.writeFileSync('../evidence/v248/residency.json',JSON.stringify(result,null,2));console.log('V248_RESIDENCY_PASS',JSON.stringify(result));await p.close();
+}finally{await b.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
