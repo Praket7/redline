@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+module.exports=out=>{
+const read=n=>fs.readFileSync(path.join(out,n),'utf8'),write=(n,s)=>fs.writeFileSync(path.join(out,n),s),edit=(s,a,b)=>{assert.equal(s.split(a).length-1,1,'mobile266 anchor '+a.slice(0,120));return s.replace(a,()=>b)};
+let h=read('game.html'),old=h.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],s=read(old);
+const boot=String.raw`
+(function(){const mobile=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&innerWidth<960);const key='redline266.mobileBoot';let recovered=false;
+const api={mobile,mark(phase){if(!mobile)return;try{sessionStorage.setItem(key,phase)}catch{}},clear(){try{sessionStorage.removeItem(key)}catch{}},get recovered(){return recovered}};
+window.REDLINE_MOBILE266=api;
+if(!mobile)return;
+try{const q=new URL(location.href),prior=sessionStorage.getItem(key);if(prior&&!q.searchParams.has('menu')){recovered=true;api.clear();for(const k of ['redline_v27_launch_after_world_swap','redline_s4_pending','redline_stage2_open_replay','redline_v128_online_after_swap','redline_v27_online_after_swap'])sessionStorage.removeItem(k);sessionStorage.setItem('redline159.internal','1');sessionStorage.setItem('redline159.target','course');q.searchParams.set('menu','1');q.searchParams.delete('entry');history.replaceState(null,'',q.href);}}catch{}
+})();
+`;
+h=edit(h,"<script>(function(){try{const q=new URLSearchParams(location.search),flags=", "<script>"+boot+"</script><script>(function(){try{const q=new URLSearchParams(location.search),flags=");
+h=edit(h,'const texturePromises=(doc.textures||[]).map(async t=>{','const makeTexture=async t=>{');
+h=edit(h,'const source=await decodeModelImage(blob), texture=new T.Texture(source), sampler=doc.samplers?.[t.sampler]||{};',String.raw`let source=await decodeModelImage(blob);if(window.REDLINE_MOBILE266?.mobile){const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height,ratio=Math.min(1,512/Math.max(w,h));if(ratio<1){const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(w*ratio));canvas.height=Math.max(1,Math.floor(h*ratio));canvas.getContext('2d').drawImage(source,0,0,canvas.width,canvas.height);source.close?.();source=canvas;}}const texture=new T.Texture(source),sampler=doc.samplers?.[t.sampler]||{};`);
+h=edit(h,'texture.needsUpdate=true; return texture;\n  });\n  const textures=await Promise.all(texturePromises), tex=info=>info?textures[info.index]:null;',String.raw`if(window.REDLINE_MOBILE266?.mobile){texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.anisotropy=1;}texture.needsUpdate=true;return texture;
+  };
+  let textures;if(window.REDLINE_MOBILE266?.mobile){textures=[];for(const t of doc.textures||[]){textures.push(await makeTexture(t));await new Promise(r=>setTimeout(r,0));}}else textures=await Promise.all((doc.textures||[]).map(makeTexture));const tex=info=>info?textures[info.index]:null;`);
+s=edit(s,"if(window.REDLINE_SOFTWARE161){qualityTier='performance';maxRenderDpr=.50;}","if(window.REDLINE_SOFTWARE161||REDLINE_MOBILE){qualityTier='performance';maxRenderDpr=.50;}");
+s=edit(s,"qualityTier=quality.value;\n try{localStorage.setItem('redline_graphics_preset',qualityTier)}","qualityTier=REDLINE_MOBILE?'performance':quality.value;if(REDLINE_MOBILE)quality.value=qualityTier;\n try{if(!REDLINE_MOBILE)localStorage.setItem('redline_graphics_preset',qualityTier)}");
+s=edit(s,"const factor=qualityTier==='performance'?.68:qualityTier==='ultra'?1.40:.94;","const factor=REDLINE_MOBILE?.50:qualityTier==='performance'?.68:qualityTier==='ultra'?1.40:.94;");
+s=edit(s,'const pixelBudget=REDLINE_MOBILE?700000:2100000','const pixelBudget=REDLINE_MOBILE?210000:2100000');
+s=edit(s,"window.REDLINE_SOFTWARE161?.50:qualityTier==='ultra'?1.15:qualityTier==='performance'?.68:REDLINE_MOBILE?.82:1","(window.REDLINE_SOFTWARE161||REDLINE_MOBILE)?.50:qualityTier==='ultra'?1.15:qualityTier==='performance'?.68:1");
+s=edit(s,'lod:false,scale:1,telemetryHz:20','lod:REDLINE_MOBILE,scale:1,telemetryHz:20');
+s=edit(s,"if(FROST){const warmStart=performance.now();","if(FROST&&!REDLINE_MOBILE){const warmStart=performance.now();");
+s=edit(s,"if(!window.REDLINE_SOFTWARE161&&!FROST&&typeof Rn.compileAsync","if(!REDLINE_MOBILE&&!window.REDLINE_SOFTWARE161&&!FROST&&typeof Rn.compileAsync");
+s=edit(s,"window.REDLINE_MENU166=false;window.REDLINE_BOOT_PHASE='world-building';","window.REDLINE_MENU166=false;window.REDLINE_MOBILE266?.mark('world');window.REDLINE_BOOT_PHASE='world-building';");
+s=edit(s,"function REDLINE_NAV166(target){if(window.REDLINE_NAVIGATING166)return;","function REDLINE_NAV166(target){if(window.REDLINE_NAVIGATING166)return;window.REDLINE_MOBILE266?.clear();");
+s=edit(s,"if(current==='loading'&&generation===rl159LoadGeneration)window.location.reload();","if(current==='loading'&&generation===rl159LoadGeneration){window.REDLINE_MOBILE266?.clear();window.location.reload();}");
+s=edit(s,"window.REDLINE_BOOT_PHASE='game-ready';document.getElementById('rlBootCurtain')","window.REDLINE_BOOT_PHASE='game-ready';window.REDLINE_MOBILE266?.clear();document.getElementById('rlBootCurtain')");
+s=edit(s,"const model=config.model;\n   if(model==='kestrel')","const model=config.model;window.REDLINE_MOBILE266?.mark('race-loading');\n   if(model==='kestrel')");
+assert.equal(s.split("startEngineAudio();mode='count';cd=3.2;").length-1,2);s=s.replaceAll("startEngineAudio();mode='count';cd=3.2;","startEngineAudio();window.REDLINE_MOBILE266?.mark('race');mode='count';cd=3.2;");
+s=edit(s,"function show(screen){if(screen==='ranked'","function show(screen){if(screen!=='race'&&screen!=='loading')window.REDLINE_MOBILE266?.clear();if(screen==='ranked'");
+s=edit(s,"}catch(e){console.error('Race preparation failed',e);","}catch(e){window.REDLINE_MOBILE266?.clear();console.error('Race preparation failed',e);");
+s=edit(s,"window.REDLINE_BOOT_PHASE='menu-ready';document.getElementById('rlBootCurtain')","window.REDLINE_BOOT_PHASE='menu-ready';window.REDLINE_MOBILE266?.clear();if(window.REDLINE_MOBILE266?.recovered)r263Recovery.open('mobileRecovered',{primary:()=>{},secondary:()=>{}});document.getElementById('rlBootCurtain')");
+h=edit(h," support:{title:'Support & diagnostics'"," mobileRecovered:{title:'Race loading was interrupted',body:'REDLINE returned to the course selector instead of repeatedly reloading. Mobile graphics are limited to reduce memory use. Select a circuit and try again.',primary:'Continue',secondary:null},\n support:{title:'Support & diagnostics'");
+s=edit(s,"window.REDLINE_RELEASE='v221-stage1-qualification-preview';","window.REDLINE_RELEASE='v266-mobile-hotfix';");
+s=edit(s,"if(IRON&&ironRuntime){ironRuntime.update(cam,dt);Rn.setRenderTarget(null);Rn.render(S,cam);return;}","if(IRON&&ironRuntime){ironRuntime.update(cam,dt);if(REDLINE_MOBILE){Rn.shadowMap.enabled=false;Rn.shadowMap.autoUpdate=false;}Rn.setRenderTarget(null);Rn.render(S,cam);return;}");
+s=edit(s,"if(IRON){await buildIronTide();}else{const jobs=build();","if(IRON){await buildIronTide();if(REDLINE_MOBILE){Rn.shadowMap.enabled=false;Rn.shadowMap.autoUpdate=false;}}else{const jobs=build();");
+new vm.Script(s);
+const next='assets/engine163/'+crypto.createHash('sha256').update(s).digest('hex').slice(0,24)+'.js';write(next,s);fs.unlinkSync(path.join(out,old));write('game.html',h.replace(old,next));
+console.log('V266_MOBILE_BUILD_PASS');
+};
