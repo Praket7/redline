@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),G=require('./gameplay235.js'),R=require('../dist159/rivals154.js');
+const cfg={id:'self',p:[0,0,0],target:[45,0,0],v:[110,0,0],forward:[1,0,0],speed:110,radius:2.4,width:12,others:[{id:'lead',p:[24,0,0],v:[78,0,0],speed:78},{id:'right',p:[-2,0,7],v:[115,0,0],speed:115}],clear:()=>true,cruise:180,boost:220,lateral:400,brake:400,samples:[],energy:.95,tick:180,pack:true};
+const s=R.create(0,'adaptive',91),tr=R.traffic(s,cfg);
+assert(tr.lead&&tr.lead.id==='lead');const middle=R.projectedLaneRisk(s,cfg,0),left=R.projectedLaneRisk(s,cfg,-7.68),right=R.projectedLaneRisk(s,cfg,7.68);assert(middle>left,'predictive crossing clearance');assert(right>left,'occupied pass lane');assert(R.chooseLane(s,cfg,tr).lane<0,'clearer lane');
+for(const adapt of [-.24,-.12,0,.05]){const q=R.create(0,'adaptive',91);q.adapt=adapt;const d=R.decide(q,{...cfg,others:[],speed:150,energy:0,clear:()=>true},null);assert(d.desired<=cfg.cruise&&d.desired>=0);console.log('PACE_TARGET',adapt,d.desired);}
+const pad=G.controllerGate(),gp={id:'fixture',index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:10},()=>({pressed:false,value:0}))};gp.buttons[0]={pressed:true,value:1};assert(!G.controller(pad,gp,.13));gp.buttons[0]={pressed:false,value:0};assert(G.controller(pad,gp,.13));gp.axes[1]=1;assert(G.controller(pad,gp,.13));G.disarm(pad);assert(!G.controller(pad,gp,.13));gp.axes[1]=0;assert(G.controller(pad,gp,.13));assert(!G.controller(pad,null,.13));gp.axes[1]=-1;assert(!G.controller(pad,gp,.13));
+assert(G.warning('cadet',.5)>G.warning('adaptive',.5));assert(G.warning('adaptive',.5)>G.warning('elite',.5));assert(G.gap('adaptive')>G.gap('elite'));assert.equal(G.stats(10,[9,10.1,11],3).rank,2);assert.equal(G.stats(10,[9,10.1,null],3),null);assert.equal(G.stats(10,[9,10.1],3),null);
+console.log('V235_GAMEPLAY_UNIT_PASS',{middle,left,right});

@@ -11,7 +11,7 @@ function r231Start(){
  r231Attempt=null;r231Message='';
  if(r231Test||!r229Frozen?.eligible||r229Frozen.level!=='adaptive')return;
  const s=r231Read(),plan=s&&REDLINE_STUDY231.begin(s,r229Frozen.key);if(!plan)return;
- r231Frozen.pace=plan.pace;r231Frozen.samples=s.rows.filter(r=>r.kind==='training').length;
+ r229Frozen.pace=plan.pace;r229Frozen.samples=s.rows.filter(r=>r.kind==='training').length;
  r231Attempt={id:s.id,plan,input:REDLINE_STUDY231.createInput(),closed:false,finished:false};
 }
 function r231Capture(t){const a=r231Attempt;if(!a||a.closed||mode!=='run'||r214Settling)return;
