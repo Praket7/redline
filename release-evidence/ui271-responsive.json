@@ -1,0 +1,437 @@
+{
+  "report": [
+    {
+      "name": "landing",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "landing",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "landing",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "course",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "course",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "ranked",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "career",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "career",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "casual",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "multiplayer",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    },
+    {
+      "name": "solo",
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "screen": "solo",
+      "broken": []
+    }
+  ],
+  "errors": []
+}
