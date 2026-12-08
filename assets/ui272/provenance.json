@@ -1,0 +1,248 @@
+{
+  "source": "REDLINE V270/V271 actual game renderer (Three.js), no generative image artwork",
+  "courseCaptures": {
+    "raven": {
+      "course": "raven",
+      "index": 0,
+      "aim": [
+        137.8150197256867,
+        87,
+        -950.6089176316194
+      ],
+      "pos": [
+        10.677797722423783,
+        152,
+        -950.2528540234838
+      ],
+      "bytes": 215868
+    },
+    "grand": {
+      "course": "grand",
+      "index": 6,
+      "aim": [
+        488.1711703602464,
+        113,
+        890.9030682969062
+      ],
+      "pos": [
+        624.0723576239778,
+        203,
+        973.2870309371447
+      ],
+      "bytes": 247908
+    },
+    "iron": {
+      "course": "iron",
+      "index": 2,
+      "aim": [
+        -1063.598937,
+        45.23744,
+        -32.073604
+      ],
+      "pos": [
+        -1037.5743267795408,
+        70.6159288112154,
+        19.99759573613285
+      ],
+      "bytes": 147118
+    },
+    "frost": {
+      "course": "frost",
+      "index": 6,
+      "aim": [
+        -1560,
+        660,
+        -120
+      ],
+      "pos": [
+        -1665.4555937846533,
+        736.266361411776,
+        24.069712774371062
+      ],
+      "bytes": 325282
+    }
+  },
+  "aircraftCaptures": [
+    {
+      "id": "kestrel",
+      "bytes": 165260,
+      "size": [
+        8.990904034877476,
+        2.5891768814634246,
+        11.286350298899606
+      ],
+      "model": "Redline_Real_Kestrel_X4_Showroom",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "copper",
+      "bytes": 176742,
+      "size": [
+        7.36899995803833,
+        6.690000057220459,
+        2.966548681259156
+      ],
+      "model": "Copper_Wraith_v4_Real_3D_Showroom",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "blade",
+      "bytes": 157624,
+      "size": [
+        8.988888740539553,
+        3.8499999046325684,
+        11.288888931274414
+      ],
+      "model": "Blade_Noir_v9_CLOSED_Real_3D_Showroom",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "spirit",
+      "bytes": 190038,
+      "size": [
+        13.865925833314073,
+        0.4785381704568863,
+        7.669181252911269
+      ],
+      "model": "Spirit_Nocturne_v4_3D_Showroom",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "apex",
+      "bytes": 155214,
+      "size": [
+        6.008246188453054,
+        2.922959749500551,
+        12
+      ],
+      "model": "V04_SHOWROOM_apex",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "podracer",
+      "bytes": 167652,
+      "size": [
+        6.535534193684745,
+        1.9542179574153207,
+        12
+      ],
+      "model": "V04_SHOWROOM_podracer",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "batmobile",
+      "bytes": 157288,
+      "size": [
+        7.257674954057785,
+        2.655925218302352,
+        12
+      ],
+      "model": "V04_SHOWROOM_batmobile",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "delorean",
+      "bytes": 168370,
+      "size": [
+        4.0935385837963985,
+        2.5466064915060995,
+        7.375500047206879
+      ],
+      "model": "DMC12_V08_SHOWROOM",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "skycar",
+      "bytes": 174768,
+      "size": [
+        8.573516166394686,
+        4.058447579274814,
+        12
+      ],
+      "model": "V04_SHOWROOM_skycar",
+      "dimensions": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "assets": {
+    "frost.webp": {
+      "bytes": 308878,
+      "sha256": "915b5bf85c35343d4b09d442b6abaea82038fc53cdbdb4cbed0839e166a93148"
+    },
+    "grand.webp": {
+      "bytes": 228408,
+      "sha256": "a4650e888574d198d5510e72f335dab9c62d4d976a82118894b3147f38d0ee4a"
+    },
+    "hero-apex.webp": {
+      "bytes": 155214,
+      "sha256": "3a6ba95b8dfea055e8928181e36aacb6d86f0e0dbe6b8fc14db60acb3cc56f1f"
+    },
+    "hero-batmobile.webp": {
+      "bytes": 157288,
+      "sha256": "4bda025ed742bcac336af1b62d5fa31a7d61e7d2602722a3b03b7b7fcf2a563f"
+    },
+    "hero-blade.webp": {
+      "bytes": 157624,
+      "sha256": "db4c887eaae95d077303dd71c31a064e11a7f57b6fe79eec07a47f10da563fc1"
+    },
+    "hero-copper.webp": {
+      "bytes": 176742,
+      "sha256": "b7325dfa7747feab34e71823d7c411c3962874982c0b7c42bf8be7780f99c78d"
+    },
+    "hero-delorean.webp": {
+      "bytes": 168370,
+      "sha256": "bd1a710321f52d6f53a2a6490705fe6f3638912f650fcf9336d9fd18802e0c27"
+    },
+    "hero-kestrel.webp": {
+      "bytes": 165260,
+      "sha256": "f6724eb602cabba19cafa59629bbf56902691dd2190e2c052caf346cfdf42898"
+    },
+    "hero-podracer.webp": {
+      "bytes": 167652,
+      "sha256": "537a5a60928f79fe1b1abf54abb1802b127178685e8e2bfef642e5caa6b591da"
+    },
+    "hero-skycar.webp": {
+      "bytes": 174768,
+      "sha256": "9d8024639cfa63334f9b7be2c78ebf20d6671a0f77a42e8da8013047a93993be"
+    },
+    "hero-spirit.webp": {
+      "bytes": 190038,
+      "sha256": "b09619e1022e1227986fab52bc8ce01ca4c0aa1b6ad9abd35477500805f46129"
+    },
+    "iron.webp": {
+      "bytes": 136560,
+      "sha256": "6420eab846c92e6e0b7667a05d89e525c64d39aabf8c03b38874f17192a2e743"
+    },
+    "raven.webp": {
+      "bytes": 195622,
+      "sha256": "f3799d2823064e26a8e9e7d2e7d37fc48f8e5f37cd486379c071b1620f9506f8"
+    }
+  },
+  "processing": "Course screenshots lightly color-graded with Pillow contrast/color enhancement; aircraft are rendered from the actual showroom models in a custom procedural room."
+}
