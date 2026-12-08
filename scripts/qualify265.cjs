@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),vm=require('node:vm');
 function verify(root){
  root=path.resolve(root);const read=n=>fs.readFileSync(path.join(root,n)),manifest=JSON.parse(read('FROST_VEIN_MANIFEST.json'));
- assert(['v265-release-candidate','v266-mobile-hotfix','v268-mobile-polish','v269-race-balance','v270-circuit-lines','v271-ui-transformation','v272-reference-ui'].includes(manifest.release));
+ assert(['v265-release-candidate','v266-mobile-hotfix','v268-mobile-polish','v269-race-balance','v270-circuit-lines','v271-ui-transformation','v272-reference-ui','v273-unified-menu'].includes(manifest.release));
  const actual=[];function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){assert(!e.isSymbolicLink(),'unexpected symlink: '+e.name);const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json')actual.push(path.relative(root,p).split(path.sep).join('/'));}}walk(root);
  assert.deepEqual(actual.sort(),Object.keys(manifest.files).sort(),'manifest coverage mismatch');
  let bytes=0;for(const n of actual){assert(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|node_modules(?:\/|$)|.*\.(?:pem|key|p12|b64)$)/i.test(n),'unexpected private or temporary file: '+n);const b=read(n),f=manifest.files[n];assert.equal(b.length,f.bytes,n+' size');assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256,n+' hash');bytes+=b.length;}
