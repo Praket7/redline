@@ -1,0 +1,18 @@
+{
+  "results": {
+    "warning": true,
+    "committed": true,
+    "cleared": true,
+    "center": true,
+    "relative": 0
+  },
+  "shot": {
+    "fixture": true,
+    "ready": true,
+    "guided": null,
+    "ammo": 1,
+    "on": "PHANTOM",
+    "label": "PHANTOM"
+  },
+  "errors": []
+}

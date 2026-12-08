@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "races": 8,
+    "finishers": 56,
+    "spreadMean": 5.980604620837755,
+    "spreadMax": 7.5294193802644145,
+    "passesMean": 155.125,
+    "byCourse": {
+      "grand": {
+        "spread": 7.195239939352859,
+        "medianFinish": 148.59411568509552
+      },
+      "raven": {
+        "spread": 3.4356654940223414,
+        "medianFinish": 34.96173972333445
+      },
+      "iron": {
+        "spread": 7.2209844219475485,
+        "medianFinish": 146.01359290743838
+      },
+      "frost": {
+        "spread": 6.070528628028271,
+        "medianFinish": 145.6443009080234
+      }
+    }
+  },
+  "iteration1": {
+    "races": 8,
+    "finishers": 56,
+    "spreadMean": 8.575637962462775,
+    "spreadMax": 28.16455764090074,
+    "passesMean": 175.5,
+    "byCourse": {
+      "grand": {
+        "spread": 17.665536884734266,
+        "medianFinish": 148.2161327404286
+      },
+      "raven": {
+        "spread": 3.0062848584955226,
+        "medianFinish": 34.98479761232533
+      },
+      "iron": {
+        "spread": 8.125804582748472,
+        "medianFinish": 148.27677228001045
+      },
+      "frost": {
+        "spread": 5.504925523872842,
+        "medianFinish": 145.52913551467276
+      }
+    }
+  },
+  "iteration2": {
+    "races": 8,
+    "finishers": 56,
+    "spreadMean": 6.311330147919745,
+    "spreadMax": 9.623615096434747,
+    "passesMean": 173.125,
+    "byCourse": {
+      "grand": {
+        "spread": 6.238173835851612,
+        "medianFinish": 150.17793564091656
+      },
+      "raven": {
+        "spread": 3.2411505830946403,
+        "medianFinish": 34.94134846127845
+      },
+      "iron": {
+        "spread": 7.8009920909792925,
+        "medianFinish": 147.46087490721513
+      },
+      "frost": {
+        "spread": 7.965004081753435,
+        "medianFinish": 146.401844331424
+      }
+    }
+  },
+  "heldout-base": {
+    "races": 8,
+    "finishers": 56,
+    "spreadMean": 6.6860338009555464,
+    "spreadMax": 12.696715548088747,
+    "passesMean": 177.875,
+    "byCourse": {
+      "grand": {
+        "spread": 9.751232873055613,
+        "medianFinish": 149.8472511570971
+      },
+      "raven": {
+        "spread": 2.3577546254469475,
+        "medianFinish": 34.516200649411346
+      },
+      "iron": {
+        "spread": 7.335970867179995,
+        "medianFinish": 147.10836006998795
+      },
+      "frost": {
+        "spread": 7.29917683813963,
+        "medianFinish": 144.976384082962
+      }
+    }
+  },
+  "heldout-final": {
+    "races": 8,
+    "finishers": 56,
+    "spreadMean": 4.86618138679892,
+    "spreadMax": 7.9452324272360215,
+    "passesMean": 187,
+    "byCourse": {
+      "grand": {
+        "spread": 5.588894704048698,
+        "medianFinish": 150.61258454802913
+      },
+      "raven": {
+        "spread": 1.7873066247032448,
+        "medianFinish": 34.42297272199973
+      },
+      "iron": {
+        "spread": 6.688245605167481,
+        "medianFinish": 145.41751938739182
+      },
+      "frost": {
+        "spread": 5.400278613276257,
+        "medianFinish": 145.0928101481279
+      }
+    }
+  }
+}
