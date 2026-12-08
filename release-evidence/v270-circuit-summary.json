@@ -1,0 +1,324 @@
+{
+  "raven": {
+    "priorRoutes": 2,
+    "routes": 2,
+    "priorHazards": 0,
+    "localHazards": 0,
+    "stations": 4,
+    "gates": 4,
+    "physicalMarkers": 0,
+    "geometricSavingRange": [
+      12.79,
+      14.16
+    ],
+    "routeChecks": [
+      {
+        "id": "cut-2",
+        "sector": 2,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 14.162340200127346,
+        "length": 767.6741484764772,
+        "baseline": 781.8364886766045,
+        "physical": 0
+      },
+      {
+        "id": "cut-0",
+        "sector": 0,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 12.791553282261702,
+        "length": 643.1031303726435,
+        "baseline": 655.8946836549052,
+        "physical": 0
+      }
+    ],
+    "traversalFixtures": 2,
+    "rivalsFinished": 14,
+    "meanPackSpread": 1.7873066247032448,
+    "meanMedianFinish": 34.42297272199973,
+    "networkHazardListPreserved": true
+  },
+  "grand": {
+    "priorRoutes": 4,
+    "routes": 6,
+    "priorHazards": 1,
+    "localHazards": 0,
+    "stations": 6,
+    "gates": 12,
+    "physicalMarkers": 0,
+    "geometricSavingRange": [
+      54.5,
+      112.98
+    ],
+    "routeChecks": [
+      {
+        "id": "cut-1",
+        "sector": 1,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 112.97962446343541,
+        "length": 480.61016421994776,
+        "baseline": 593.5897886833832,
+        "physical": 0
+      },
+      {
+        "id": "cut-3",
+        "sector": 3,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 88.09178119865817,
+        "length": 325.6420941113847,
+        "baseline": 413.7338753100429,
+        "physical": 0
+      },
+      {
+        "id": "cut-2",
+        "sector": 2,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 68.11120202059305,
+        "length": 662.0846237276653,
+        "baseline": 730.1958257482584,
+        "physical": 0
+      },
+      {
+        "id": "cut-11",
+        "sector": 11,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 54.50277274629849,
+        "length": 509.5891765907597,
+        "baseline": 564.0919493370582,
+        "physical": 0
+      },
+      {
+        "id": "cut-5",
+        "sector": 5,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 56.1935687889586,
+        "length": 545.9886040026048,
+        "baseline": 602.1821727915634,
+        "physical": 0
+      },
+      {
+        "id": "cut-6",
+        "sector": 6,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 57.21944656289247,
+        "length": 325.5676111152875,
+        "baseline": 382.78705767817996,
+        "physical": 0
+      }
+    ],
+    "traversalFixtures": 6,
+    "rivalsFinished": 14,
+    "meanPackSpread": 5.837088622449713,
+    "meanMedianFinish": 140.78042679981996,
+    "networkHazardListPreserved": true
+  },
+  "iron": {
+    "priorRoutes": 2,
+    "routes": 6,
+    "priorHazards": 4,
+    "localHazards": 0,
+    "stations": 10,
+    "gates": 20,
+    "physicalMarkers": 0,
+    "geometricSavingRange": [
+      9.93,
+      52.52
+    ],
+    "routeChecks": [
+      {
+        "id": "cut-2",
+        "sector": 2,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 52.52138779653279,
+        "length": 371.10055796058396,
+        "baseline": 423.62194575711675,
+        "physical": 0
+      },
+      {
+        "id": "cut-14",
+        "sector": 14,
+        "crossGate": null,
+        "free": true,
+        "valid": true,
+        "saving": 49.72306611916338,
+        "length": 283.0766478104101,
+        "baseline": 332.7997139295735,
+        "physical": 0
+      },
+      {
+        "id": "cut-8",
+        "sector": 8,
+        "crossGate": 8,
+        "free": true,
+        "valid": true,
+        "saving": 13.052181672196696,
+        "length": 282.8034408713227,
+        "baseline": 295.8556225435194,
+        "physical": 0
+      },
+      {
+        "id": "cut-15",
+        "sector": 15,
+        "crossGate": 15,
+        "free": true,
+        "valid": true,
+        "saving": 14.819470652956937,
+        "length": 96.33141875775014,
+        "baseline": 111.15088941070708,
+        "physical": 0
+      },
+      {
+        "id": "cut-11",
+        "sector": 11,
+        "crossGate": 11,
+        "free": true,
+        "valid": true,
+        "saving": 10.76045972699356,
+        "length": 145.78812222269357,
+        "baseline": 156.54858194968713,
+        "physical": 0
+      },
+      {
+        "id": "cut-12",
+        "sector": 12,
+        "crossGate": 12,
+        "free": true,
+        "valid": true,
+        "saving": 9.92909151438215,
+        "length": 126.32337929209376,
+        "baseline": 136.2524708064759,
+        "physical": 0
+      }
+    ],
+    "traversalFixtures": 6,
+    "rivalsFinished": 14,
+    "meanPackSpread": 2.55698780088764,
+    "meanMedianFinish": 130.96331544714667,
+    "networkHazardListPreserved": true
+  },
+  "frost": {
+    "priorRoutes": 6,
+    "routes": 8,
+    "priorHazards": 4,
+    "localHazards": 0,
+    "stations": 8,
+    "gates": 40,
+    "physicalMarkers": 0,
+    "geometricSavingRange": [
+      7.96,
+      17.24
+    ],
+    "routeChecks": [
+      {
+        "id": "cut-35",
+        "sector": 35,
+        "crossGate": 35,
+        "free": true,
+        "valid": true,
+        "saving": 17.244803339942507,
+        "length": 72.75519666005749,
+        "baseline": 90,
+        "physical": 0
+      },
+      {
+        "id": "cut-25",
+        "sector": 25,
+        "crossGate": 25,
+        "free": true,
+        "valid": true,
+        "saving": 16.712924238070983,
+        "length": 53.28707576192902,
+        "baseline": 70,
+        "physical": 0
+      },
+      {
+        "id": "cut-12",
+        "sector": 12,
+        "crossGate": 12,
+        "free": true,
+        "valid": true,
+        "saving": 15.11147314047561,
+        "length": 104.88852685952439,
+        "baseline": 120,
+        "physical": 0
+      },
+      {
+        "id": "cut-22",
+        "sector": 22,
+        "crossGate": 22,
+        "free": true,
+        "valid": true,
+        "saving": 13.980141311254926,
+        "length": 141.01985868874326,
+        "baseline": 154.99999999999818,
+        "physical": 0
+      },
+      {
+        "id": "cut-4",
+        "sector": 4,
+        "crossGate": 4,
+        "free": true,
+        "valid": true,
+        "saving": 13.829730748840248,
+        "length": 106.17026925115975,
+        "baseline": 120,
+        "physical": 0
+      },
+      {
+        "id": "cut-17",
+        "sector": 17,
+        "crossGate": 17,
+        "free": true,
+        "valid": true,
+        "saving": 13.59147134017823,
+        "length": 141.40852865982177,
+        "baseline": 155,
+        "physical": 0
+      },
+      {
+        "id": "cut-34",
+        "sector": 34,
+        "crossGate": 34,
+        "free": true,
+        "valid": true,
+        "saving": 12.399717890575545,
+        "length": 111.12785609377896,
+        "baseline": 123.5275739843545,
+        "physical": 0
+      },
+      {
+        "id": "cut-15",
+        "sector": 15,
+        "crossGate": 15,
+        "free": true,
+        "valid": true,
+        "saving": 7.961006547223235,
+        "length": 212.8309188064575,
+        "baseline": 220.79192535368074,
+        "physical": 0
+      }
+    ],
+    "traversalFixtures": 8,
+    "rivalsFinished": 14,
+    "meanPackSpread": 6.991258114038843,
+    "meanMedianFinish": 138.34637921221378,
+    "networkHazardListPreserved": true
+  }
+}

@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),A=require('./course270.js');
+const c={entry:[0,0,0],exit:[100,0,0],saving:10,sector:2,crossGate:null,width:12},gate={center:[50,0,0],normal:[1,0,0],radius:20};
+assert(A.validate(c,[],()=>true));assert(!A.validate(c,[gate],()=>true));assert(A.validate({...c,crossGate:0},[gate],()=>true));assert(!A.validate({...c,crossGate:0},[gate],()=>false));assert(!A.validate({...c,entry:[0,0,19],exit:[100,0,19],crossGate:0},[gate],()=>true,4));assert(!A.validate(c,[{...gate,normal:[-1,0,0]}],()=>true));
+const m=A.measure([[0,0,0],[50,0,30],[100,0,0]]);assert(m.saving>16&&m.saving<17&&m.entryAngle>0);
+let s=null;const step=(from,to,t,gate=2,lap=1,speed=100,cut=c)=>{const q=A.advance(cut,s,from,to,t,speed,gate,lap);s=q.state;return q;};
+assert(!step([-3,0,0],[1,0,0],1).done&&s);assert(!step([1,0,0],[50,0,0],30).done&&s);assert(step([50,0,0],[101,0,0],61).done&&!s);
+assert(!step([101,0,0],[-3,0,0],1).done&&!s);assert(!step([-3,0,0],[2,0,0],1).done&&s);assert(!step([2,0,0],[40,0,20],20).done&&!s);assert(!step([40,0,20],[105,0,0],60).done&&!s);
+step([-3,0,0],[1,0,0],1);assert(!step([1,0,0],[105,0,0],1300).done);step([-3,0,0],[1,0,0],1);assert(!step([1,0,0],[105,0,0],61,2,2).done);
+const cross={...c,crossGate:2};step([-2,0,0],[1,0,0],1,2,1,100,cross);assert(!step([1,0,0],[101,0,0],61,2,1,100,cross).done);s=null;step([-2,0,0],[1,0,0],1,2,1,100,cross);assert(step([1,0,0],[101,0,0],61,3,1,100,cross).done);
+console.log('V270_UNIT_PASS');

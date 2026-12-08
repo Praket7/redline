@@ -1,0 +1,15 @@
+# V270 — terrain-based circuit lines
+Base: V269 commit 9aa4525dad0c065ec9a941ef6f7da5451f2d2c2e.
+
+## Implementation
+- No new solid obstacles or scene props. Existing terrain, canyon walls, rock collisions, dam, harbor and alpine geometry remain intact. Removed nine unsupported sliding midair hazards from offline race physics, rendering and hazard-linked wind. Online authority's hazard list and rules remain unchanged; multiplayer consistency takes priority over client-only removal.
+- Dense reference-path sampling finds shorter chords; accepts only positive geometric savings, bounded entry/exit angles, clearance from terrain, colliders, river rocks and altitude limits, and correct mandatory gate aperture crossings. Grand dam approach excluded. Independently audited Frost cuts retained where they pass stricter clearance checks. 22 selected routes (2 Raven, 6 Grand, 6 Iron, 8 Frost), compared with 14 previously. Actual time savings depend on flying technique; distance comparisons are against reference paths, not human optimal lines.
+- Removed solid decorative shortcut chevrons. Subtle dashed navigation lines and radar markings only, no new physical obstacles. Existing mystery-box pickup counts retained. Four actual-path course diagrams and per-circuit briefings surface route choices. One-way route traversal tracks entry, corridor, forward progress, exit, gate and lap; counts each line once per lap and displays total at results without awarding checkpoints, speed or time credit.
+- No changes to core aircraft dynamics or online protocol. No large asset additions.
+
+## Qualification
+- All 22 routes passed swept-clearance and checkpoint-geometry checks, plus sampled forward-path recognition fixtures using actual rushStep211. Reverse/off-corridor/timeout/wrong-lap fixtures passed. The traversal fixture samples positions rather than proving that human joystick flight can execute every route; gate transitions in fixtures use the actual crossing predicate.
+- All four browser course setup, map image loading, third-person and FPV screenshot checks completed with zero page errors. Screenshot inspection showed the briefing and diagram; countdown overlay appeared in captured chase views, not a claim of unrestricted visual flight.
+- Eight accelerated fixed-step elite races, two seeds per circuit, seven rivals: 56/56 finished, no reported speed-envelope violations. V270 mean pack spread and finish timings stored in compact evidence. V269 strategy and combat/flight, V268 mobile Frost layout/multitouch, V262 combat unit and 649-file integrity gates passed.
+- Existing route/course history preserved; old local PBs may reflect prior hazard conditions. No new ranking categories or time credits. Physical phone and human races remain outstanding. V271 must address online natural hazard alignment and matchmaking without unilateral client/server physics changes.
+Evidence: release-evidence/v270-circuit-summary.json; full local screenshots/reports in ../evidence/v270. Geometry source scripts/circuit270-geometry.json extracted from actual browser path via scripts/test270-inspect.cjs.
