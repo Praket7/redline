@@ -12,7 +12,7 @@ module.exports=out=>{
  write('account.html',idx);write('shell159.js',shell);
  // Home remains the entry page; game dashboard stays unchanged; guests retain their permitted routes.
  const landing=src('ui274-landing.html'),css=src('landing274.css'),js=src('landing274.js');new vm.Script(js);write('index.html',landing.replace('./landing274.css','./landing274.css?v='+crypto.createHash('sha256').update(css).digest('hex').slice(0,12)).replace('./landing274.js','./landing274.js?v='+crypto.createHash('sha256').update(js).digest('hex').slice(0,12)));write('landing274.css',css);write('landing274.js',js);
- engine=edit(engine,"window.REDLINE_RELEASE='v273-unified-menu';","window.REDLINE_RELEASE='v274-cinematic-entry';");
+ engine=edit(engine,"window.REDLINE_RELEASE='v273-unified-menu';","window.REDLINE_RELEASE='v275-impact-portal';");
  // Clicking the dashboard Home tab returns to the cinematic menu, not another auth screen.
  const hook="function go(target){";
  engine=edit(engine,hook,hook+"if(target==='landing'){sessionStorage.setItem('redline159.internal','1');location.assign('./');return;}");

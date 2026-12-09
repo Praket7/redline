@@ -2,3 +2,34 @@
 .startup274{position:fixed;inset:0;background:#000;z-index:9999;display:grid;place-items:center;isolation:isolate}.startup274 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;background:#000}.startup274-brand{position:absolute;top:24px;left:clamp(18px,4vw,60px);font:950 italic 26px/1 Arial,sans-serif;letter-spacing:-.07em;color:#fff}.startup274-brand i{color:#f82d42;letter-spacing:-.18em;margin-right:.2em}.startup274 button{position:absolute;right:clamp(18px,4vw,60px);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:#08090bcc;border:1px solid #ffffff66;padding:12px 18px;font-size:12px;font-weight:700;min-height:44px}.startup274 button:hover{border-color:#f82d42}
 /* Portrait polish: keep the left-side flybys in frame and meet touch-target sizing. */
 @media(max-width:600px){.attract-media{background-position:35% center}.attract-media video{object-position:35% center}.account274{min-height:44px;display:flex;align-items:center;justify-content:center}#motion-toggle{min-height:44px}.attract-menu{width:min(310px,100%)}}
+/* V275: restrained, centered motorsport menu. No extra dashboard widgets. */
+.attract-shade{background:linear-gradient(180deg,#0009 0,transparent 24%,#0002 70%,#0009),radial-gradient(ellipse at 50% 50%,#0009 0,#0003 43%,transparent 72%)}
+.attract-header{padding-top:calc(17px + env(safe-area-inset-top,0px))}
+.brand274{font-size:clamp(19px,2.35vw,30px)}
+.account274{border-color:#ffffff40;background:#090b0dbd;letter-spacing:.025em;font-size:12px;min-height:44px;padding:10px 17px}
+.wordmark{font-size:clamp(49px,7vw,94px);letter-spacing:-.075em;line-height:1}
+.brand274 i,.wordmark i,.startup274-brand i{letter-spacing:-.14em;margin-right:.12em}
+.tagline{margin:12px 0 23px;letter-spacing:.28em;font-size:10px}
+.attract-menu{width:min(310px,100%);gap:7px}
+.attract-menu button{position:relative;height:48px;padding:0 17px 0 19px;background:linear-gradient(100deg,#08090cf5,#111419e8 75%,#08090cf5);border:1px solid #ffffff36;border-left:2px solid #c32136;box-shadow:0 4px 14px #0006;font-size:14px;letter-spacing:.12em;font-style:italic;font-weight:850;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+.attract-menu button::after{content:"";position:absolute;right:0;bottom:0;width:8px;height:8px;border-bottom:1px solid #ffffff4a;transform:rotate(-45deg);transform-origin:right bottom}
+.attract-menu button.primary{background:linear-gradient(110deg,#971021,#ce1930 60%,#b20c25);border-color:#ed6272;border-left-color:#ff9ba6}
+.attract-menu button:hover:not(:disabled){transform:none;background:linear-gradient(100deg,#321018,#7e1525);border-color:#fb6173}
+.attract-menu button.primary:hover:not(:disabled){background:linear-gradient(100deg,#b3172c,#ed2740)}
+.attract-menu button:focus-visible{outline-offset:-3px;outline-color:#fff}
+.attract-footer{font-weight:650;letter-spacing:.09em}
+#motion-toggle{background:#08090ba8;border-color:#ffffff3b;min-height:44px}
+.startup275{background:transparent;isolation:auto}
+.startup275 .r275-veil{position:absolute;inset:0;background:#000;z-index:0;will-change:mask-image;pointer-events:none}
+.startup275 video{z-index:0;object-fit:contain}
+.startup275 .r275-impact-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at center,#ffb48c60,transparent 28%);pointer-events:none}
+.startup275 .r275-portal-ring{position:absolute;left:50%;top:50%;width:4px;height:4px;opacity:0;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffd3ab;box-shadow:0 0 7px 2px #ff452e,0 0 22px 6px #e21a32,inset 0 0 12px 3px #ff5a37;pointer-events:none;z-index:2;will-change:width,height,opacity}
+.r275-portal-ring i{position:absolute;inset:-9px;border:2px solid transparent;border-top-color:#ff8a58;border-bottom-color:#ff294c;border-radius:50%;transform:rotate(var(--spin,0deg));opacity:.7}
+.r275-portal-ring i+i{inset:5px;border-width:1px;border-top-color:#fff0dd;border-bottom-color:#fa6261;transform:rotate(calc(var(--spin,0deg) * -1 + 64deg))}
+.startup275 .startup274-brand,.startup275 button{z-index:3}
+.startup275[data-phase=portal] .startup274-brand{opacity:0}
+.startup275[data-phase=portal] .r275-veil video{opacity:0;transition:opacity .16s linear}
+.startup275[data-phase=portal] .r275-impact-glow{animation:r275-flash .24s ease-out both}
+@keyframes r275-flash{from{opacity:.9}to{opacity:0}}
+@media(max-width:600px){.attract-menu{width:min(280px,100%)}.attract-menu button{height:48px;font-size:13px}.wordmark{font-size:clamp(45px,12vw,65px)}.account274{font-size:10px;padding:8px 10px}.brand274{font-size:21px}.tagline{font-size:9px}.startup275 .r275-portal-ring{border-width:2px}}
+@media(max-height:520px) and (orientation:landscape){.attract-menu{width:100%;gap:6px}.attract-menu button{height:44px;font-size:12px}.wordmark{font-size:44px}.tagline{margin:7px 0 12px}}

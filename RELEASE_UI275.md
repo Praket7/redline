@@ -1,0 +1,6 @@
+# V275 — synchronized impact portal and refined landing
+- Original fighter shot uses the baked 24 fps impact frame 49 (2.041667 s). requestVideoFrameCallback triggers the portal from actual media presentation time, with media-clock fallback. A 1050 ms expanding circular mask reveals the running dam menu; red-orange ion edge, impact glow and arcs restore the original visual motif. No new video assets.
+- Intro replays on every normal landing visit, reload, Home return and persisted history restore. Skip, reduced-motion and data-saving behavior remain; hidden-tab video pauses and media failure has a bounded fallback. Account callbacks and existing dashboards remain unchanged.
+- Narrower black/red controls, cut corners, typography and quieter framing.
+- Final Chromium suite: five portal timing scenarios (desktop, reload, return-home, mobile, MP4), skip, dual-codec failure, nine viewport checks, ten guest/auth routes, guest race launch, guest sign-in, callback fixture, dam video loop and fallbacks; zero page errors. All five observed impact frames within 1 ms of target, portal began within 50 ms of impact. No physical Safari/iOS device test; auth and matchmaking fixtures are not live account verification.
+- Build integrity: 673 files; manifest SHA cc895f17c06cf3bc9c0c0cb3e8e9ab3fcac20ad289069e996307889fcb7acf4e.

@@ -1,0 +1,578 @@
+{
+  "sizes": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Create account / Sign in",
+          "h": 44,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "PLAY\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "RANKED\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CAREER\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "HANGAR\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "label": "CASUAL\n›",
+          "h": 48,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "target": "course",
+      "guest": true
+    },
+    {
+      "target": "solo",
+      "guest": true
+    },
+    {
+      "target": "casual",
+      "guest": true
+    },
+    {
+      "target": "course",
+      "guest": false
+    },
+    {
+      "target": "ranked",
+      "guest": false
+    },
+    {
+      "target": "career",
+      "guest": false
+    },
+    {
+      "target": "solo",
+      "guest": false
+    },
+    {
+      "target": "casual",
+      "guest": false
+    },
+    {
+      "target": "ranked",
+      "guest": true,
+      "signInContinuation": true
+    },
+    {
+      "target": "career",
+      "guest": true,
+      "signInContinuation": true
+    }
+  ],
+  "media": {
+    "duration": 30,
+    "loop": true,
+    "src": "http://127.0.0.1:8869/assets/ui274/dam-loop.webm",
+    "wrap": true,
+    "pauseResume": true,
+    "mp4Fallback": true,
+    "posterFallback": true
+  },
+  "errors": [],
+  "portals": [
+    {
+      "name": "desktop",
+      "phase": "finished",
+      "events": [
+        {
+          "phase": "impact",
+          "at": 2273.600000023842,
+          "mediaTime": 2.042,
+          "trigger": "video-frame"
+        },
+        {
+          "phase": "portal",
+          "at": 2273.7000000476837,
+          "mediaTime": 2.042
+        },
+        {
+          "phase": "finished",
+          "at": 3342.8000000715256,
+          "reason": "complete"
+        }
+      ],
+      "replays": 1,
+      "impactAt": 2.0416666666666665,
+      "radius": 1
+    },
+    {
+      "name": "reload",
+      "phase": "finished",
+      "events": [
+        {
+          "phase": "impact",
+          "at": 2088.3000000715256,
+          "mediaTime": 2.042,
+          "trigger": "video-frame"
+        },
+        {
+          "phase": "portal",
+          "at": 2088.3000000715256,
+          "mediaTime": 2.042
+        },
+        {
+          "phase": "finished",
+          "at": 3155.600000023842,
+          "reason": "complete"
+        }
+      ],
+      "replays": 1,
+      "impactAt": 2.0416666666666665,
+      "radius": 1
+    },
+    {
+      "name": "return-home",
+      "phase": "finished",
+      "events": [
+        {
+          "phase": "impact",
+          "at": 2094.7999999523163,
+          "mediaTime": 2.042,
+          "trigger": "video-frame"
+        },
+        {
+          "phase": "portal",
+          "at": 2094.7999999523163,
+          "mediaTime": 2.042
+        },
+        {
+          "phase": "finished",
+          "at": 3161.6999999284744,
+          "reason": "complete"
+        }
+      ],
+      "replays": 1,
+      "impactAt": 2.0416666666666665,
+      "radius": 1
+    },
+    {
+      "name": "mobile",
+      "phase": "finished",
+      "events": [
+        {
+          "phase": "impact",
+          "at": 2109,
+          "mediaTime": 2.042,
+          "trigger": "video-frame"
+        },
+        {
+          "phase": "portal",
+          "at": 2109.100000023842,
+          "mediaTime": 2.042
+        },
+        {
+          "phase": "finished",
+          "at": 3176.5,
+          "reason": "complete"
+        }
+      ],
+      "replays": 1,
+      "impactAt": 2.0416666666666665,
+      "radius": 1
+    },
+    {
+      "name": "mp4-fighter",
+      "phase": "finished",
+      "events": [
+        {
+          "phase": "impact",
+          "at": 2120.1999999284744,
+          "mediaTime": 2.041667,
+          "trigger": "video-frame"
+        },
+        {
+          "phase": "portal",
+          "at": 2120.2999999523163,
+          "mediaTime": 2.041667
+        },
+        {
+          "phase": "finished",
+          "at": 3186.6999999284744,
+          "reason": "complete"
+        }
+      ],
+      "replays": 1,
+      "impactAt": 2.0416666666666665,
+      "radius": 1
+    }
+  ],
+  "skip": true,
+  "introFallback": true,
+  "guestRace": true,
+  "guestSignIn": true,
+  "authLink": true,
+  "callback": true
+}
