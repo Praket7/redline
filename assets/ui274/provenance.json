@@ -1,20 +1,16 @@
 {
-  "source": "Actual REDLINE V273 Grand Gorge Three.js scene, authored Broken Spillway dam, five actual in-game rival aircraft plus player Kestrel",
-  "cinematic": "Scripted periodic 30 second camera and aircraft flybys with paired laser effects; not live AI racing or combat. Captured 720 frames at 24fps 960x540; two codecs; mild color grade.",
+  "source": "REDLINE V275 actual Grand Gorge and six rival airframes, native red laser/shield/destruction renderer",
+  "cinematic": "Choreographed 30s 24fps sequence at 960x540, 116\u2013130 m/s forward speeds, two staggered packs of three, periodic shield blocks, repeated red twin lasers and destroyed aircraft with original game debris particles. Not a live AI race.",
   "intro": "Existing rendered fighter starfield, darkened with ffmpeg curves.",
   "seamMeanAbsoluteRGB": {
-    "238-239": 2.497,
-    "239-240": 2.841,
-    "478-479": 2.51,
-    "479-480": 2.802,
-    "718-719": 2.205,
-    "719-0": 2.484,
-    "0-1": 2.258
+    "718-719": 1.907,
+    "719-0": 2.23,
+    "0-1": 2.177
   },
   "assets": {
     "dam-loop.mp4": {
-      "bytes": 7865328,
-      "sha256": "10ed7825f4be7d46739df20170a0d0617c69ec63cc11871a4f9d7786bb1f0ef8",
+      "bytes": 7411344,
+      "sha256": "dbe3bc8e77c8e99fcbc14ba8ea0549c38e1b9babee3bca7c8d8773107bd9bb33",
       "media": {
         "programs": [],
         "stream_groups": [],
@@ -31,13 +27,13 @@
         ],
         "format": {
           "duration": "30.000000",
-          "size": "7865328"
+          "size": "7411344"
         }
       }
     },
     "dam-loop.webm": {
-      "bytes": 6606180,
-      "sha256": "538c7517d75153c1159dd2bbb087273641f3da911d0836cc6adc4919571d8ab1",
+      "bytes": 6233298,
+      "sha256": "fce15037da6a8ce36580493b9a60ebdd2894306162764da33cbf0c4dce60bf88",
       "media": {
         "programs": [],
         "stream_groups": [],
@@ -51,13 +47,13 @@
         ],
         "format": {
           "duration": "30.000000",
-          "size": "6606180"
+          "size": "6233298"
         }
       }
     },
     "dam-poster.jpg": {
-      "bytes": 95651,
-      "sha256": "7b18d1de4f64be31debcca0618e039094446d50fac356d81fed58f1e17681a42"
+      "bytes": 94150,
+      "sha256": "d7587bece0fae21ad7238b3efcf2bd8942b2a615d6d16efe4288e01cedb5c3f3"
     },
     "fighter-stars.jpg": {
       "bytes": 16338,
@@ -103,5 +99,13 @@
         }
       }
     }
+  },
+  "capture": {
+    "frames": 720,
+    "laserFrames": 240,
+    "shieldFrames": 100,
+    "destructionFrames": 270,
+    "speedMin": 116,
+    "speedMax": 130
   }
 }

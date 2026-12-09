@@ -6,7 +6,7 @@ function play(){if(paused||failed||document.hidden||(introActive&&introPhase!=="
 film.addEventListener('error',()=>{if(!film.src.endsWith('.mp4')){playSerial++;film.src='./assets/ui274/dam-loop.mp4';play();}else{playSerial++;failed=true;paused=true;film.style.visibility='hidden';update();motion.hidden=true;}});
 motion.addEventListener('click',()=>{paused=!paused;if(paused)film.pause();else play();update();});
 reduce.addEventListener?.('change',e=>{paused=e.matches;if(paused)film.pause();else play();update();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause();else play();});window.addEventListener('pagehide',()=>film.pause());window.addEventListener('pageshow',e=>{busy=false;document.querySelectorAll('[data-target]').forEach(b=>b.disabled=false);status.textContent='';if(e.persisted){film.pause();intro();}else play();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause();else play();});window.addEventListener('pagehide',()=>film.pause());window.addEventListener('pageshow',e=>{busy=false;document.querySelectorAll('[data-target]').forEach(b=>b.disabled=false);status.textContent='';if(e.persisted&&disposeIntro)disposeIntro('history-return');play();});
 update();
 // Frame 49 is the final bright laser-impact frame of the original 24fps bake.
 const IMPACT=49/24,PORTAL_MS=1050;
@@ -46,7 +46,9 @@ function intro(){
  check(0,'start');skip.focus({preventScroll:true});
 }
 
-intro();
+// One-use marker for navigation from inside REDLINE, not for a fresh external visit or reload.
+let internalHome=false;try{internalHome=sessionStorage.getItem('redline276.homeReturn')==='1';sessionStorage.removeItem('redline276.homeReturn');}catch{}
+if(internalHome){introPhase='skipped';introReport.phase='skipped';introReport.events.push({phase:'skipped',reason:'internal-home'});play();}else intro();
 function paint(s){account.textContent=s.authenticated?'Pilot account':'Create account / Sign in';}
 S.subscribe(paint);S.ready.then(paint);
 function auth(target){const u=new URL('./account.html',location.href);if(target){u.searchParams.set('target',target);sessionStorage.setItem('redline274.authTarget',JSON.stringify({target,at:Date.now()}));}sessionStorage.setItem('redline159.internal','1');location.assign(u.href);}
