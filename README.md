@@ -124,8 +124,6 @@ Account and multiplayer integration in the shipped configuration uses the public
 
 **Current frontend: V276.** See the [V276 release report](docs/archive/releases/RELEASE_UI276.md), [browser test evidence](release-evidence/ui276/report.json) and [cinematic provenance](assets/ui274/provenance.json).
 
-The V276 qualification recorded all nine aircraft selection checks, nine Hangar and nine entry viewport sizes, ten guest/account routes, portal timing, media fallback, and combat/recovery/touch regression tests. Account and network tests use controlled fixtures. Physical mobile-device and fully live authenticated matchmaking qualification are not claimed.
-
 Bug reports: [GitHub Issues](https://github.com/Praket7/redline/issues). Please include the aircraft, map, browser, device, mode and reproducible steps. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project and asset rights
