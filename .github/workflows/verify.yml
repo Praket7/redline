@@ -1,0 +1,33 @@
+name: Verify frontend
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: frontend-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integrity-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and verify asset integrity
+        run: node scripts/build159.cjs
+      - name: Deterministic regression tests
+        run: |
+          node scripts/test262-combat.cjs
+          node scripts/test263-recovery.cjs
+          node scripts/test268-touch.cjs
+          node scripts/test269-strategy.cjs
+          node scripts/test270-unit.cjs
