@@ -1,0 +1,82 @@
+{
+  "viewports": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      568,
+      320
+    ]
+  ],
+  "races": [
+    {
+      "kind": "quick-desktop",
+      "ms": 2756,
+      "first": {
+        "lap": "/ 01",
+        "gates": "GATE 1 / 4 · CHASE FOUR GATES",
+        "world": "raven",
+        "course": "raven",
+        "drawn": true,
+        "camTick": 4
+      }
+    },
+    {
+      "kind": "quick-touch-emulation",
+      "ms": 3085,
+      "first": {
+        "lap": "/ 01",
+        "gates": "GATE 1 / 4 · CHASE FOUR GATES",
+        "world": "raven",
+        "course": "raven",
+        "drawn": true,
+        "camTick": 1
+      }
+    },
+    {
+      "kind": "custom-world-swap",
+      "first": {
+        "lap": "/ 03",
+        "gates": "GATE 1 / 12",
+        "world": "grand",
+        "course": "grand",
+        "drawn": true,
+        "camTick": 1
+      }
+    }
+  ],
+  "pageErrors": []
+}

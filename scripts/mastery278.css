@@ -1,0 +1,20 @@
+#r278-ready[hidden],#r278-line[hidden]{display:none!important}
+#r278-ready{position:fixed;z-index:1700;inset:0;display:grid;place-items:center;padding:18px;background:#080a10bf;color:#fff;text-align:center}
+#r278-ready section{width:min(100%,386px);padding:clamp(16px,4vh,28px);border:1px solid #e45970;background:#11131bf4;box-shadow:0 18px 64px #0009}
+#r278-ready small,.r278-next small{color:#ff9bab;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+#r278-ready strong{display:block;font:italic 900 clamp(22px,5vw,34px)/1.1 system-ui,sans-serif;margin:7px 0}
+#r278-ready p,.r278-next p{margin:10px 0;color:#ecedf5}
+#r278-ready button,.r278-next button,.r278-next a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;color:white;font:700 14px system-ui,sans-serif;border:1px solid #f97288;background:#ad2039;text-decoration:none}
+#r278-ready button[data-r278-back],.r278-next a{border-color:#84879a;background:#242833}
+#r278-ready :focus-visible,.r278-next :focus-visible{outline:3px solid #ffb942;outline-offset:3px}
+body[data-r278-waiting] #rlCountdown,body[data-r278-waiting] #rlMouseUnlock{visibility:hidden!important}
+#r278-line{position:fixed;z-index:61;left:50%;bottom:clamp(82px,15vh,170px);transform:translateX(-50%);width:max-content;max-width:min(82vw,350px);color:#fff;background:#111522ee;border-left:3px solid #fd7186;padding:5px 10px;pointer-events:none;font:600 12px/1.35 system-ui,sans-serif;text-align:center}
+#r278-line b{display:block;color:#ffdce3}
+.r278-next{margin:14px 0;padding:clamp(12px,2vw,22px);background:#171c26;border:1px solid #8b4a58;border-left:4px solid #ef526f;color:#fff}
+.r278-next h2{margin:.3em 0;font-size:clamp(18px,3.4vw,28px)}
+.r278-next a{margin:0 0 0 8px}
+.r278-next .r278-compare{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){#r278-line{bottom:28%;font-size:11px}.r278-next a{margin:7px 0 0}}
+.r278-board{margin:12px 0;padding-left:24px;max-width:380px;background:#0e131d;border-radius:4px}
+.r278-board li{padding:5px 9px;color:#e4e7f4}
+.r278-board li b{float:right;font-variant-numeric:tabular-nums}

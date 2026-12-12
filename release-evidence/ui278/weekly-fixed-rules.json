@@ -1,0 +1,18 @@
+{
+  "hold": [],
+  "drills": [],
+  "weekly": [
+    {
+      "course": "raven",
+      "plan": "stormline",
+      "spawn": [
+        298.87469166196024,
+        115,
+        1044.2502365810692
+      ],
+      "bots": 0,
+      "handling": "sport"
+    }
+  ],
+  "errors": []
+}

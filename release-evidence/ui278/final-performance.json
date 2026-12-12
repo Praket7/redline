@@ -1,0 +1,29 @@
+{
+  "note": "One Mac, Chromium headless. Candidate is localhost; production is CDN. Do not compare their first-frame times as a network A/B.",
+  "report": [
+    {
+      "version": "v278-mastery",
+      "slowdown": 1,
+      "firstFrameMs": 4113,
+      "timing": {
+        "median": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "max": 16.80000000000109,
+        "n": 192,
+        "software": false
+      }
+    },
+    {
+      "version": "v278-mastery",
+      "slowdown": 4,
+      "firstFrameMs": 7577,
+      "timing": {
+        "median": 33.30000000000109,
+        "p95": 50.100000000000364,
+        "max": 116.60000000000036,
+        "n": 92,
+        "software": false
+      }
+    }
+  ]
+}

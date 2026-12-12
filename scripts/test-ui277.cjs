@@ -79,7 +79,7 @@ const viewportCases=[[1920,1080],[1440,900],[1024,768],[768,1024],[430,932],[390
    const start=Date.now();await p.getByRole('button',{name:"Quickplay",exact:true}).click();
    const f=await assertFirst(p,'raven','/ 01','GATE 1 / 4');
    const state=await p.evaluate(()=>({guest:REDLINE_SESSION159.snapshot().guest,bots:redlineUI.config.bots,handling:redlineUI.config.handlingMode,model:redlineUI.config.model,release:REDLINE_RELEASE,stored:JSON.parse(localStorage.getItem('redline_v16_options')),storedPace:localStorage.getItem('redline_rival_difficulty210')}));
-   assert.deepEqual([state.guest,state.bots,state.handling,state.model,state.release],[true,3,'easy','kestrel','v277-first-race']);
+   assert.deepEqual([state.guest,state.bots,state.handling,state.model,state.release],[true,3,'easy','kestrel','v278-mastery']);
    assert.deepEqual([state.stored.course,state.stored.model,state.stored.bots,state.stored.handlingMode,state.stored.volume,state.storedPace],['grand','blade',7,'expert',44,'elite']);
    assert(!new URL(p.url()).searchParams.has('quick'));
    await p.screenshot({path:path.join(out,mobile?'quick-mobile.jpg':'quick-desktop.jpg'),type:'jpeg',quality:83});
