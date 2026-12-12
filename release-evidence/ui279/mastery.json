@@ -1,0 +1,147 @@
+{
+  "hold": [
+    {
+      "mobile": false,
+      "before": {
+        "mode": "count",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": false
+      },
+      "held": {
+        "mode": "count",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": false
+      },
+      "running": {
+        "mode": "run",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": true
+      },
+      "input": "desktop keyboard",
+      "starterGhost": true
+    },
+    {
+      "mobile": true,
+      "before": {
+        "mode": "count",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": false
+      },
+      "held": {
+        "mode": "count",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": false
+      },
+      "running": {
+        "mode": "run",
+        "elapsed": 0,
+        "rivals": [
+          0,
+          0,
+          0
+        ],
+        "locked": false
+      },
+      "input": "emulated touch",
+      "starterGhost": true
+    }
+  ],
+  "drills": [
+    {
+      "course": "raven",
+      "plan": "drill1",
+      "spawn": [
+        76.40433021345822,
+        87,
+        -971.9097911731592
+      ],
+      "bots": 0,
+      "handling": "easy",
+      "flown": {
+        "clean": true,
+        "time": 1.1702659263733253,
+        "splits": 1
+      }
+    },
+    {
+      "course": "raven",
+      "plan": "drill2",
+      "spawn": [
+        1166.811463085019,
+        95,
+        -110.98548954691623
+      ],
+      "bots": 0,
+      "handling": "easy",
+      "flown": {
+        "clean": true,
+        "time": 1.1702659263733257,
+        "splits": 1
+      }
+    },
+    {
+      "course": "raven",
+      "plan": "drill3",
+      "spawn": [
+        298.87469166196024,
+        115,
+        1044.2502365810692
+      ],
+      "bots": 0,
+      "handling": "easy",
+      "flown": {
+        "clean": true,
+        "time": 0.6957758194366488,
+        "splits": 1
+      }
+    },
+    {
+      "course": "raven",
+      "plan": "drill4",
+      "spawn": [
+        -985.6611921031105,
+        91,
+        409.1962453434793
+      ],
+      "bots": 0,
+      "handling": "easy",
+      "flown": {
+        "clean": true,
+        "time": 1.1702659263733235,
+        "splits": 1
+      }
+    }
+  ],
+  "weekly": [],
+  "errors": [],
+  "result": {
+    "synthetic": true,
+    "pbGhost": true,
+    "retry": true
+  }
+}

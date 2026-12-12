@@ -1,0 +1,34 @@
+[
+  {
+    "baked": true,
+    "heightSha": "b1d753c67a2cc25fe8b484918b4e56e9780532b6875a7ac61d9034e043f95ad8",
+    "colorSha": "3c65a26fcf45d49f41ebe8aa8dfebb790dd92d61219f124cc53895e81d5ec39e",
+    "normalSha": "3f623856fb889436aeee21f403cc710f8a097075d1d6b4d9eb63bf2b984592f4",
+    "bankSha": "c80a6fa4adecf658bd1c11a6a80645881a99eea1f2308f8c66b0def357e58549",
+    "geometry": {
+      "indices": 1058400,
+      "original": 1058400,
+      "tiled": true
+    },
+    "scenery": {
+      "batches": 140,
+      "instances": 2796
+    }
+  },
+  {
+    "baked": false,
+    "heightSha": "b1d753c67a2cc25fe8b484918b4e56e9780532b6875a7ac61d9034e043f95ad8",
+    "colorSha": "3c65a26fcf45d49f41ebe8aa8dfebb790dd92d61219f124cc53895e81d5ec39e",
+    "normalSha": "3f623856fb889436aeee21f403cc710f8a097075d1d6b4d9eb63bf2b984592f4",
+    "bankSha": "c80a6fa4adecf658bd1c11a6a80645881a99eea1f2308f8c66b0def357e58549",
+    "geometry": {
+      "indices": 1058400,
+      "original": 1058400,
+      "tiled": true
+    },
+    "scenery": {
+      "batches": 140,
+      "instances": 2796
+    }
+  }
+]

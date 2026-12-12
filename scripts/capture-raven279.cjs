@@ -1,0 +1,13 @@
+'use strict';
+const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:http'),path=require('node:path'),z=require('node:zlib'),a=require('node:assert/strict');
+const root=path.resolve('dist159'),p=fs.readFileSync(path.join(root,'game.html'),'utf8'),eng=p.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0];
+const original=fs.readFileSync(path.join(root,eng),'utf8'),anchor=" geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();";
+a.equal(original.split(anchor).length,2);
+const instrumented=original.replace(anchor,
+ " if(REDLINE_WORLD==='raven'){const all=new Float32Array(H.length*5+4);all.set([NV,window.REDLINE_TERRAIN_REPAIR_QA.repairedTerrainVertices,window.REDLINE_TERRAIN_REPAIR_QA.maximumRepairedDelta,window.REDLINE_V119_BEACH.modifiedVertices]);all.set(H,4);all.set(col,4+H.length);all.set(bankWeights,4+H.length*4);window.REDLINE_BAKE_CAPTURE279=new Uint8Array(all.buffer);}"+anchor);
+const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css'};
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;const file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return res.writeHead(404).end();if(file===path.join(root,eng)){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(instrumented);}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chrome'});try{const p=await b.newPage({reducedMotion:'reduce'});await p.addInitScript(()=>sessionStorage.setItem('redline159.guest','1'));await p.route('https://redline-shared-authority.onrender.com/**',r=>r.fulfill({json:{ok:true}}));await p.route('https://gudzbisvhrvmduvbtcrh.supabase.co/**',r=>r.fulfill({json:{}}));
+await p.route('**/assets/raven-terrain279-*.pack',r=>r.abort());await p.goto('http://127.0.0.1:'+server.address().port+'/game.html?quick=1&bake=1');await p.waitForFunction(()=>!!window.REDLINE_BAKE_CAPTURE279,{},{timeout:35000});
+const enc=await p.evaluate(()=>REDLINE_BAKE_CAPTURE279.toBase64());const bytes=Buffer.from(enc,'base64');a.equal(bytes.readFloatLE(0),421);a.equal(bytes.length,(421*421*5+4)*4);fs.writeFileSync('assets/raven-terrain279.pack',z.gzipSync(bytes,{level:9}));console.log('RAVEN_BAKE',bytes.length,fs.statSync('assets/raven-terrain279.pack').size);
+}finally{await b.close();server.close()}})().catch(e=>{server.close();console.error(e);process.exitCode=1})

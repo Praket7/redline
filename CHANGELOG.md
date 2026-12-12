@@ -2,6 +2,12 @@
 
 A concise history of the current REDLINE release series. Earlier detailed release reports are retained in [docs/archive/releases](docs/archive/releases/).
 
+## V279 — Redline Mastery and startup performance
+
+- Promoted the race-ready start, Raven gate drills, starter and personal ghosts, and weekly solo challenges from V278.
+- Bundled the race dependencies and reduced Raven startup work and off-screen geometry submissions.
+- Added release evidence for equivalent procedural and baked terrain, plus browser and performance checks.
+
 ## V277 — Quick Race and clean startup
 
 - Kept Play as the primary menu button and added Quickplay beneath it for a one-click beginner race.

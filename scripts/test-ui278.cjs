@@ -20,7 +20,7 @@ const srv=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhos
   await p.goto(base+q,{waitUntil:'domcontentloaded'});
   await p.locator('#r278-ready:not([hidden])').waitFor({timeout:22000});
   try{await p.waitForFunction(()=>window.REDLINE_RACE_START277?.active===false,{},{timeout:18000});}catch(e){console.error(q,await p.evaluate(()=>({phase:REDLINE_BOOT_PHASE,screen:redlineUI?.current,world:REDLINE_WORLD,sim:REDLINE_SIM_STATE?.(),display:document.getElementById('rl161BootProgress')?.textContent,render:window.REDLINE_STAGE1_LAST_RENDER,active:(window.REDLINE_RACE_START277?.active ?? null),cameraReset:cameraRigReset,mode})),report.errors);throw e;}
-  a.equal(await p.evaluate(()=>REDLINE_RELEASE),'v278-mastery');a(await p.evaluate(()=>document.getElementById('rlShell').inert));
+  a.equal(await p.evaluate(()=>REDLINE_RELEASE),'v279-mastery-performance');a(await p.evaluate(()=>document.getElementById('rlShell').inert));
  }
  const state=p=>p.evaluate(()=>({mode:REDLINE_SIM_STATE()?.race.mode,elapsed:REDLINE_SIM_STATE()?.race.elapsed,rivals:REDLINE_SIM_STATE()?.rivals.map(b=>b.speed),locked:!!document.pointerLockElement}));
  try{

@@ -1,0 +1,51 @@
+{
+  "hold": [],
+  "drills": [],
+  "weekly": [
+    {
+      "course": "raven",
+      "plan": "stormline",
+      "spawn": [
+        298.87469166196024,
+        115,
+        1044.2502365810692
+      ],
+      "bots": 0,
+      "handling": "sport"
+    },
+    {
+      "course": "grand",
+      "plan": "lowline",
+      "spawn": [
+        1050.188631108603,
+        56,
+        522.335158838668
+      ],
+      "bots": 0,
+      "handling": "sport"
+    },
+    {
+      "course": "iron",
+      "plan": "cranes",
+      "spawn": [
+        424.9861461651996,
+        250.69817174588283,
+        -1081.3963424917656
+      ],
+      "bots": 0,
+      "handling": "sport"
+    },
+    {
+      "course": "frost",
+      "plan": "descent",
+      "spawn": [
+        1913.0225369053107,
+        581.4571939331107,
+        869.4592548045531
+      ],
+      "bots": 0,
+      "handling": "sport"
+    }
+  ],
+  "errors": []
+}

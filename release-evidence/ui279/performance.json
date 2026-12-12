@@ -1,0 +1,125 @@
+{
+  "note": "One Mac, Chromium headless. Candidate is localhost; production is CDN. Do not compare their first-frame times as a network A/B.",
+  "report": [
+    {
+      "version": "v279-mastery-performance",
+      "slowdown": 1,
+      "firstFrameMs": 3400,
+      "timing": {
+        "median": 16.699999999999818,
+        "p95": 16.799999999999272,
+        "max": 33.400000000000546,
+        "n": 191,
+        "draws": 191,
+        "drawP95": 16.799999999999272,
+        "baked": true,
+        "software": false,
+        "render": {
+          "drawCalls": 247,
+          "triangles": 745725,
+          "geometries": 154,
+          "textures": 23,
+          "renderCPUms": 3.899999976158142,
+          "updateCPUms": 1,
+          "quality": "performance",
+          "lowCostPresentation": false,
+          "drawTime": 10137.1,
+          "frame": 409
+        },
+        "profile": {
+          "updateCPUms": 2.0133333298895093,
+          "renderSubmissionMs": 4.446666667196486,
+          "worstUpdateMs": 4.299999952316284,
+          "worstRenderSubmissionMs": 6.099999904632568,
+          "fps": 60.00529887685513,
+          "drawCalls": 247,
+          "triangles": 745725,
+          "waterAllocationsPerStep": 0,
+          "nearLookup": "exact-grid"
+        },
+        "perf": {
+          "frameEMA": 16.66578823818393,
+          "ratio": 0.68,
+          "level": 1,
+          "frames": 395,
+          "sampleCount": 240,
+          "p50Ms": 16.699999999999818,
+          "p95Ms": 16.799999999999272,
+          "p99Ms": 16.80000000000109,
+          "slowFrames": 2,
+          "controlP95": 16.700000000000728,
+          "reason": "preset",
+          "fps": 60.00316250922015,
+          "draws": 247,
+          "triangles": 745725,
+          "world": "raven"
+        },
+        "terrain": {
+          "indices": 1058400,
+          "original": 1058400,
+          "tiled": true
+        }
+      }
+    },
+    {
+      "version": "v279-mastery-performance",
+      "slowdown": 4,
+      "firstFrameMs": 6898,
+      "timing": {
+        "median": 33.29999999999927,
+        "p95": 66.60000000000036,
+        "max": 100,
+        "n": 103,
+        "draws": 103,
+        "drawP95": 66.60000000000036,
+        "baked": true,
+        "software": false,
+        "render": {
+          "drawCalls": 233,
+          "triangles": 727725,
+          "geometries": 154,
+          "textures": 23,
+          "renderCPUms": 9.399999976158142,
+          "updateCPUms": 10.300000071525574,
+          "quality": "performance",
+          "lowCostPresentation": true,
+          "drawTime": 13989.9,
+          "frame": 248
+        },
+        "profile": {
+          "updateCPUms": 6.935555549462636,
+          "renderSubmissionMs": 11.930000003178915,
+          "worstUpdateMs": 115.29999995231628,
+          "worstRenderSubmissionMs": 85.39999997615814,
+          "fps": 29.551972994689184,
+          "drawCalls": 231,
+          "triangles": 727601,
+          "waterAllocationsPerStep": 0,
+          "nearLookup": "exact-grid"
+        },
+        "perf": {
+          "frameEMA": 41.669161005615514,
+          "ratio": 0.5,
+          "level": 2,
+          "frames": 232,
+          "sampleCount": 232,
+          "p50Ms": 33.29999999999927,
+          "p95Ms": 50.099999999999454,
+          "p99Ms": 66.70000000000073,
+          "slowFrames": 66,
+          "controlP95": 50,
+          "reason": "effects",
+          "fps": 23.998563346769465,
+          "draws": 233,
+          "triangles": 727725,
+          "world": "raven"
+        },
+        "terrain": {
+          "indices": 1058400,
+          "original": 1058400,
+          "tiled": true
+        }
+      }
+    }
+  ]
+}

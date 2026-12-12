@@ -1,0 +1,7 @@
+{
+  "format": "little-endian Float32: dimension, repair count, max delta, beach count; then height, RGB, bank weight",
+  "generator": "3fbd33c3d68a98987e0db6e247cbd0c0a3cbc78db15588c748ea0bb9952fef38",
+  "compressed": "b61850a122395e41209f45b7bd6712a4c8d97a1bfc56017cf8154e0c8d9734ea",
+  "decoded": "13e9d3d1cbd81bfa81b5f5c5f9359c99ba1b7594d0f35406886024ee7bd76335",
+  "grid": 421
+}
