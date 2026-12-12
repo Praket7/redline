@@ -1,0 +1,12 @@
+#r277-race-start[hidden] { display: none !important; }
+#r277-race-start {
+  position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #23141a, #0a0c10 65%);
+  color: #fff; font: 600 14px/1.5 system-ui,sans-serif; text-align: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+#r277-race-start strong { display: block; margin-bottom: 4px; font: italic 900 34px/1.1 system-ui,sans-serif; letter-spacing: -.05em; }
+#r277-race-start strong i { color: #fa4358; margin-right: 8px; }
+#r277-race-start p { margin: 6px 0 0; color: #e5dce1; }
+body[data-r277-race-starting] #rlPersistent { visibility: hidden !important; }

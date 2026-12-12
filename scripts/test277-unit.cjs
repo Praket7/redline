@@ -1,0 +1,32 @@
+'use strict';
+const assert = require('node:assert/strict');
+const quick = require('./quick-race277.js');
+const startup = require('./race-start277.js');
+const hud = require('./race-hud277.js');
+assert(quick.requested('?quick=1'));
+for (const q of ['', '?quick=0', '?quick=1&room=x', '?quick=1&menu=1', '?quick=1&ghost=x']) assert(!quick.requested(q), q);
+const config = { course:'grand', model:'blade', bots:7, handlingMode:'expert', view:1, autoPointerLock:true, volume:60 };
+const before = { ...config }, saved = quick.start(config);
+for (const [key, val] of Object.entries(quick.preset)) assert.equal(config[key], val);
+assert.equal(quick.rival, 'cadet');
+assert.equal(config.volume, before.volume);
+config.volume = 31;
+const restored = quick.withoutPreset(config, saved);
+for (const key of Object.keys(before).filter(k => k !== 'volume')) assert.equal(restored[key], before[key]);
+assert.equal(restored.volume, 31);
+const panel = { hidden:true }, surface = { inert:false };
+const doc = { body:{dataset:{}}, getElementById:() => panel };
+const ui = startup(doc);
+ui.begin(surface);
+assert(ui.active && surface.inert && !panel.hidden);
+for (const key of ['simulated','cameraReady','drawn']) {
+ const f = { simulated:true, cameraReady:true, drawn:true, [key]:false };
+ assert(!ui.reveal(f) && ui.active && !panel.hidden);
+}
+assert(ui.reveal({simulated:true,cameraReady:true,drawn:true}));
+assert(!ui.active && panel.hidden && !surface.inert);
+ui.begin(surface); ui.finish(); ui.finish(); assert(!ui.active && panel.hidden);
+assert.deepEqual(hud.progress({lap:1,laps:1,gate:0,gates:4,sprint:true,splitLabel:'FIRST RUN'}), {lap:'01',laps:'/ 01',gates:'GATE 1 / 4 · CHASE FOUR GATES',split:'FIRST RUN'});
+assert.deepEqual(hud.progress({lap:3,laps:3,gate:13,gates:12,sprint:false,splitLabel:'+'}), {lap:'03',laps:'/ 03',gates:'GATE 12 / 12',split:'+'});
+assert.equal(hud.progress({lap:2,laps:3,gate:4,gates:12,sectorLaps:2}).laps,'/ 02');
+console.log('V277_UNIT_PASS');

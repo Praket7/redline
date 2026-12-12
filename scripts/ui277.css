@@ -1,0 +1,30 @@
+/* First-session entry: the race is the primary action, the deck is secondary. */
+.attract-center .attract-menu { width: min(408px,100%); grid-template-columns: minmax(0,1fr); }
+.attract-menu .r277-quick {
+  height: 64px; display: grid; grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto; align-content: center; align-items: center;
+  column-gap: 12px; row-gap: 4px; text-align: left;
+}
+.r277-quick span { grid-column: 1; font-size: 16px; }
+.r277-quick small {
+  grid-column: 1; grid-row: 2; font: 600 11px/1.2 Arial,sans-serif;
+  letter-spacing: .02em; text-transform: none; color: #fff1f3;
+}
+.r277-quick b { grid-column: 2; grid-row: 1 / 3; }
+.attract-menu .r277-deck {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px;
+}
+.attract-menu .r277-deck button { min-width: 0; padding-inline: 12px; }
+.attract-menu .r277-deck [data-target="course"] { grid-column: 1 / -1; }
+@media (max-height: 540px) and (orientation: landscape) {
+  .attract-menu .r277-quick { height: 53px; }
+  .attract-menu .r277-deck { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+  .attract-menu .r277-deck [data-target="course"] { grid-column: auto; }
+  .attract-menu .r277-deck button { justify-content: center; padding-inline: 4px; letter-spacing: .04em; white-space: nowrap; }
+  .attract-menu .r277-deck b { display: none; }
+  .attract-center .attract-menu { width: min(470px,100%); }
+}
+@media (max-width: 370px) {
+  .r277-quick small { font-size: 10px; }
+  .attract-menu .r277-deck button { letter-spacing: .07em; }
+}

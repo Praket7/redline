@@ -23,6 +23,7 @@ node scripts/test263-recovery.cjs
 node scripts/test268-touch.cjs
 node scripts/test269-strategy.cjs
 node scripts/test270-unit.cjs
+node scripts/test277-unit.cjs
 ```
 
 The build invokes the integrity verifier itself. Tests use explicit assertions; a nonzero exit must be investigated.
@@ -33,6 +34,7 @@ For the V276 rendered browser integration suite, install Playwright and make Goo
 npm install --no-save --no-package-lock playwright
 npx playwright install chrome
 node scripts/test-ui276.cjs
+node scripts/test-ui277.cjs
 ```
 
 The browser script launches its own localhost test server and records evidence under `../evidence/ui276/`. It uses controlled account/network fixtures; it does not contact real accounts to authenticate or settle matches. Test output is not a claim of live authenticated multiplayer qualification.

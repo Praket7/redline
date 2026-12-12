@@ -4,12 +4,14 @@
   <p><strong>THE SKY IS THE TRACK.</strong></p>
   <p>A browser-based, three-dimensional drone racing and combat game.</p>
   <p><a href="https://redlin3.vercel.app"><strong>PLAY REDLINE</strong></a> &nbsp;·&nbsp; <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp; <a href="#quick-start">Run locally</a> &nbsp;·&nbsp; <a href="docs/ARCHITECTURE.md">Architecture</a></p>
-  <p><img src="https://img.shields.io/badge/release-V276-e62d44?style=flat-square" alt="Release V276"> <img src="https://img.shields.io/badge/platform-WebGL-20262d?style=flat-square" alt="WebGL browser game"> <img src="https://img.shields.io/badge/input-Desktop%20%2F%20Mobile-20262d?style=flat-square" alt="Desktop and mobile input"> <img src="https://img.shields.io/badge/multiplayer-Server%20authoritative-20262d?style=flat-square" alt="Server-authoritative multiplayer"></p>
+  <p><img src="https://img.shields.io/badge/release-V277-e62d44?style=flat-square" alt="Release V277"> <img src="https://img.shields.io/badge/platform-WebGL-20262d?style=flat-square" alt="WebGL browser game"> <img src="https://img.shields.io/badge/input-Desktop%20%2F%20Mobile-20262d?style=flat-square" alt="Desktop and mobile input"> <img src="https://img.shields.io/badge/multiplayer-Server%20authoritative-20262d?style=flat-square" alt="Server-authoritative multiplayer"></p>
 </div>
 
 ## About
 
 REDLINE combines high-speed aerial racing, precision flight and arcade combat in handcrafted 3D environments. Choose an aircraft, learn the racing line, manage boost and shields, and race through canyons, offshore infrastructure and frozen wilderness. Switch between first-person cockpit and third-person chase views, or compete against computer-controlled rivals.
+
+**Quick Race** opens Raven Sprint in a Kestrel X4 with Easy handling and three Cadet rivals. **Race Setup** is still available for custom modes, circuits and aircraft. The preset does not overwrite your saved setup.
 
 Play locally against AI without an account. Verified accounts unlock the account-backed competitive and career interfaces. Multiplayer depends on the availability of the external services.
 
@@ -122,7 +124,7 @@ Account and multiplayer integration in the shipped configuration uses the public
 
 ## Release and testing
 
-**Current frontend: V276.** See the [V276 release report](docs/archive/releases/RELEASE_UI276.md), [browser test evidence](release-evidence/ui276/report.json) and [cinematic provenance](assets/ui274/provenance.json).
+**Current frontend: V277.** See the [V277 release notes](docs/RELEASE_UI277.md) and the prior [V276 release report](docs/archive/releases/RELEASE_UI276.md), [browser test evidence](release-evidence/ui276/report.json) and [cinematic provenance](assets/ui274/provenance.json).
 
 Bug reports: [GitHub Issues](https://github.com/Praket7/redline/issues). Please include the aircraft, map, browser, device, mode and reproducible steps. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -2,6 +2,13 @@
 
 A concise history of the current REDLINE release series. Earlier detailed release reports are retained in [docs/archive/releases](docs/archive/releases/).
 
+## V277 — Quick Race and clean startup
+
+- Added a one-click beginner race with saved preferences kept separate.
+- Updated the entry menu layout for small portrait and landscape screens.
+- Kept the first race frame and HUD covered until the camera and scene are ready.
+- Moved the onboarding preset, startup presentation and HUD progress labels into focused modules.
+
 ## V276 — Combat cinematic and aircraft picker
 
 - Re-rendered the 30-second Grand Gorge entry film with faster aircraft, red laser effects, temporary shields and aircraft destruction.

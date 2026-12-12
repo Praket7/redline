@@ -21,6 +21,7 @@ flowchart LR
 - `scripts/build159.cjs` is the canonical build entry. It assembles the base assets, applies ordered upgrades, hashes the engine bundle and produces `dist159/FROST_VEIN_MANIFEST.json`.
 - `scripts/upgrade274-ui.cjs`, `scripts/landing274.js` and `scripts/ui276-hangar.css` implement the latest entry, portal and aircraft picker. Historical filenames are retained to preserve reproducibility.
 - `course153.js`, `flight_prediction.js`, `rivals154.js`, `flow.js` and the ordered upgrade scripts implement course logic, flight prediction, rivals and boosts. The build chain applies subsequent revisions.
+- `quick-race277.js`, `race-start277.js` and `race-hud277.js` own the solo onboarding preset, first-frame reveal and HUD progress labels. The build adapter connects these modules to the existing deterministic simulation.
 - The entry video is a pre-rendered 30-second sequence using real course geometry, aircraft, laser/shield and destruction effects. It is not a live background game simulation.
 
 ## Backend
