@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="docs/media/home.jpg" alt="REDLINE cinematic Grand Gorge menu" width="100%">
+  <a href="https://cdn.jsdelivr.net/gh/Praket7/redline@5bb29eef1658d52f14984877ad031e524e9ea64c/docs/media/overdrive.mp4"><img src="docs/media/overdrive.webp" alt="Watch Overdrive, the 30-second REDLINE gameplay trailer" width="100%"></a>
   <h1>REDLINE</h1>
   <p><strong>THE SKY IS THE TRACK.</strong></p>
   <p>A browser-based, three-dimensional drone racing and combat game.</p>
-  <p><a href="https://redlin3.vercel.app"><strong>PLAY REDLINE</strong></a> &nbsp;·&nbsp; <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp; <a href="#quick-start">Run locally</a> &nbsp;·&nbsp; <a href="docs/ARCHITECTURE.md">Architecture</a></p>
+  <p><a href="https://redlin3.vercel.app"><strong>PLAY REDLINE</strong></a> &nbsp;·&nbsp; <a href="https://cdn.jsdelivr.net/gh/Praket7/redline@5bb29eef1658d52f14984877ad031e524e9ea64c/docs/media/overdrive.mp4"><strong>Watch trailer (0:30)</strong></a> &nbsp;·&nbsp; <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp; <a href="#quick-start">Run locally</a> &nbsp;·&nbsp; <a href="docs/ARCHITECTURE.md">Architecture</a></p>
   <p><img src="https://img.shields.io/badge/release-V277-e62d44?style=flat-square" alt="Release V277"> <img src="https://img.shields.io/badge/platform-WebGL-20262d?style=flat-square" alt="WebGL browser game"> <img src="https://img.shields.io/badge/input-Desktop%20%2F%20Mobile-20262d?style=flat-square" alt="Desktop and mobile input"> <img src="https://img.shields.io/badge/multiplayer-Server%20authoritative-20262d?style=flat-square" alt="Server-authoritative multiplayer"></p>
 </div>
 
