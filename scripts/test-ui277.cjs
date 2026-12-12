@@ -43,7 +43,7 @@ const viewportCases=[[1920,1080],[1440,900],[1024,768],[768,1024],[430,932],[390
   }
   return {c,p};
  }
- async function ready(p){await p.goto(base+'/',{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:/Quick Race/}).waitFor();}
+ async function ready(p){await p.goto(base+'/',{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:"Quickplay",exact:true}).waitFor();}
  async function assertFirst(p, course, total, gates) {
   await p.waitForFunction(()=>window.r277TestFirst!==null || document.getElementById('rl161BootProgress')?.textContent.startsWith('Unable to prepare circuit'),{},{timeout:55000});
   const bootError=await p.locator('#rl161BootProgress').textContent().catch(()=>null);
@@ -64,13 +64,19 @@ const viewportCases=[[1920,1080],[1440,900],[1024,768],[768,1024],[430,932],[390
     const r=el.getBoundingClientRect();return {name:el.innerText.trim(),h:Math.round(r.height),fit:el.scrollWidth<=el.clientWidth+2,on:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,hit:el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
    })}));
    assert(!layout.over&&layout.items.every(x=>x.h>=44&&x.fit&&x.on&&x.hit),JSON.stringify(layout));
+   const hierarchy=await p.evaluate(()=>{
+    const play=document.querySelector('.attract-menu .primary'),quick=document.querySelector('.attract-menu .r277-quickplay');
+    return play?.dataset.target==='course'&&quick?.dataset.target==='quick'&&
+      play.getBoundingClientRect().bottom<=quick.getBoundingClientRect().top;
+   });
+   assert(hierarchy,'Play must be primary, with Quickplay beneath it');
    report.viewports.push([width,height]);
    if(width===1440||width===320||width===568)await p.screenshot({path:path.join(out,'landing-'+width+'.jpg'),type:'jpeg',quality:83});
   }
   await c.close();
   for(const mobile of [false,true]){
    ({c,p}=await context(mobile,true));await ready(p);
-   const start=Date.now();await p.getByRole('button',{name:/Quick Race/}).click();
+   const start=Date.now();await p.getByRole('button',{name:"Quickplay",exact:true}).click();
    const f=await assertFirst(p,'raven','/ 01','GATE 1 / 4');
    const state=await p.evaluate(()=>({guest:REDLINE_SESSION159.snapshot().guest,bots:redlineUI.config.bots,handling:redlineUI.config.handlingMode,model:redlineUI.config.model,release:REDLINE_RELEASE,stored:JSON.parse(localStorage.getItem('redline_v16_options')),storedPace:localStorage.getItem('redline_rival_difficulty210')}));
    assert.deepEqual([state.guest,state.bots,state.handling,state.model,state.release],[true,3,'easy','kestrel','v277-first-race']);
@@ -86,7 +92,7 @@ const viewportCases=[[1920,1080],[1440,900],[1024,768],[768,1024],[430,932],[390
    }
    await c.close();
   }
-  ({c,p}=await context());await ready(p);await p.getByRole('button',{name:/Race Setup/}).click();
+  ({c,p}=await context());await ready(p);await p.getByRole('button',{name:"Play",exact:true}).click();
   await p.locator('[data-op=launch]').waitFor({timeout:60000});await p.locator('[data-op=launch]').click();
   const f=await assertFirst(p,'grand','/ 03','GATE 1 / 12');report.races.push({kind:'custom-world-swap',first:f});await c.close();
   assert.deepEqual(report.pageErrors,[]);

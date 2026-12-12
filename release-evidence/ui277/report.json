@@ -44,7 +44,7 @@
   "races": [
     {
       "kind": "quick-desktop",
-      "ms": 2276,
+      "ms": 2016,
       "first": {
         "lap": "/ 01",
         "gates": "GATE 1 / 4 · CHASE FOUR GATES",
@@ -56,7 +56,7 @@
     },
     {
       "kind": "quick-touch-emulation",
-      "ms": 1697,
+      "ms": 1924,
       "first": {
         "lap": "/ 01",
         "gates": "GATE 1 / 4 · CHASE FOUR GATES",

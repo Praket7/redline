@@ -4,7 +4,7 @@ A concise history of the current REDLINE release series. Earlier detailed releas
 
 ## V277 — Quick Race and clean startup
 
-- Added a one-click beginner race with saved preferences kept separate.
+- Kept Play as the primary menu button and added Quickplay beneath it for a one-click beginner race.
 - Updated the entry menu layout for small portrait and landscape screens.
 - Kept the first race frame and HUD covered until the camera and scene are ready.
 - Moved the onboarding preset, startup presentation and HUD progress labels into focused modules.

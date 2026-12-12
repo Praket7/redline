@@ -11,7 +11,7 @@
 
 REDLINE combines high-speed aerial racing, precision flight and arcade combat in handcrafted 3D environments. Choose an aircraft, learn the racing line, manage boost and shields, and race through canyons, offshore infrastructure and frozen wilderness. Switch between first-person cockpit and third-person chase views, or compete against computer-controlled rivals.
 
-**Quick Race** opens Raven Sprint in a Kestrel X4 with Easy handling and three Cadet rivals. **Race Setup** is still available for custom modes, circuits and aircraft. The preset does not overwrite your saved setup.
+**Play** opens Race Setup for custom modes, circuits and aircraft. **Quickplay**, directly below it, starts Raven Sprint in a Kestrel X4 with Easy handling and three Cadet rivals without overwriting your saved setup.
 
 Play locally against AI without an account. Verified accounts unlock the account-backed competitive and career interfaces. Multiplayer depends on the availability of the external services.
 
