@@ -13,7 +13,7 @@ REDLINE combines high-speed aerial racing, precision flight and arcade combat in
 
 **Play** opens Race Setup for custom modes, circuits and aircraft. **Quickplay**, directly below it, starts Raven Sprint in a Kestrel X4 with Easy handling and three Cadet rivals without overwriting your saved setup.
 
-Play locally against AI without an account. Verified accounts unlock the account-backed competitive and career interfaces. Multiplayer depends on the availability of the external services.
+Play locally against AI without an account, and create an account to play ranked (Beta)
 
 ## Gameplay
 
@@ -28,7 +28,7 @@ Play locally against AI without an account. Verified accounts unlock the account
 </tr>
 </table>
 
-All screenshots on this page are from REDLINE's actual renderer or running interface. Gameplay captures use deterministic QA positioning on V276; they are not AI-generated concept art or recordings of independently completed races. The Ranked and Career panels are V273 captures of the retained dashboard design; the mobile race image documents the V268 HUD retained in V276.
+All screenshots of actual gameplay. 9 models to choose from and 3 maps with 1 sprint currently
 
 ### Game modes
 
@@ -108,7 +108,6 @@ python3 -m http.server 8080 --directory dist159
 
 Open [http://localhost:8080](http://localhost:8080). The release build consumes checked-in assets and writes the generated `dist159/` directory. Do not edit generated files; change the source and upgrade scripts and rebuild. The historical build filename is intentional.
 
-Account and multiplayer integration in the shipped configuration uses the public service endpoints. For independent backend development, use the [authority branch](https://github.com/Praket7/redline/tree/v147-render-authority) and its configuration rather than changing production services.
 
 ## Repository guide
 
@@ -124,12 +123,11 @@ Account and multiplayer integration in the shipped configuration uses the public
 
 ## Release and testing
 
-**Current frontend: V279.** See the [V279 release notes](docs/RELEASE_UI279.md), [V278 mastery notes](docs/RELEASE_UI278.md), and [V277 release notes](docs/RELEASE_UI277.md) and the prior [V276 release report](docs/archive/releases/RELEASE_UI276.md), [browser test evidence](release-evidence/ui276/report.json) and [cinematic provenance](assets/ui274/provenance.json).
 
 Bug reports: [GitHub Issues](https://github.com/Praket7/redline/issues). Please include the aircraft, map, browser, device, mode and reproducible steps. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project and asset rights
 
-REDLINE is maintained by [Praket7](https://github.com/Praket7). This repository is publicly viewable; no project-wide open-source license has been declared. See [asset notices](docs/ASSETS.md) for existing third-party notices and rights limitations.
+REDLINE is maintained by [Praket7](https://github.com/Praket7).
 
 <div align="center"><strong>REDLINE</strong> &nbsp;///&nbsp; <a href="https://redlin3.vercel.app">Enter the grid</a></div>
