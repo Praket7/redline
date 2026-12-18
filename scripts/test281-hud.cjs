@@ -52,6 +52,8 @@ const server=http.createServer((req,res)=>{
    return;
   }
   await start('combat');
+  // The countdown, including GO, owns the center until the sight returns.
+  await p.waitForFunction(()=>getComputedStyle(document.getElementById('rlCountdown')).display==='none',{},{timeout:5000});
   await p.evaluate(()=>redlineUI.setHudMode('tactical'));
   await p.locator('#rlFlowModule').waitFor({timeout:5000});
   // Fails on V280 when the persistent "Combat / Local Event" objective is shown on each frame.
