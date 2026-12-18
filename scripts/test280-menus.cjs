@@ -4,6 +4,11 @@ const out=path.resolve(process.argv[2]||path.join(__dirname,'../dist159'));
 const game=fs.readFileSync(path.join(out,'game.html'),'utf8');
 const engine=fs.readFileSync(path.join(out,game.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0]),'utf8');
 assert.match(game,/<style id="r280-game-menus">/,'release menu styling attached');
+
+const legacyCareerCSS=game.match(/<style id="r272-ui">([\s\S]*?)<\/style>/)?.[1];
+assert(legacyCareerCSS,'legacy Career content styling retained');
+assert(legacyCareerCSS.includes('.r223-events'),'legacy event content styling retained');
+assert(!/\.u172-(?:header|tools|account)\b/.test(legacyCareerCSS),'retired Career-specific shell positioning instead of fighting it with specificity');
 const env={v111Course:()=>({id:'raven',name:'Raven Sprint',summary:'First flight.',length:'4 gates',format:'Point to point',difficulty:'Beginner'}),v111Icon:()=>'',esc:String,config:{model:'kestrel',course:'raven',bots:3},localStorage:{getItem:()=>env.mode},redlineAirframeLabel:()=> 'Kestrel X4',RL133_INDEX:x=>x,REDLINE_AIRFRAMES:{all:{kestrel:{},copper:{}}},REDLINE_COURSE270:{briefs:{raven:{text:'Racing lines'}}},REDLINE_S2:{ghostMode:()=> 'best'},REDLINE_PRODUCT:{COURSES:[{id:'raven',name:'Raven Sprint',length:'4 gates',format:'Point to point',difficulty:'Beginner'},{id:'iron',name:'Iron Tide',length:'22 gates',format:'Circuit',difficulty:'Expert'}]},rivalDifficultyHTML154:()=>'<select id="rl154Difficulty"></select>',location:{search:''},URLSearchParams,r231Read:()=>null,r231SetupHTML:()=>'<span>Human playtest</span>',variantHTML153:()=>'<select id="rl153Route"></select>'};
 const fn=(a,z)=>engine.slice(engine.indexOf(a),engine.indexOf(z,engine.indexOf(a)+1));
 const script=fn('function v111CourseOverview(){','\n function rivalDifficulty154')+'\n'+fn('function renderCourses(){','\n function settingRow')+'\n renderCourses();';

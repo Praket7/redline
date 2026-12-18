@@ -22,6 +22,12 @@ module.exports=out=>{
  const previous=/<style id="r273-ui">([\s\S]*?)<\/style>/;
  assert(previous.test(h),'Menu280 prior shell styles');
  h=h.replace(previous,(_,style)=>'<style id="r273-ui">'+style.split('\n').filter(line=>!line.includes('.r273-shell.r273-shell')).join('\n')+'</style>');
+ // Career, Ranked and signed-in home also bring V272's false "global" bottom nav.
+ // Drop only the old header declarations; a higher-specificity Career selector
+ // otherwise beats the one rail the new shell owns, even when loaded earlier.
+ const previous272=/<style id="r272-ui">([\s\S]*?)<\/style>/;
+ assert(previous272.test(h),'Menu280 V272 Career styling');
+ h=h.replace(previous272,(_,style)=>'<style id="r272-ui">'+style.replace(/([^{}]+)\{([^{}]*)\}/g,(rule,selector)=>/\.u172-(?:header|tools|account)\b/.test(selector)?'':rule)+'</style>');
  h=replace(h,'</head>','<style id="r280-game-menus">'+css+'</style></head>');
  new vm.Script(e,{filename:'game-engine-r280.js'});
  const next='assets/engine163/'+crypto.createHash('sha256').update(e).digest('hex').slice(0,24)+'.js';

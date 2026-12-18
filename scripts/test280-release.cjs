@@ -159,13 +159,16 @@ async function game(){
     await enter.waitFor({timeout});
     // Enter on a named mode rebuilds Setup. Focus must stay on the replaced
     // control so the next Tab works without mouse input.
-    const trial=p.locator('.r280-mode-picker [data-u172-mode="trial"]');
+    const modeSelector='.r280-mode-picker button[data-u172-mode]';
+    const initialMode=await p.locator(modeSelector+'[aria-pressed=true]').getAttribute('data-u172-mode');
+    const trial=p.locator(modeSelector+'[data-u172-mode="trial"]');
     await trial.focus();await p.keyboard.press('Enter');
     await p.waitForFunction(()=>document.querySelector('.r280-mode-picker [data-u172-mode="trial"]')?.getAttribute('aria-pressed')==='true',{},{timeout:5000});
     assert.equal(await p.evaluate(()=>document.activeElement?.dataset.u172Mode),'trial','changing setup mode lost keyboard focus');
     await p.keyboard.press('Tab');
     assert.equal(await p.evaluate(()=>!!document.activeElement?.closest('#rlScreens')),true,'next Tab fell out of game menus');
     report.cases.keyboardMode={selected:'trial',focusRetained:true,nextTabInside:true};
+    if(target!=='keyboard'&&initialMode&&initialMode!=='trial')await p.locator(modeSelector+'[data-u172-mode='+initialMode+']').press('Enter');
     report.cases.setup=[];
     for(const [width,height] of target==='keyboard'?[]:[[1440,900],[390,844],[568,320]]){
       await p.setViewportSize({width,height});
