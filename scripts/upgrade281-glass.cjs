@@ -27,7 +27,7 @@ module.exports=out=>{
  for(const [from,to] of [
  ['<span class="rl5-unranked-mark">///</span>','<span class="rl5-unranked-mark">—</span>'],
  ['REDLINE / PROFILE','Pilot profile'],['REDLINE / LIVE SPECTATOR','Live spectator'],
- ['REDLINE / REPLAY','Race replay'],['REDLINE / ONE SHARED WORLD','Online race'],
+ ['OFFICIAL COMPETITIVE EVENT','Head-to-head racing'],['REDLINE / REPLAY','Race replay'],['REDLINE / ONE SHARED WORLD','Online race'],
  ['REDLINE / ${k}','${k}'],['CASUAL / UP TO SIX PILOTS','Casual rooms for up to six pilots'],
  ['CIRCUIT / 01','Circuit 01'],['Resume queue / match','Rejoin ranked'],[' / 5 MATCHES',' of 5 matches'],
  ['VEHICLE / FINISH','LIVERY'],['03 / 03','03 of 03'],['01 / 01 MODEL','01 of 01'],
@@ -42,7 +42,7 @@ module.exports=out=>{
  ['Throttle / reverse','Throttle and reverse'],['Climb / descend','Climb and descend'],
  ['Free steer / pitch','Free steering and pitch'],['Release pointer / close panel','Release pointer or close panel'],
  ['CONTROLLER / STANDARD GAMEPAD','Standard gamepad'],['SUPPORT / DIAGNOSTICS','Diagnostics'],
- ['>← &nbsp; BACK<','>‹ Back<'],['>RETURN →<','>‹ Back<'],['>SAVE & RETURN →<','>Done<'],
+ ['>← &nbsp; BACK<','>Back<'],['>RETURN →<','>‹ Back<'],['>SAVE & RETURN →<','>Done<'],
  ['Wins / completed standard runs','Share of completed standard runs won'],
  ['Original race / standard rules','Original race rules'],['SOLO / LOCAL','Local solo'],['SOLO / CAREER','Solo career'],
  ['FLIGHT TELEMETRY ${r.spec?\' / ','FLIGHT TELEMETRY ${r.spec?\' · '],

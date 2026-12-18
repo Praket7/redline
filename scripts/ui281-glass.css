@@ -64,6 +64,22 @@
     border-radius:16px!important;
   }
   :where(#rlScreens) .r273-identity{border:0!important}
+  :where(#rlScreens,#rlRaceControlsPanel) kbd {
+    border:1px solid #8bbcd166!important;
+    border-radius:8px!important;
+    color:#ebf9ff!important;
+    background:#1b3449!important;
+    box-shadow:inset 0 1px #d3f2ff20!important;
+  }
+  :where(#rlScreens) button.p123-back {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:68px!important;
+    min-height:40px!important;
+    padding-inline:12px!important;
+    letter-spacing:.025em!important;
+  }
   :where(#rlScreens) .r273-tier.current{
     background:var(--glass281-active)!important;
     border-color:#a3e4f2aa!important;
