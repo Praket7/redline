@@ -73,6 +73,7 @@ module.exports=out=>{
  markup('id="rl48MobileSpeed">0</strong><small>U/S</small>','id="rl48MobileSpeed">0</strong><small>U PER S</small>');
  markup('class="r70unit">u/s','class="r70unit">units per sec');
  markup('class="rl-flow-name">TACTICAL <em>FLOW</em>','class="rl-flow-name">FLOW');
+ markup('id="rlFlowModule"','id="rlFlowModule" tabindex="0" aria-label="Tactical Flow controls"');
  markup('<small>/100</small>','<small>%</small>');
  markup('AFTERBURNER / SHIFT','AFTERBURNER · SHIFT');
  markup('BOOST / SHIFT','BOOST · SHIFT');

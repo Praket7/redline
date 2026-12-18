@@ -112,3 +112,82 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glass-highlight);ou
 .startup275[data-phase=portal] .r275-veil video{opacity:0;transition:opacity .16s linear}
 .startup275[data-phase=portal] .r275-impact-glow{animation:r275-flash .24s ease-out both}
 @keyframes r275-flash{from{opacity:.9}to{opacity:0}}
+
+/* Reference controls over the original moving game environment: only
+   the primary action in red. Text remains real, selectable UI. */
+:root {
+ --glass-rim:#fff5e226;
+ --glass-highlight:#ffddd0;
+ --glass-fill:linear-gradient(156deg,#252522ba,#101110d8);
+ --glass-shadow:inset 0 1px #fff1dc28,0 4px 17px #08070242;
+}
+.attract{display:block}
+.attract-header{position:absolute;inset:0 0 auto;justify-content:flex-end;padding-block:calc(12px + env(safe-area-inset-top,0px)) 0}
+.attract-header .brand274{display:none}
+.attract-header .account274{padding:8px 13px;background:linear-gradient(155deg,#2229,#111b);font-weight:650;text-shadow:0 1px 5px #000}
+.attract .attract-shade{background:linear-gradient(180deg,#19131010,transparent 31%,transparent 77%,#0f0b0752)}
+.attract-center{
+ position:absolute;inset-inline:0;top:21.9dvh;margin-inline:auto;
+ width:min(97vw,1090px);padding:0;
+}
+.attract-center .wordmark{
+ margin:0;display:block;width:min(56.9vw,1040px);height:auto;transform:none;
+ filter:drop-shadow(0 2px 9px #0d090547);font-size:0;
+}
+.attract-center .wordmark img{display:block;width:100%;height:auto}
+.attract-center .tagline{
+ color:#fff7eb;margin:clamp(8px,1.65vh,19px) 0 clamp(22px,5.35vh,54px);
+ font:bold italic clamp(9px,1.23vw,24px)/1.04 Arial,sans-serif;letter-spacing:.29em;text-align:center;
+}
+.attract .attract-center .attract-menu{width:min(44vw,820px);gap:clamp(7px,1.55vh,16px);justify-items:center}
+.attract-center .attract-menu .r277-deck{width:100%;gap:clamp(6px,1.55vh,16px) clamp(6px,1.18vw,23px)}
+.attract-center .attract-menu button{
+ justify-content:center;padding-inline:7px;letter-spacing:-.035em;
+ font:bold italic clamp(14px,1.6vw,31px)/1 Arial,sans-serif;
+ height:clamp(44px,6.02vh,70px);text-shadow:0 2px 6px #000a;color:#fff5ea;
+}
+.attract-center .attract-menu button b{display:none}
+.attract-center .attract-menu .r277-play,.attract-center .attract-menu .r277-quickplay{
+ width:90%;height:clamp(44px,8.45vh,88px);font-size:clamp(22px,2.65vw,55px);
+}
+.attract-center .attract-menu .r277-quickplay{
+ justify-self:center;--glass-fill:linear-gradient(160deg,#272522b8,#151413d8);--glass-rim:#e7dac531;
+}
+.attract-center .attract-menu .r277-play{
+ --glass-rim:#ddb7a637;
+ --glass-fill:radial-gradient(ellipse at 70% -12%,#ffbeac8a,transparent 44%),linear-gradient(170deg,#762f2bbb,#3c1816d9);
+ --glass-shadow:inset 0 1px 1px #ffceb179,inset 0 -7px 26px #b2433629,0 4px 19px #14080465;
+}
+.attract-center .attract-menu button {backdrop-filter:blur(1.4px)}
+.attract-center .attract-menu button span{transform:scaleX(1.14)}
+.attract-center .attract-menu .r277-play::after{
+ content:"";position:absolute;pointer-events:none;inset:0 12% auto 32%;height:1px;
+ background:linear-gradient(90deg,transparent,#ffcdb0,#fff0d1 64%,transparent);
+ box-shadow:0 0 5px #ff765d86;
+}
+.attract-center #entry-status:empty{display:none}
+.attract-footer{position:absolute;inset:auto 0 0;padding:8px clamp(12px,1.8vw,31px) calc(12px + env(safe-area-inset-bottom,0px))}
+.attract-footer #motion-toggle{font-weight:650}
+@media(hover:hover) and (pointer:fine){
+ .attract :is(.attract-menu button,.account274,#motion-toggle,.r278-weekly):hover:not(:disabled){
+  border-color:#fff0e580;box-shadow:inset 0 1px #fff8e080,0 6px 17px #180e096b;
+ }
+}
+@media(max-width:740px) and (orientation:portrait){
+ .attract-center{top:32dvh}
+ .attract-center .wordmark{width:min(88vw,520px)}
+ .attract .attract-center .attract-menu{width:min(90vw,500px)}
+ .attract-center .tagline{margin:12px 0 clamp(20px,4vh,36px)}
+ .attract-center .attract-menu .r277-play,.attract-center .attract-menu .r277-quickplay{height:52px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .attract-center{top:18dvh}
+ .attract-center .wordmark{width:min(49vw,65vh)}
+ .attract-center .tagline{margin:5px 0 12px}
+ .attract .attract-center .attract-menu{width:min(62vw,580px);gap:5px}
+ .attract-center .attract-menu .r277-deck{gap:5px}
+ .attract-center .attract-menu button{height:44px}
+}
+@media(max-height:330px) and (orientation:landscape){
+ .attract-center{top:12dvh}
+}

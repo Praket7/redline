@@ -88,3 +88,60 @@
   body.rl-play #rlSpeedFooter{padding-top:0!important}
  }
 }
+
+/* Reference-cut HUD: utility text floats directly over the game, with
+   smoked card surfaces only where instruments need contrast. */
+@layer r281-flight-instruments {
+ body.rl-play{
+  --r281-hud:#10100fe0;--r281-edge-color:#fff0dc24;
+  --r281-ice:#fff2e6;--r281-text:#fff6ed;
+ }
+ body.rl-play #rlSprintDelta{color:#f8dfc9!important}
+ body.rl-play #rlPositions .rl-pos-row{border-top:1px solid #efe3d616!important}
+ body.rl-play #rlPositions .rl-pos-row.me{color:#fff9f5!important;background:#e5393926!important}
+ body.rl-play #rlPositions .rl-pos-row.me .rl-pos-rank{color:#ffb4a6!important}
+ body.rl-play:not(.r267-mobile) #rlGameTop>div:first-child{
+  padding:4px 7px!important;border-radius:11px!important;background:#090908b8!important
+ }
+ body.rl-play:not(.r267-mobile) #rlGameButtons{gap:clamp(4px,1vw,18px)!important}
+ body.rl-play:not(.r267-mobile) #rlGameButtons button{
+  background:transparent!important;background-image:none!important;
+  border-color:transparent!important;box-shadow:none!important;
+  backdrop-filter:none!important;text-shadow:0 1px 4px #000,0 0 9px #000;
+  color:#fff9f1df!important;font-size:clamp(10px,1.25vw,17px)!important;min-height:32px!important;
+ }
+ body.rl-play:not(.r267-mobile) #rlGameButtons button:is(:hover,:focus-visible){
+  text-decoration:underline!important;text-underline-offset:4px;color:#fff9f1!important;
+ }
+ body.rl-play:not(.r267-mobile) #rlGameButtons button:is([data-op=controls],[data-op=tutorial]){display:none!important}
+ body.rl-play:not(.r267-mobile) #rlGameButtons button #rlCameraMode{display:none}
+ body.rl-play #rlReticle::before{
+  box-sizing:border-box;width:36px!important;height:30px!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(#fff,#fff) 0 0/8px 2px,linear-gradient(#fff,#fff) 0 0/2px 8px,
+    linear-gradient(#fff,#fff) 100% 0/8px 2px,linear-gradient(#fff,#fff) 100% 0/2px 8px,
+    linear-gradient(#fff,#fff) 0 100%/8px 2px,linear-gradient(#fff,#fff) 0 100%/2px 8px,
+    linear-gradient(#fff,#fff) 100% 100%/8px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 8px!important;
+  background-repeat:no-repeat!important;filter:drop-shadow(0 1px 2px #000);
+ }
+ body.rl-play #rlReticle::after{
+  width:13px!important;height:13px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(#f34c42,#f34c42) center/13px 2px,linear-gradient(#f34c42,#f34c42) center/2px 13px!important;
+  background-repeat:no-repeat!important;box-shadow:none!important;
+ }
+ body.rl-play #rlReticle>i{display:none!important}
+ body.rl-play #rlReticle.lock::before{filter:drop-shadow(0 0 3px #ffa069)}
+ body.rl-play #rlTargetLock .lock-progress i{background:#ff775e!important}
+ body.rl-play #rlSpeedDial :is(.rl-gauge-bezel,.rl-gauge-dial-bg){stroke:#f5e8d891!important}
+ body.rl-play #rlSpeedDial .rl-gauge-labels text{fill:#fff2e5!important}
+ body.rl-play #rlSpeedDial .rl-gauge-progress,body.rl-play #rlSpeedDial circle[stroke-dashoffset]{stroke:#fb5248!important}
+ body.rl-play #rlFlowFill,body.rl-play #rlBoostLinearFill{
+  background:repeating-linear-gradient(115deg,#e9483c 0 12px,#f8715b 13px,#ff9a7400 14px 17px)!important
+ }
+ body.rl-play:not(.r267-mobile) #rlFlowModule{pointer-events:auto}
+ body.rl-play:not(.r267-mobile) #rlFlowModule:not(:hover,:focus-within) :is(.rl-flow-actions,.rl-flow-combo,.rl-flow-ammo){display:none!important}
+ body.rl-play:not(.r267-mobile) #rlFlowModule .rl-flow-quantity small{color:#ffe4cc!important}
+ @media(max-width:740px){
+  body.rl-play:not(.r267-mobile) #rlGameButtons button{min-height:25px!important;padding-inline:4px!important;font-size:10px!important}
+ }
+}

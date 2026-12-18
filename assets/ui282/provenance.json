@@ -1,0 +1,31 @@
+{
+  "source": "Original Grand Gorge dam scene, existing Redline camera path and six animated airframes. Native WebGL recapture; no generated artwork or upscaling.",
+  "releaseSource": "1c9bca88480ac2637fdb732f1198c7e59297d465",
+  "width": 1440,
+  "height": 810,
+  "fps": 24,
+  "capture": {
+    "frames": 720,
+    "laserFrames": 240,
+    "shieldFrames": 100,
+    "destructionFrames": 270,
+    "speedMin": 116,
+    "speedMax": 130
+  },
+  "assets": {
+    "dam-motion.mp4": {
+      "bytes": 7993347,
+      "sha256": "f86912cb62be66e53dca8706c485755a97e4dbbab353ebf7203cf6afe4c63064",
+      "codec": "h264",
+      "frames": 720,
+      "seconds": 30
+    },
+    "dam-motion.webm": {
+      "bytes": 6017547,
+      "sha256": "463bade5c1b726aa9ba22a25cee7376ef01c27aa2eae124389aa41adcff7172b",
+      "codec": "vp9",
+      "frames": 720,
+      "seconds": 30
+    }
+  }
+}

@@ -56,6 +56,19 @@ const server=http.createServer((req,res)=>{
   await p.waitForFunction(()=>getComputedStyle(document.getElementById('rlCountdown')).display==='none',{},{timeout:5000});
   await p.evaluate(()=>redlineUI.setHudMode('tactical'));
   await p.locator('#rlFlowModule').waitFor({timeout:5000});
+  if(await p.evaluate(()=>window.REDLINE_RELEASE==='v282-native-flight')){
+   const top=p.locator('#rlGameButtons button:visible');
+   assert.deepEqual((await top.allTextContents()).map(s=>s.trim().split(/\s/)[0]),['View','Restart','Settings']);
+   for(const el of await top.all()){
+    const fill=await el.evaluate(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.backgroundImage,s.boxShadow];});
+    assert.deepEqual(fill,['rgba(0, 0, 0, 0)','none','none']);
+   }
+   const flow=p.locator('#rlFlowModule');
+   assert.equal(await flow.locator('.rl-flow-actions').isVisible(),false);
+   await flow.focus();
+   assert.equal(await flow.locator('.rl-flow-actions').isVisible(),true,'keyboard could not reveal tactical controls');
+   await flow.evaluate(el=>el.blur());
+  }
   // Fails on V280 when the persistent "Combat / Local Event" objective is shown on each frame.
   await p.waitForFunction(()=>document.querySelectorAll('#rlPositions .rl-pos-row').length>=3);
   assert.equal(await p.locator('#s4LiveObjective').count(),0,'persistent Local Event objective still occupies the center');

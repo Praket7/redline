@@ -1,12 +1,12 @@
 /* Smoked glass over maps and menu art. HUD controls use the same material
    without backdrop blur: sampling a moving WebGL frame repeatedly is costly. */
 :root {
-  --glass281:linear-gradient(152deg,#374d64bd,#142235bd 66%,#112335c4);
-  --glass281-active:linear-gradient(148deg,#587792dc,#294965e8 70%,#243951dc);
-  --glass281-hot:linear-gradient(148deg,#6383a1e8,#2e516ee8 68%,#254564e8);
-  --glass281-rim:#b5d6f543;
-  --glass281-light:#8de4ed;
-  --glass281-ink:#f3f8ff;
+  --glass281:linear-gradient(152deg,#393531c9,#171615df 66%,#101010e2);
+  --glass281-active:linear-gradient(148deg,#54443bdc,#27211de8 70%,#211d1bdc);
+  --glass281-hot:linear-gradient(148deg,#645047e8,#322823e8 68%,#25201de8);
+  --glass281-rim:#d8cec340;
+  --glass281-light:#f2c9ad;
+  --glass281-ink:#fff6ec;
   --glass281-sheen:inset 0 1px #f8fcff32,0 3px 12px #04101d30;
 }
 
@@ -28,21 +28,21 @@
   }
   :where(button,input:is([type=button],[type=submit],[type=reset]),a[role=button],.r280-review a,summary):is([aria-pressed=true],[aria-current=page],.active,.selected,.primary,.r280-primary,.r280-retry,.u172-ready,.p123-primary,[data-r278-start]) {
     --g281-material:var(--glass281-active);
-    --g281-outline:#a3e4f2aa;
+    --g281-outline:#eac6ae84;
     --g281-shadow:inset 0 1px #edfcff54,0 4px 18px #07182160;
   }
   :is(.r280-primary,.r280-retry,[data-r278-start]) {
-    --g281-material:linear-gradient(125deg,#b0e0f2,#82bbdd);
+    --g281-material:linear-gradient(125deg,#973f3a,#63211d);
     --g281-outline:#dcf4ffda;
     --g281-shadow:inset 0 1px #ffffff95,0 4px 17px #06192754;
-    color:#0b2236!important;
+    color:#fff5e7!important;
     letter-spacing:.02em!important;
   }
   :where(.r280-shell nav button,.r280-shell .u172-tools button,.r280-shell .u172-account summary,.rl-play button,.rl-modal-close) {
     border-radius:999px!important;
   }
   :where(.r280-shell .v111-brand) {
-    --g281-material:linear-gradient(150deg,#26364a99,#0e1724a6);
+    --g281-material:linear-gradient(150deg,#302925aa,#121110d2);
     --g281-outline:#d3ecff37;
     padding-inline:11px!important;
   }
@@ -68,7 +68,7 @@
     border:1px solid #8bbcd166!important;
     border-radius:8px!important;
     color:#ebf9ff!important;
-    background:#1b3449!important;
+    background:#292522!important;
     box-shadow:inset 0 1px #d3f2ff20!important;
   }
   :where(#rlScreens) button.p123-back {
@@ -82,13 +82,13 @@
   }
   :where(#rlScreens) .r273-tier.current{
     background:var(--glass281-active)!important;
-    border-color:#a3e4f2aa!important;
+    border-color:#eac6ae84!important;
     box-shadow:inset 0 1px #edfcff54!important;
   }
   :where(#rlScreens) :is(.p123-kicker,.r273-duel-title strong span){color:#b7dfed!important}
   :where(#rlScreens) .r273-eyebrow>span{background:#b7dfed!important;border-radius:999px!important;transform:none!important}
   :where(#rlScreens) :is(.r280-setup,.r280-disclosure,.r280-result-next) {
-    background:linear-gradient(145deg,#243648db,#142130ee)!important;
+    background:linear-gradient(145deg,#302824db,#171514ee)!important;
   }
   :where(#rlScreens) .r280-play-heading>p span {background:#a1dcf3!important;border-radius:99px!important}
   :where(#rlScreens) :is(.v111-model-marker,.r193-stage-label i) {
@@ -96,7 +96,7 @@
     box-shadow:0 0 8px #8dd9ef60!important;
   }
   :where(#rlScreens) .r224-craft.selected .r224-craft-text{
-    background:#2c4968!important;
+    background:#3b302b!important;
   }
   :where(#rlScreens) .r224-craft.selected .r224-craft-text small {color:#d0f5ff!important}
   :where(#rlScreens) :is(.r280-circuits,.r280-mode-picker) [aria-pressed=true] :is(svg,small,span:first-child) {color:#caf5ff!important}
@@ -109,11 +109,11 @@
   @media (hover:hover) and (pointer:fine) {
     :where(button,input:is([type=button],[type=submit],[type=reset]),a[role=button],.r280-review a,summary):hover:not(:disabled,[aria-disabled=true]) {
       --g281-material:var(--glass281-hot);
-      --g281-outline:#b4e8ffbd;
+      --g281-outline:#ead0bea8;
       --g281-shadow:inset 0 1px #eaffff8a,0 4px 19px #385f8045;
     }
     :is(.r280-primary,.r280-retry,[data-r278-start]):hover:not(:disabled,[aria-disabled=true]){
-      --g281-material:linear-gradient(125deg,#d3effc,#9ad9ed);
+      --g281-material:linear-gradient(125deg,#b25347,#792a27);
     }
   }
   :where(button,input:is([type=button],[type=submit],[type=reset]),a[role=button],.r280-review a,summary):active:not(:disabled,[aria-disabled=true]){

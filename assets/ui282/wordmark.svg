@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="956" height="101" viewBox="0 0 956 101">
+<title>REDLINE</title>
+<g fill="#fff5e6" transform="matrix(1 0 -.52 1 53 0)">
+<path fill-rule="evenodd" d="M0 0h101c23 0 31 6 31 24v9c0 17-8 24-31 24H88l45 44H96L49 57H27v44H0zm27 21v17h68c7 0 10-1 10-8v-2c0-6-3-7-10-7z"/>
+<path d="M137 0h110v21h-83v17h69v20h-69v22h85v21H137z"/>
+<path fill-rule="evenodd" d="M258 0h82c33 0 49 16 49 47v8c0 31-16 46-49 46h-82zm28 22v57h51c17 0 24-8 24-24v-9c0-16-7-24-24-24z"/>
+<path d="M401 0h28v79h78v22H401zM518 0h28v101h-28zM562 0h28l96 66V0h27v101h-27l-97-66v66h-27zM730 0h118v21h-90v17h75v20h-75v22h90v21H730z"/>
+</g></svg>
