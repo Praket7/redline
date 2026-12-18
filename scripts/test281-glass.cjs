@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = process.argv[2] || 'dist159';
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const game = read('game.html');
+const engine = read(game.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0]);
+const slice = (a,b) => engine.slice(engine.indexOf(a),engine.indexOf(b,engine.indexOf(a)));
+assert(!slice('const head=()=>','const title=').includes("['career','Career'"),'Career still appears in main navigation');
+assert(!slice('function renderLanding(){','function r157Daily(){').match(/Championship|Choose event|View career|DAILY TIME TRIAL|PILOT PROGRESSION/),'Home still promotes career and events');
+assert(!slice('function renderCourses(){','function settingRow(').match(/Special events|Event select/),'Race Setup still promotes events');
+assert(!slice('function v123Controls(){','function renderMP(){').match(/\/\/\/ &nbsp;|SUPPORT \/ DIAGNOSTICS|>RETURN →|>SAVE & RETURN →/),'Old slash or back labels remain on Help/Settings');
+for (const page of ['game.html','account.html']) assert.match(read(page),/ui281-glass\.css\?v=[a-f0-9]{12}/);
+console.log('REDLINE_V281_GLASS_SOURCE_PASS');
