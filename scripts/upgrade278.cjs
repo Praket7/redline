@@ -19,8 +19,7 @@ module.exports=out=>{
  new vm.Script(landing);write('landing274.js',landing);
  let idx=read('index.html');
  idx=idx.replace(/landing274\.js\?v=[a-f0-9]+/,'landing274.js?v='+sum(landing).slice(0,12));
- idx=rep(idx,'</head>',script('mastery278.js','defer ')+script('weekly278-entry.js','defer ')+'<style>.attract-footer .r278-weekly{min-height:44px;padding:8px 10px;color:#fff;background:#080a0cdd;border:1px solid #ac7380;font:700 11px system-ui,sans-serif;white-space:nowrap}.attract-footer .r278-weekly:focus-visible{outline:2px solid #ffc75a}.r278-week-wrap{display:flex;align-items:center;gap:8px}.r278-week-wrap span{font:600 10px system-ui,sans-serif}@media(max-width:600px){.r278-week-wrap span{max-width:105px}}</style></head>');
- idx=idx.replace(/<footer class="attract-footer"><div><span class="live-mark"><\/span> GRAND GORGE <small> \/ BROKEN SPILLWAY<\/small><\/div>/,'<footer class="attract-footer"><div class="r278-week-wrap"><button type="button" class="r278-weekly" data-r278-weekly>Weekly Flight</button><span id="r278-weekly-info" hidden></span></div>');
+ idx=rep(idx,'</head>',script('mastery278.js','defer ')+script('weekly278-entry.js','defer ')+'</head>');
  assert(idx.includes('data-r278-weekly'));write('index.html',idx);
 
  let html=read('game.html'),old=html.match(/assets\/engine163\/[a-f0-9]{24}\.js/)[0],e=read(old);

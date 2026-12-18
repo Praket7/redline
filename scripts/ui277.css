@@ -1,18 +1,18 @@
 /* Keep Play primary, with Quickplay directly below it at every size. */
 .attract-center .attract-menu {
-  width: min(408px,100%);
+  width: min(438px,100%);
   grid-template-columns: minmax(0,1fr);
 }
 .attract-menu .r277-play { height: 58px; font-size: 16px; }
 .attract-menu .r277-deck {
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px;
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px;
 }
 .attract-menu .r277-deck button { min-width: 0; padding-inline: 12px; }
 .attract-menu .r277-deck .r277-quickplay { grid-column: 1 / -1; }
 @media (max-height: 540px) and (orientation: landscape) {
   .attract-center .attract-menu { width: min(470px,100%); gap: 5px; }
   .attract-menu .r277-play { height: 46px; }
-  .attract-menu .r277-deck { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+  .attract-menu .r277-deck { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
   .attract-menu .r277-deck button:not(.r277-quickplay) {
     justify-content: center; padding-inline: 4px; letter-spacing: .04em; white-space: nowrap;
   }
@@ -22,11 +22,12 @@
   .attract-center .wordmark { font-size: 34px; }
   .attract-center .tagline { margin: 5px 0 8px; }
 }
-@media (max-width: 370px) {
-  .attract-menu .r277-deck button { letter-spacing: .07em; }
+@media (max-width: 390px) {
+  .attract-menu .r277-deck button { font-size:12px; letter-spacing:0; padding-inline:10px; }
 }
 @media (max-height: 360px) and (orientation: landscape) {
   .attract-header { padding-block: calc(6px + env(safe-area-inset-top,0px)) 4px; }
   .attract-footer { padding-block: 4px calc(6px + env(safe-area-inset-bottom,0px)); }
   #entry-status:empty { display: none; }
 }
+@media (max-width: 390px) { .attract-menu .r277-deck button:not(.r277-quickplay) b { display:none; } }

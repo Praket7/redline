@@ -1,0 +1,73 @@
+'use strict';
+// Browser-only landing regressions. No WebGL or remote network needed.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
+const shots=process.env.REDLINE_SCREENSHOTS;
+if(shots)fs.mkdirSync(shots,{recursive:true});
+const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webm':'video/webm','.mp4':'video/mp4'};
+const server=http.createServer((req,res)=>{
+ const route=new URL(req.url,'http://localhost').pathname;
+ if(route==='/game'||route==='/game.html'||route==='/account.html')return res.end('Navigation target');
+ const file=path.resolve(root,'.'+(route==='/'?'/index.html':route));
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+ res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+ fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ let browser;
+ try{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port;
+  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
+  const cases=[{width:1280,height:820},{width:390,height:844},{width:320,height:568},{width:568,height:320}];
+  for(const viewport of cases){
+   const c=await browser.newContext({viewport,reducedMotion:'reduce'});
+   await c.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+   const page=await c.newPage();
+   await page.goto(base);
+   const controls=await page.locator('nav button,.account274,#motion-toggle').evaluateAll(nodes=>nodes.map(el=>{
+    const s=getComputedStyle(el),r=el.getBoundingClientRect();
+    return {text:el.innerText,visible:el.checkVisibility(),r:{x:r.x,y:r.y,right:r.right,bottom:r.bottom,height:r.height},radius:s.borderTopLeftRadius,clip:s.clipPath,background:s.backgroundImage,border:s.borderInlineStartColor,transition:s.transitionDuration};
+   }));
+   assert.deepEqual(controls.slice(1,6).map(x=>x.text.trim().split('\n')[0]),['Play','Quickplay','Ranked','Hangar','Casual']);
+   for(const el of controls){
+    assert(el.visible&&el.r.x>=0&&el.r.y>=0&&el.r.right<=viewport.width&&el.r.bottom<=viewport.height,JSON.stringify({viewport,el}));
+    assert(el.r.height>=44&&parseFloat(el.radius)>=22&&el.clip==='none'&&el.background.includes('linear-gradient'));
+    assert.equal(el.transition,'0s');
+    assert(!el.text.includes(' / '));
+   }
+   assert.equal(await page.locator('[data-target=career]').count(),0);
+   assert.equal(await page.locator('[data-r278-weekly]').isVisible(),false);
+   assert.equal(await page.locator('.startup274').count(),0);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
+   if(shots)await page.screenshot({path:path.join(shots,'home-'+viewport.width+'.jpg'),quality:85});
+   await c.close();
+  }
+  const c=await browser.newContext({viewport:cases[0]});
+  await c.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const page=await c.newPage();
+  await page.addInitScript(()=>sessionStorage.setItem('redline276.homeReturn','1'));
+  await page.goto(base);
+  const key=page.getByRole('button',{name:'Play',exact:true});
+  await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Tab');
+  assert(await key.evaluate(el=>el.matches(':focus-visible')));
+  await page.mouse.move(4,4);
+  await key.hover();
+  await page.waitForTimeout(300);
+  assert.notEqual(await key.evaluate(el=>getComputedStyle(el).transform),'none');
+  assert.equal(await key.evaluate(el=>getComputedStyle(el,'::before').opacity),'1');
+  if(shots)await page.screenshot({path:path.join(shots,'home-hover.jpg'),quality:85});
+  await Promise.all([page.waitForURL(/game\.html\?menu=1/),key.click()]);
+  await page.goto(base+'/?weekly=2&pace=42000');
+  const shared=page.getByRole('button',{name:'Shared Weekly Flight'});
+  await shared.waitFor();
+  assert.match(await page.locator('#r278-weekly-info').innerText(),/Iron Tide · Crane Run · Friend’s time 42\.000 s/);
+  await Promise.all([page.waitForURL(/game\.html\?weekly=2&pace=42000/),shared.click()]);
+  await page.goto(base+'/?weekly=9999');
+  assert.equal(await page.locator('[data-r278-weekly]').isVisible(),false);
+  await page.goto(base);
+  await Promise.all([page.waitForURL(/(?:game|game\.html)\?quick=1/),page.getByRole('button',{name:'Quickplay'}).click()]);
+  console.log('REDLINE_281_HOME_PASS four viewport layouts, reduced motion, focus, hover, Play, Quickplay, and share-link-only Weekly Flight');
+ } finally{await browser?.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

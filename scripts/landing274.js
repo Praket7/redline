@@ -17,7 +17,7 @@ function intro(){
  if(reduce.matches||navigator.connection?.saveData||entryPaint?.mode==='expired'){const reason=entryPaint?.mode==='expired'?'entry-timeout':'motion-or-data';entryPaint?.release();introPhase='skipped';introReport.phase='skipped';introReport.events.push({phase:'skipped',reason});play();return;}
  introActive=true;introPhase='video';introReport={phase:'video',events:[],replays:introReport.replays+1,impactAt:IMPACT};
  const mark=(phase,extra={})=>{introPhase=phase;introReport.phase=phase;introReport.events.push({phase,at:performance.now(),...extra});};
- const box=document.createElement('div');box.className='startup274 startup275';box.setAttribute('role','dialog');box.setAttribute('aria-label','REDLINE intro');box.innerHTML='<div class="r275-veil"><video muted playsinline preload="auto" poster="./assets/ui274/fighter-stars.jpg" aria-hidden="true"></video><div class="r275-impact-glow"></div></div><div class="r275-portal-ring" aria-hidden="true"><i></i><i></i></div><span class="startup274-brand"><i>///</i> REDLINE</span><button type="button">Skip intro</button>';
+ const box=document.createElement('div');box.className='startup274 startup275';box.setAttribute('role','dialog');box.setAttribute('aria-label','REDLINE intro');box.innerHTML='<div class="r275-veil"><video muted playsinline preload="auto" poster="./assets/ui274/fighter-stars.jpg" aria-hidden="true"></video><div class="r275-impact-glow"></div></div><div class="r275-portal-ring" aria-hidden="true"><i></i><i></i></div><span class="startup274-brand"><i class="redline-mark" aria-hidden="true"></i> REDLINE</span><button type="button">Skip intro</button>';
  document.body.append(box);const page=document.querySelector('.attract');page.inert=true;
  const v=box.querySelector('video'),skip=box.querySelector('button'),veil=box.querySelector('.r275-veil'),ring=box.querySelector('.r275-portal-ring');v.muted=true;
  let done=false,started=false,raf=0,frameId=0,timer=0,sourceTry=0,begin=0;
@@ -51,7 +51,7 @@ function intro(){
 let internalHome=false;try{internalHome=sessionStorage.getItem('redline276.homeReturn')==='1';sessionStorage.removeItem('redline276.homeReturn');}catch{}
 if(!S){entryPaint?.fallback();return;}
 if(internalHome){entryPaint?.release();introPhase='skipped';introReport.phase='skipped';introReport.events.push({phase:'skipped',reason:'internal-home'});play();}else intro();
-function paint(s){account.textContent=s.authenticated?'Pilot account':'Create account / Sign in';}
+function paint(s){account.textContent=s.authenticated?'Pilot account':'Sign in or create account';}
 S.subscribe(paint);S.ready.then(paint);
 function auth(target){const u=new URL('./account.html',location.href);if(target){u.searchParams.set('target',target);sessionStorage.setItem('redline274.authTarget',JSON.stringify({target,at:Date.now()}));}sessionStorage.setItem('redline159.internal','1');location.assign(u.href);}
 account.addEventListener('click',e=>{e.preventDefault();if(S.snapshot().authenticated)go('passport');else auth();});
