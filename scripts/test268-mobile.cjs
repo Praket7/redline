@@ -10,8 +10,10 @@ await p.route('http://127.0.0.1:'+port+'/**',async r=>{const f=path.resolve(root
 
 
 
-const evidence='../evidence/v268',report={course,engine:process.env.REDLINE_WEBKIT?'webkit':'chromium',layouts:[]};
+const evidence=process.env.REDLINE_SCREENSHOTS||'../evidence/v268';fs.mkdirSync(evidence,{recursive:true});const report={course,engine:process.env.REDLINE_WEBKIT?'webkit':'chromium',layouts:[]};
 await p.waitForSelector('#rl48TouchControls.rl48-active');
+// The sight is intentionally hidden until the final GO overlay clears.
+await p.waitForFunction(()=>getComputedStyle(document.getElementById('rlCountdown')).display==='none',{},{timeout:5000});
 await p.evaluate(()=>{for(const b of CLASH.bots){b.fireT=999;b.telegraphT=0;}});
 const geometry=()=>p.evaluate(()=>{const r=id=>{let e=document.querySelector(id);if(!e)return {missing:id,visible:false};let b=e.getBoundingClientRect(),s=getComputedStyle(e);return {x:b.x,y:b.y,w:b.width,h:b.height,visible:b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'};};return {viewport:[innerWidth,innerHeight],left:r('[data-stick=move]'),right:r('[data-stick=attitude]'),boost:r('[data-touch-action=boost]'),fire:r('[data-touch-action=fire]'),menu:r('.r267-menu'),telemetry:r('.r267-telemetry'),map:r('#maphud'),reticle:r('#rlReticle'),old:['#rlSpeedBox','#rlGameTop','#rlGameButtons','#rlFlowModule','#sp','#clashHUD'].map(r)};});
 const overlap=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>1;

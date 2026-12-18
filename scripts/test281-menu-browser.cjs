@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
 const shots=process.env.REDLINE_SCREENSHOTS;
 if(shots)fs.mkdirSync(shots,{recursive:true});
-const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg','.webm':'video/webm','.mp4':'video/mp4'};
+const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.webm':'video/webm','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://127.0.0.1').pathname, f=path.resolve(root,'.'+(name==='/'?'/index.html':path.extname(name)?name:name+'.html'));
  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();
