@@ -74,7 +74,30 @@ async function page(signed){
       const screen=el.closest('#rlScreens'),h=el.querySelector('h1')?.textContent?.trim(),primary=el.querySelector('.r283-primary');
       return {source:src,art:el.dataset.r283Art,artW:img.naturalWidth,artH:img.naturalHeight,heading:h,hasAction:!!primary,overflow:document.documentElement.scrollWidth>innerWidth+1||screen.scrollWidth>screen.clientWidth+2};
     });
-    assert(d.source&&d.artW===1920&&d.artH===1080&&d.heading.toUpperCase().includes(title.toUpperCase())&&d.hasAction&&!d.overflow,JSON.stringify(d));
+    const imageSize=slug==='career'?(width<=600&&height>width?[675,941]:[1672,941]):[1920,1080];
+    assert(d.source&&d.artW===imageSize[0]&&d.artH===imageSize[1]&&d.heading.toUpperCase().includes(title.toUpperCase())&&d.hasAction&&!d.overflow,JSON.stringify({width,height,slug,d}));
+    if(slug==='career')assert.match(d.source,/ui285\/career-dam/);
+    if(slug!=='casual'){
+     assert.equal(await view.evaluate(el=>getComputedStyle(el,'::before').position),'fixed');
+     if(width===390){
+      // Force the real menu scroller past its first screen and compare a bare
+      // edge of the painted scene. No black continuation underneath.
+      const scroll=await view.evaluate(el=>{
+       const scroller=el.closest('#rlScreens'),global=document.scrollingElement;
+       if(!scroller?.clientHeight)return null;
+       for(const detail of el.querySelectorAll('details')) detail.open=true;
+       const chosen=scroller.scrollHeight-scroller.clientHeight>100?scroller:global;chosen.scrollTop=0;
+       return {scrollable:chosen.scrollHeight-chosen.clientHeight,screen:chosen===scroller};
+      });
+      assert(scroll?.scrollable>100,JSON.stringify({slug,scroll}));
+      const clip={x:2,y:145,width:5,height:5},pixel=()=>p.screenshot({clip,animations:'disabled'});
+      const before=await pixel();
+      const offset=await view.evaluate((el,screen)=>{const scroller=screen?el.closest('#rlScreens'):document.scrollingElement;scroller.scrollTop=scroller.scrollHeight;return scroller.scrollTop;},scroll.screen);
+      assert(offset>100,'Failed to scroll '+slug);
+      const after=await pixel();assert.deepEqual(after,before,'Artwork did not remain painted when scrolling '+slug);
+      await view.evaluate(el=>{for(const detail of el.querySelectorAll('details'))detail.open=false;const scroller=el.closest('#rlScreens');scroller.scrollTop=0;document.scrollingElement.scrollTop=0;});
+     }
+    }
     if(art)assert.equal(d.art,art);
     if(slug==='casual'){
      const metrics=await view.evaluate(el=>{

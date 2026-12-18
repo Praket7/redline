@@ -76,8 +76,8 @@
  }
  /* Only redesigned screens pin the picture to the viewport. The browser
     keeps one image visible when content scrolls past the initial fold. */
- .r283-view:is(.r283-play,.r283-rank-board,.r283-ranked,.r283-career)::before,
- .r283-view:is(.r283-play,.r283-rank-board,.r283-ranked,.r283-career)::after{
+ .r283-view:is(.r283-play,.r283-ranked,.r283-career)::before,
+ .r283-view:is(.r283-play,.r283-ranked,.r283-career)::after{
   position:fixed;inset:0;width:100%;height:100%;
  }
  .r283-view:is(.r283-play,.r283-ranked)::after{
@@ -125,9 +125,8 @@
  }
  #rlScreens .r283-view .r283-lower{position:relative;z-index:1}
  @media(min-width:800px) and (min-height:600px){
-  #rlScreens .r283-play .r283-course-film{margin-top:clamp(24px,6vh,62px)!important}
+  #rlScreens .r283-play:not(.r285-play) .r283-course-film{margin-top:clamp(24px,6vh,62px)!important}
   #rlScreens .r283-career .r283-career-tools{margin-top:clamp(22px,5.5vh,56px)!important}
-  #rlScreens .r283-ranked .r283-matchup{grid-column:2;grid-row:1 / span 2;align-self:end}
  }
  @media(max-width:680px) and (min-height:430px), (max-width:480px){
   #rlScreens#rlScreens:has(>.r283-shell){--r280-top:calc(89px + env(safe-area-inset-top,0px));--r283-gutter:clamp(14px,5vw,23px)}
@@ -149,4 +148,26 @@
   #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]{border-bottom-color:Highlight!important}
   #rlScreens .r283-view .r283-primary{border-color:ButtonText!important}
  }
+ /* Career matches the reference's left margin, narrow right gutter and
+    top-aligned layout. Keep it in the shared geometry layer to beat the
+    common menu padding without changing Casual or the other views. */
+ html body.rl-menu #rlScreens#rlScreens>main.r283-view.r283-career{
+  padding:calc(var(--r280-top) + clamp(13px,2.4vh,29px)) clamp(12px,.85vw,27px) 22px clamp(22px,2.45vw,66px)!important;
+ }
+ #rlScreens .r283-view.r283-career .r283-content h1.r283-title{
+  font:950 italic clamp(54px,6.5vw,137px)/.9 Arial,system-ui,sans-serif!important;
+  letter-spacing:-.056em!important;color:#ffebcd!important;margin:0 0 .13em!important;
+  transform:skewX(-5deg) scaleX(1.07)!important;
+ }
+ #rlScreens#rlScreens:has(>main.r283-career)>.r283-shell{
+  background:linear-gradient(180deg,#2a2320c9,#2d222b59)!important;border-bottom:0!important;
+ }
+ @media(min-width:1050px){
+  #rlScreens#rlScreens:has(>main.r283-career)>.r283-shell>.v111-brand img{width:clamp(174px,16.5vw,275px)}
+  #rlScreens#rlScreens:has(>main.r283-career)>.r283-shell>nav button{min-width:clamp(92px,9vw,153px)!important;border-radius:10px!important;text-transform:uppercase!important}
+ }
+ @media(max-width:800px){
+  html body.rl-menu #rlScreens#rlScreens>main.r283-view.r283-career{padding-inline:clamp(13px,4.5vw,35px)!important}
+ }
+
 }

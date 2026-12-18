@@ -85,14 +85,25 @@ const save=(p,n)=>shots&&p.screenshot({path:path.join(shots,n+'.jpg'),quality:86
   assert.equal(await career.locator('.r224-fleet').count(),1);
   const progress=career.locator('aside.r280-career-progress'),fleet=progress.locator('.r224-fleet');
   assert.equal(await progress.isVisible(),true);
-  assert.equal(await career.locator('.r284-license strong').innerText(),'Rookie Division');
+  assert.equal(await career.locator('.r284-license strong').textContent(),'Rookie Division');
   assert.equal(await progress.locator('#r284-event-meter').evaluate(el=>el.value),0);
   assert.equal(await fleet.locator('[data-r224-craft]').count(),9);
+  assert.equal(await fleet.locator('.r285-featured-fleet .r224-craft:visible').count(),4);
+  assert.equal(await fleet.locator('.r285-fleet-more .r224-craft:visible').count(),0);
+  await fleet.getByText('See all 9 aircraft',{exact:true}).click();
+  assert.equal(await fleet.locator('.r285-fleet-more .r224-craft:visible').count(),5);
+  await fleet.getByText('See all 9 aircraft',{exact:true}).click();
   assert.equal(await fleet.locator('[data-r224-craft]:not(:disabled)').count(),2);
   assert.match(await fleet.locator('[data-r224-craft=blade]').innerText(),/Clear Rookie/);
   assert.match(await fleet.locator('[data-r224-craft=skycar]').innerText(),/21 medal points/);
   const size=await progress.evaluate(el=>[el.getBoundingClientRect().left,el.closest('main').querySelector('.r283-content').getBoundingClientRect().right]);
   assert(size[0]>size[1],'Career progress is not on the right');
+  const framing=await career.evaluate(el=>{
+   const panel=el.querySelector('aside.r280-career-progress').getBoundingClientRect(),left=el.querySelector('.r284-career-event').getBoundingClientRect();
+   return {panelX:panel.x/innerWidth,panelY:panel.y/innerHeight,panelEnd:panel.right/innerWidth,leftX:left.x/innerWidth};
+  });
+  assert(framing.panelX>.61&&framing.panelEnd>.979&&framing.panelY<.14&&framing.leftX<.035,JSON.stringify(framing));
+
   // Confirm selection stays in the real career store and the board updates from earned medals.
   const copper=fleet.locator('[data-r224-craft=copper]');
   await copper.focus();await p.keyboard.press('Enter');
@@ -100,7 +111,7 @@ const save=(p,n)=>shots&&p.screenshot({path:path.join(shots,n+'.jpg'),quality:86
   assert.equal(await copper.evaluate(el=>el===document.activeElement),true);
   const earlier=await p.evaluate(()=>{const key='redline_stage4_v1:solo-fixture',s=localStorage.getItem(key);const state=REDLINE_S4.status().data;state.medals={'rookie-sprint':1,'rookie-clash':1};localStorage.setItem(key,JSON.stringify(state));return s;});
   await p.reload({waitUntil:'domcontentloaded'});await p.locator('nav[aria-label="Main navigation"] [data-op=career]').click({timeout:35000});
-  assert.equal(await career.locator('.r284-license strong').innerText(),'Professional Division');
+  assert.equal(await career.locator('.r284-license strong').textContent(),'Professional Division');
   assert.equal(await progress.locator('#r284-event-meter').evaluate(el=>el.value),2);
   assert.equal(await fleet.locator('[data-r224-craft=blade]').isEnabled(),true);
   assert.equal(await fleet.locator('[data-r224-craft=spirit]').isDisabled(),true);

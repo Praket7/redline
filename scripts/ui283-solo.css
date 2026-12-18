@@ -70,10 +70,6 @@
  html body.rl-menu #rlScreens#rlScreens>main.r283-career{
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(330px,35.3vw);
   column-gap:clamp(24px,5vw,92px);align-items:start;
-  padding:calc(var(--r280-top) + clamp(13px,2.4vh,29px)) clamp(12px,.85vw,27px) 22px clamp(22px,2.45vw,66px)!important;
- }
- #rlScreens#rlScreens:has(>main.r283-career)>.r283-shell{
-  background:linear-gradient(180deg,#2a2320c9,#2d222b4d)!important;border-bottom:0!important;
  }
  #rlScreens#rlScreens>main.r283-career::before{
   background:#4b3528 url('./assets/ui285/career-dam.webp') 50% 50% / cover no-repeat!important;
@@ -82,18 +78,14 @@
   background:linear-gradient(90deg,#130b0877 0%,#2d1a0e26 38%,transparent 63%,#1a110c38 100%);
  }
  #rlScreens .r283-career>.r283-content{width:min(100%,35rem);max-width:min(100%,35rem);margin-top:clamp(20px,3.4vh,44px)}
- #rlScreens .r283-career .r283-content h1.r283-title{
-  font-family:Arial,system-ui,sans-serif!important;
-  font-size:clamp(54px,6.5vw,137px)!important;letter-spacing:-.052em!important;font-weight:950!important;
-  color:#ffebcd!important;margin-block:0 .13em!important;text-shadow:0 3px 18px #1d0c081f!important;
- }
+
  .r285-career-division{
   display:flex;align-items:center;gap:13px;width:min(100%,32rem);margin:0 0 clamp(14px,2.9vh,34px);
   font:750 italic clamp(.82rem,1.42vw,1.45rem)/1 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffe8c6;text-shadow:0 2px 8px #160a04;
  }
  .r285-career-division::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#dfb688,#dfb68826)}
  #rlScreens .r283-career .r284-career-event{
-  width:min(100%,32rem);padding:clamp(13px,1.4vw,24px)!important;margin:0!important;
+  width:min(100%,clamp(360px,32vw,550px));padding:clamp(13px,1.4vw,24px)!important;margin:0!important;
   border:1px solid #fbd9b264!important;border-radius:16px!important;
   background:linear-gradient(155deg,#3b2e25d1,#211811dc)!important;backdrop-filter:blur(6px);
  }
@@ -154,7 +146,7 @@
  #rlScreens .r283-career .r224-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(6px,1.05vh,12px)!important}
  #rlScreens .r283-career button.r224-craft{
   display:grid!important;grid-template-rows:minmax(0,1fr) auto;
-  border:1px solid #f1d3b666!important;border-radius:12px!important;min-height:clamp(117px,17.7vh,181px)!important;
+  border:1px solid #f1d3b666!important;border-radius:12px!important;min-height:clamp(117px,19vh,191px)!important;
   background:linear-gradient(180deg,#4a382a91,#211710e6)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;
  }
  #rlScreens .r283-career button.r224-craft:disabled{opacity:1!important;filter:none!important}
@@ -163,7 +155,7 @@
   height:clamp(62px,10.4vh,108px)!important;aspect-ratio:auto!important;
   background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tone) 20%,#5c4331),#2b201700 75%)!important;border:0!important;
  }
- #rlScreens .r283-career .r224-craft-art img{height:100%;inset:0;filter:drop-shadow(0 8px 6px #000a)}
+ #rlScreens .r283-career .r224-craft-art img{height:92%;width:92%;inset:4%;filter:drop-shadow(0 8px 6px #000a)}
  #rlScreens .r283-career .r224-craft.locked .r224-craft-art img{filter:saturate(.75) brightness(.88) drop-shadow(0 8px 6px #000a)}
  #rlScreens .r283-career .r224-craft-art::before,#rlScreens .r283-career .r224-craft-art::after,#rlScreens .r283-career .r224-craft-number{display:none}
  #rlScreens .r283-career .r224-craft-text{align-items:center;gap:4px;padding:1px 4px 8px!important;min-height:0!important;text-align:center}
@@ -180,7 +172,7 @@
  #rlScreens .r283-career :is(.r284-career-more,.r285-fleet-more)>summary:hover{color:#fff4de}
  .r283-career .r284-career-more .r223-bottom{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
  @media(max-width:800px){
-  html body.rl-menu #rlScreens#rlScreens>main.r283-career{grid-template-columns:minmax(0,1fr);gap:12px;padding-inline:clamp(13px,4.5vw,35px)!important}
+  html body.rl-menu #rlScreens#rlScreens>main.r283-career{grid-template-columns:minmax(0,1fr);gap:12px}
   #rlScreens .r283-career>.r283-content{margin-top:10px}
   #rlScreens .r283-career>.r280-career-progress{width:min(100%,34rem);justify-self:center}
  }
