@@ -1,0 +1,98 @@
+'use strict';
+// Only fixture responses are used. No real room, rank queue, or account is touched.
+const assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path');
+const {chromium}=require('playwright');
+const overlay=process.env.REDLINE_ONLINE_OVERLAY?fs.realpathSync(process.env.REDLINE_ONLINE_OVERLAY):null;
+const dist=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
+const shots=process.env.REDLINE_SCREENSHOTS;
+if(shots)fs.mkdirSync(shots,{recursive:true});
+const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.webm':'video/webm','.mp4':'video/mp4'};
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost'),rel='.'+(url.pathname==='/'?'/index.html':path.extname(url.pathname)?url.pathname:url.pathname+'.html');
+ const file=[overlay,dist].filter(Boolean).map(r=>({r,f:path.resolve(r,rel)})).find(({r,f})=>f.startsWith(r+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())?.f;
+ if(!file)return res.writeHead(404).end();
+ res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']}:{channel:'chrome'});
+ try{
+  const context=await browser.newContext({viewport:{width:1280,height:760},reducedMotion:'reduce'});
+  let rankEnabled=false,rankGets=0;
+  const calls=[],headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'};
+  await context.addInitScript(()=>localStorage.setItem('redline159.auth',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600})));
+  await context.route('**/*',r=>{
+   const url=new URL(r.request().url());
+   if(url.origin===origin)return r.continue();
+   if(!url.hostname.endsWith('.supabase.co'))return r.abort();
+   const endpoint=url.pathname.split('/').at(-1),data=r.request().postDataJSON();
+   if(endpoint==='user')return r.fulfill({json:{id:'fixture',email_confirmed_at:'2026-01-01'},headers});
+   if(endpoint==='redline_account_status_v128')return r.fulfill({json:{linked:false},headers});
+   if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile:{rating:1220,matches:6,wins:4},fleet_enabled:false,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
+   if(endpoint==='redline_public_rooms_v137'){rankGets++;return r.fulfill({json:[{code:'A1B2C3D4E5',host:'Fixture Pilot',course:'iron',pilots:2,max_players:6}],headers});}
+   if(/redline_(?:rank170_queue|create_room_v150|join_room_v150)$/.test(endpoint)){
+    calls.push([endpoint,data]);return r.fulfill({status:400,json:{message:'Fixture stopped before server mutation'},headers});
+   }
+   return r.fulfill({json:{},headers});
+  });
+  if(typeof context.routeWebSocket==='function')await context.routeWebSocket('**/*',r=>r.close());
+  const p=await context.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(origin,{waitUntil:'domcontentloaded'});
+  await p.getByRole('button',{name:'Play',exact:true}).click();
+  await p.waitForFunction(()=>window.REDLINE_SESSION159?.snapshot().authenticated&&window.REDLINE_BOOT_PHASE==='menu-ready',{},{timeout:45000});
+  await p.evaluate(()=>{REDLINE_SHARED_WORLD.ensureAuthority=async()=>{window.REDLINE_RANK170_AUTHORITY=true;return true;};});
+  const nav=p.locator('.r280-shell nav');
+  for(const tab of ['Ranked','Casual']){
+   await nav.getByRole('button',{name:tab,exact:true}).click();
+   const main=p.locator('.r283-'+tab.toLowerCase());
+   await main.getByRole('heading',{name:tab,exact:true}).waitFor();
+   assert.equal(await main.getAttribute('data-r283-art'),tab==='Ranked'?'grand':'iron');
+   for(const [w,h] of [[1280,760],[390,844],[320,568],[568,320]]){
+    await p.setViewportSize({width:w,height:h});
+    const action=main.getByRole('button',{name:tab==='Ranked'?'Find match':'Create room',exact:false}).first();
+    await action.scrollIntoViewIfNeeded();
+    const bb=await action.boundingBox();
+    assert(bb&&bb.x>=0&&bb.x+bb.width<=w+1&&bb.y>=0&&bb.y+bb.height<=h+1,JSON.stringify({tab,w,h,bb}));
+    if(shots)await p.screenshot({path:path.join(shots,tab.toLowerCase()+w+'.png')});
+   }
+   await p.setViewportSize({width:1280,height:760});
+   if(tab==='Ranked'){
+    await p.getByText('Ranked is awaiting release verification.').waitFor();
+    assert(await main.getByRole('button',{name:'Find match',exact:false}).isDisabled());
+    await main.getByText('Ranked details',{exact:true}).click();
+    await main.getByText('1,220 RP · 6 matches · 4 wins').waitFor();
+    rankEnabled=true;
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
+    assert(await main.locator('details[data-r283-disclosure]').evaluate(x=>x.open));
+    assert(await main.getByRole('button',{name:'Find match',exact:false}).isEnabled());
+    await main.getByRole('button',{name:'Find match',exact:false}).click();
+    await main.locator('#rank170Status').getByText('Fixture stopped before server mutation').waitFor();
+    assert.equal(calls[0][0],'redline_rank170_queue');
+   }else{
+    await main.getByText('Public rooms',{exact:true}).click();
+    await main.getByText('Fixture Pilot',{exact:true}).waitFor();
+    const before=rankGets;
+    await main.getByRole('button',{name:/^refresh$/i}).click();
+    await p.waitForFunction(()=>document.querySelector('.rl5-public-list')?.textContent.includes('Fixture Pilot'));
+    await new Promise(r=>setTimeout(r,150));assert(rankGets>before);
+    const host=main.locator('[data-r283-room-form=host]');
+    assert.equal(await host.getByRole('button',{name:'Create room',exact:true}).getAttribute('data-op'),'net-create-public');
+    await host.getByRole('radio',{name:'Private'}).check();
+    assert.equal(await host.getByRole('button',{name:'Create room',exact:true}).getAttribute('data-op'),'net-create');
+    await main.getByText('Room setup',{exact:true}).click();
+    await main.getByLabel('Pilot callsign').fill('Fixture Ace');
+    await main.getByLabel('Race circuit').selectOption('iron');
+    await host.getByRole('button',{name:'Create room',exact:true}).click();
+    await main.locator('#rlNetError').getByText('Fixture stopped before server mutation').waitFor();
+    assert.equal(calls[1][0],'redline_create_room_v150');
+    assert.deepEqual([calls[1][1].p_name,calls[1][1].p_course],['Fixture Ace','iron']);
+    const input=main.getByRole('textbox',{name:'Room code'});
+    await input.fill('ABCD-123456');
+    await Promise.all([p.waitForRequest(r=>r.url().endsWith('redline_join_room_v150'),{timeout:6000}),input.press('Enter')]);
+    assert.equal(calls[2]?.[0],'redline_join_room_v150');assert.equal(calls[2]?.[1].p_code,'ABCD123456');
+   }
+  }
+  assert.deepEqual(errors,[]); console.log('REDLINE_283_ONLINE_PASS',JSON.stringify(calls.map(([name])=>name)));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

@@ -1,0 +1,68 @@
+/* Online flight deck. Stage, views and color are shared with the other V283 screens. */
+#rlScreens :is(.r283-ranked,.r283-casual){--online-rim:#e3d2be24;--online-ink:#fff5e8;--online-muted:#d9cfc2;--online-dark:#1b1714e8;color:var(--online-ink)}
+#rlScreens .r283-rank-panel{position:relative;isolation:isolate;min-width:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);column-gap:24px;align-items:end}
+#rlScreens :is(.r283-duel-copy,.r283-casual-copy){position:relative;min-width:0;max-width:690px;text-shadow:0 2px 18px #100b08b3}
+#rlScreens :is(.r283-duel-copy,.r283-casual-copy) h2{margin:14px 0 3px;font:800 italic clamp(25px,4.2vw,61px)/1 Arial,sans-serif;letter-spacing:-.055em}
+#rlScreens .r283-casual-copy h2{font-size:clamp(21px,3.3vw,47px)}
+#rlScreens .r283-rank-badge{display:inline-flex;margin:0 0 13px;padding:5px 13px;border:1px solid #f5d9b0a3;border-radius:999px;color:#fff0df;background:#221813b0;font:700 italic 14px/1.1 system-ui}
+#rlScreens .r283-rank-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+#rlScreens .r283-rank-action>[data-op="net-rank-cancel170"]{min-height:44px;padding:7px 13px}
+#rlScreens .r283-queue-status,#rlScreens .r283-online-status{font:650 13px/1.45 system-ui;color:var(--online-muted);margin:9px 0;min-height:20px;overflow-wrap:anywhere}
+#rlScreens .r283-online-status:empty{display:none}
+#rlScreens .r283-matchup{justify-self:end;max-width:430px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:13px;align-items:center;padding:clamp(10px,2vw,20px);margin:0;text-align:center}
+#rlScreens .r283-matchup>div{display:grid;justify-items:center;gap:3px;min-width:0}
+#rlScreens .r283-matchup img,#rlScreens .r283-open-slot{display:block;width:100%;height:59px;max-width:135px;object-fit:contain}
+#rlScreens .r283-open-slot{display:grid;align-items:center;opacity:.67;color:#d7c9b5;font:700 italic 43px/1 system-ui}
+#rlScreens .r283-matchup b{font:800 italic clamp(12px,1.4vw,18px)/1 system-ui}
+#rlScreens .r283-matchup span:not(.r283-open-slot){font:600 12px/1.4 system-ui;color:var(--online-muted)}
+#rlScreens .r283-matchup strong{font:800 italic 15px/1 system-ui}
+#rlScreens .r283-ranked-lower{grid-column:1/-1}
+#rlScreens .r283-casual-lower,#rlScreens .r283-ranked-lower{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:18px}
+#rlScreens .r283-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:min(100%,635px);margin-top:21px}
+#rlScreens .r283-room-card{display:grid;align-content:start;gap:8px;padding:clamp(10px,1.5vw,20px);margin:0;min-width:0;text-shadow:none}
+#rlScreens .r283-room-card h3{margin:0 0 3px;font:800 italic clamp(17px,2vw,26px)/1 system-ui}
+#rlScreens .r283-privacy{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:0;margin:0;padding:0}
+#rlScreens .r283-privacy legend,#rlScreens .r283-room-code-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#rlScreens .r283-privacy label{position:relative;min-width:0;cursor:pointer}
+#rlScreens .r283-privacy input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+#rlScreens .r283-privacy span{display:grid;place-items:center;min-height:42px;padding:5px 3px;border:1px solid var(--online-rim);border-radius:999px;background:#211b18b3;color:#f7ebdf;font:700 14px/1.1 system-ui}
+#rlScreens .r283-privacy input:checked + span{border-color:#dc927875;background:linear-gradient(145deg,#6e332a,#3b211e)}
+#rlScreens .r283-privacy input:focus-visible + span{outline:2px solid #ffd2b6;outline-offset:3px}
+#rlScreens .r283-room-card :is(button,input:not([type=radio])){min-width:0;width:100%;min-height:42px;margin:0;box-sizing:border-box}
+#rlScreens .r283-room-card .r283-primary{min-width:0}
+#rlScreens :is(.r283-ranked,.r283-casual) :is(input:not([type=radio]),select){
+ box-sizing:border-box;max-width:100%;padding:6px 11px;min-height:42px;border:1px solid var(--online-rim);border-radius:11px;background:#151210e8;color:#fff5eb;font:650 14px/1.2 system-ui
+}
+#rlScreens :is(.r283-ranked,.r283-casual) :is(input,select):focus-visible{outline:2px solid #ffd2b6;outline-offset:3px}
+#rlScreens .r283-online-details{width:max-content;max-width:100%;box-sizing:border-box;padding:5px 8px;margin:0}
+#rlScreens .r283-online-details[open]{width:min(100%,720px);padding:7px 11px 13px}
+#rlScreens .r283-online-details summary{min-height:39px;box-sizing:border-box;padding:9px 12px;color:var(--online-ink);cursor:pointer;font:700 14px/1.25 system-ui}
+#rlScreens .r283-online-details[open] summary{margin:0 0 8px}
+#rlScreens .r283-online-details :is(p,h3){font:600 14px/1.45 system-ui;margin:8px 2px}
+#rlScreens .r283-online-details h3{font-weight:800}
+#rlScreens .r283-online-details progress{width:min(100%,340px);accent-color:#cc8668}
+#rlScreens .r283-online-details .r273-circuit-line img{display:block;width:min(100%,275px);height:auto;margin:8px 0}
+#rlScreens .r283-online-pilot{margin-top:8px}
+#rlScreens :is(.r283-room-settings,.r283-online-pilot) label{display:block;margin:9px 0 4px;font:700 13px/1.3 system-ui}
+#rlScreens .r283-online-details .rl5-public-list{padding:7px 4px;background:none;border:0;box-shadow:none;max-width:100%;box-sizing:border-box}
+#rlScreens .r283-online-details .rl5-public-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#rlScreens .r283-rank-ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;margin:9px 0}
+#rlScreens .r283-rank-tier{display:grid;justify-items:center;text-align:center;gap:3px;padding:5px 2px;border:1px solid var(--online-rim);border-radius:9px;font:650 12px/1.2 system-ui}
+#rlScreens .r283-rank-tier[aria-current]{background:#593327a6;border-color:#d79278}
+#rlScreens .r283-rank-tier img{width:38px;height:28px;object-fit:contain}
+#rlScreens .r283-rank-tier small{color:var(--online-muted)}
+#rlScreens .r283-rank-history{list-style:none;margin:0;padding:0}
+#rlScreens .r283-rank-history li{display:grid;grid-template-columns:1fr 1fr 61px;gap:7px;padding:5px 3px;border-bottom:1px solid var(--online-rim);font:650 13px/1.35 system-ui}
+@media(max-width:720px){
+ #rlScreens .r283-rank-panel{grid-template-columns:minmax(0,1fr);row-gap:12px}
+ #rlScreens .r283-matchup{justify-self:start;max-width:370px}
+ #rlScreens .r283-matchup img,#rlScreens .r283-open-slot{height:43px}
+ #rlScreens .r283-room-grid{gap:7px;margin-top:13px}
+ #rlScreens .r283-room-card{gap:6px}
+ #rlScreens .r283-casual-lower,#rlScreens .r283-ranked-lower{margin-top:10px}
+}
+@media(max-width:340px){
+ #rlScreens .r283-privacy span{font-size:12px}
+ #rlScreens .r283-room-grid{gap:5px}
+ #rlScreens .r283-room-card{padding:7px}
+}
