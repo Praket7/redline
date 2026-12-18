@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
 const shots=process.env.REDLINE_SCREENSHOTS;
+const modern=JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release==='v283-flight-deck';
 if(shots)fs.mkdirSync(shots,{recursive:true});
 const types={'.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webm':'video/webm','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
@@ -34,14 +35,14 @@ const server=http.createServer((req,res)=>{
     const s=getComputedStyle(el),r=el.getBoundingClientRect();
     return {text:el.innerText,visible:el.checkVisibility(),r:{x:r.x,y:r.y,right:r.right,bottom:r.bottom,height:r.height},radius:s.borderTopLeftRadius,clip:s.clipPath,background:s.backgroundImage,border:s.borderInlineStartColor,transition:s.transitionDuration};
    }));
-   assert.deepEqual(controls.slice(1,6).map(x=>x.text.trim().split('\n')[0]),['Play','Quickplay','Ranked','Hangar','Casual']);
+   assert.deepEqual(controls.slice(1,modern?7:6).map(x=>x.text.trim().split('\n')[0]),modern?['Play','Quickplay','Ranked','Hangar','Casual','Career']:['Play','Quickplay','Ranked','Hangar','Casual']);
    for(const el of controls){
     assert(el.visible&&el.r.x>=0&&el.r.y>=0&&el.r.right<=viewport.width&&el.r.bottom<=viewport.height,JSON.stringify({viewport,el}));
     assert(el.r.height>=44&&parseFloat(el.radius)>=22&&el.clip==='none'&&el.background.includes('linear-gradient'));
     assert.equal(el.transition,'0s');
     assert(!el.text.includes(' / '));
    }
-   assert.equal(await page.locator('[data-target=career]').count(),0);
+   assert.equal(await page.locator('[data-target=career]').count(),modern?1:0);
    assert.equal(await page.locator('[data-r278-weekly]').isVisible(),false);
    assert.equal(await page.locator('.startup274').count(),0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);

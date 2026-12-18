@@ -194,7 +194,8 @@ require('./upgrade280-payload.cjs')(out);
 require('./upgrade281-handoff.cjs')(out);
 require('./upgrade281-hud.cjs')(out);
 require('./upgrade281-glass.cjs')(out);
-const release281='v282-native-flight';
+require('./upgrade283-deck.cjs')(out);
+const release281='v283-flight-deck';
 {
  const game280=read('game.html'), engine280=game280.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];
  assert(engine280,'V280 generated engine');const prior280=read(engine280);
@@ -203,7 +204,7 @@ const release281='v282-native-flight';
  new vm.Script(next280);const file280='assets/engine163/'+crypto.createHash('sha256').update(next280).digest('hex').slice(0,24)+'.js';
  write(file280,next280);write('game.html',replace(game280,engine280,file280));fs.unlinkSync(path.join(out,engine280));
 }
-write('FROST_VEIN_RELEASE.txt','REDLINE v282 native flight: original native-rendered moving dam and charcoal and red flight controls. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+write('FROST_VEIN_RELEASE.txt','REDLINE v283 flight deck: native course artwork and four playable menu screens. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
 const manifest={release:release281,networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));

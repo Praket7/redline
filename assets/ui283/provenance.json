@@ -1,0 +1,114 @@
+{
+  "source": "Native captures from the actual V282 Redline renderer, existing course camera positions, 4× MSAA target. UI renders separately; no generated art or video.",
+  "commit": "7e6f49c168c136ddc1b346b51f520762691951ac",
+  "courses": {
+    "grand": {
+      "camera": {
+        "index": 6,
+        "aim": [
+          488.1711703602464,
+          113,
+          890.9030682969062
+        ],
+        "pos": [
+          624.0723576239778,
+          203,
+          973.2870309371447
+        ]
+      },
+      "hero": {
+        "bytes": 307688,
+        "width": 1920,
+        "height": 1080,
+        "sha256": "ad8008e18b1d4aa00eb0bc2f9e24f3e016574237466cf46334af6f806db6737f"
+      },
+      "thumbnail": {
+        "bytes": 9068,
+        "width": 320,
+        "height": 180,
+        "sha256": "7e03b301d157cd9a3dc35c82401aeb341fce589171bfcf588f158bde2e4c30bf"
+      }
+    },
+    "iron": {
+      "camera": {
+        "index": 2,
+        "aim": [
+          -1063.598937,
+          45.23744,
+          -32.073604
+        ],
+        "pos": [
+          -1037.5743267795408,
+          70.6159288112154,
+          19.99759573613285
+        ]
+      },
+      "hero": {
+        "bytes": 197882,
+        "width": 1920,
+        "height": 1080,
+        "sha256": "f0e05b297b6922fe8c29745e055f14014addd15f55ec845b8773246a1ec07560"
+      },
+      "thumbnail": {
+        "bytes": 4988,
+        "width": 320,
+        "height": 180,
+        "sha256": "be2319d9d67ef63339b58436df7f8c8cfc31d7879a3244ae7e43d8b711ada34a"
+      }
+    },
+    "raven": {
+      "camera": {
+        "index": 0,
+        "aim": [
+          137.8150197256867,
+          87,
+          -950.6089176316194
+        ],
+        "pos": [
+          10.677797722423783,
+          152,
+          -950.2528540234838
+        ]
+      },
+      "hero": {
+        "bytes": 291406,
+        "width": 1920,
+        "height": 1080,
+        "sha256": "2c32764a329e24fe4dab5c625acaee602d38f95986b9e1a54499a78cfdf138d7"
+      },
+      "thumbnail": {
+        "bytes": 8430,
+        "width": 320,
+        "height": 180,
+        "sha256": "b7662ca090718cc032832bb767043fb3d343b121c1bcd12fcd270eec0e856926"
+      }
+    },
+    "frost": {
+      "camera": {
+        "index": 6,
+        "aim": [
+          -1560,
+          660,
+          -120
+        ],
+        "pos": [
+          -1665.4555937846533,
+          736.266361411776,
+          24.069712774371062
+        ]
+      },
+      "hero": {
+        "bytes": 318452,
+        "width": 1920,
+        "height": 1080,
+        "sha256": "389fa869324326d86394abdc1f7d20912336954e970c741edfa981f932835c1c"
+      },
+      "thumbnail": {
+        "bytes": 6622,
+        "width": 320,
+        "height": 180,
+        "sha256": "0dceed4bdc87f1174ab423bfd6779f110ae61528d369dc39a1d7a0483e34a7cf"
+      }
+    }
+  }
+}

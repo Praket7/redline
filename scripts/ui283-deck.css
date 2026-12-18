@@ -1,0 +1,118 @@
+/* REDLINE menu system. Native course stills, one clear action, no extra
+   WebGL scene or video decode while the player configures a race. */
+@layer r283-flight-deck {
+ #rlScreens#rlScreens:has(>.r283-shell) {
+  --r283-ink:#fff2df;--r283-muted:#ddcbb9;--r283-edge:#f4d4b840;
+  --r283-smoke:linear-gradient(155deg,#27201aec,#14110eea);
+  --r283-primary-fill:linear-gradient(155deg,#963d34f2,#581b16f2 72%);
+  --r283-primary-hover:linear-gradient(155deg,#ae4a3eff,#71281dff);
+  --r283-gutter:clamp(22px,5.8vw,112px);--r280-top:calc(58px + env(safe-area-inset-top,0px));
+ }
+ #rlScreens#rlScreens>.r283-shell {
+  background:linear-gradient(110deg,#1b1712f8,#151210f4)!important;
+  border-bottom:1px solid #efcfaa28!important;
+ }
+ #rlScreens#rlScreens>.r283-shell>.v111-brand{
+  background:none!important;border-color:transparent!important;box-shadow:none!important;
+  display:grid!important;place-items:center;padding-inline:6px!important;
+ }
+ #rlScreens#rlScreens>.r283-shell>.v111-brand img{display:block;width:clamp(85px,12vw,148px);height:auto}
+ #rlScreens#rlScreens>.r283-shell>nav{gap:clamp(1px,1.02vw,16px)!important}
+ #rlScreens#rlScreens>.r283-shell>nav button{
+  min-width:66px!important;height:44px!important;min-height:44px!important;
+  background:none!important;box-shadow:none!important;border:1px solid transparent!important;
+  border-radius:0!important;position:relative;
+  font:700 italic clamp(13px,1.15vw,17px)/1 system-ui,sans-serif!important;
+ }
+ #rlScreens#rlScreens>.r283-shell>nav button{color:#f4e7da!important}
+ #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]::after{
+  content:"";position:absolute;inset:auto 12% 1px;height:2px;border-radius:5px;background:#f25748;box-shadow:0 0 9px #f2574855;
+ }
+ #rlScreens#rlScreens>.r283-shell>nav button:hover{color:#fff!important;background:#fff6e70d!important}
+ #rlScreens#rlScreens>.r283-shell .u172-tools>button{
+  border-radius:10px!important;border-color:transparent!important;background:none!important;box-shadow:none!important;
+ }
+ #rlScreens#rlScreens>.r283-shell .u172-tools>button:hover{background:#fff6e715!important}
+ #rlScreens#rlScreens>.r283-shell .u172-tools svg{width:19px!important;height:19px!important}
+ #rlScreens#rlScreens>.r283-shell .u172-account summary{border-radius:9px!important;background:#e7c8ad0f!important}
+ #rlScreens#rlScreens>.r283-shell :is(button,summary):focus-visible,.r283-view :is(a,button,summary,input,select):focus-visible{
+  outline:2px solid #fff0c8!important;outline-offset:2px!important;
+ }
+ body.rl-menu #rlScreens#rlScreens:has(>main.r283-view){background:#14100e!important}
+ body.rl-menu #rlScreens#rlScreens:has(>main.r283-view)::before{display:none!important}
+ body.rl-menu #rlScreens#rlScreens>main.r283-view{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  min-height:100dvh!important;height:auto!important;margin:0!important;
+  padding:calc(var(--r280-top) + clamp(22px,7vh,96px)) var(--r283-gutter) clamp(28px,5vh,64px)!important;
+  color:var(--r283-ink)!important;background:none!important;
+ }
+ .r283-view::before{
+  content:"";position:absolute;z-index:-2;left:0;right:0;top:0;
+  height:clamp(480px,100dvh,1300px);background:#19110b var(--r283-art) center/cover no-repeat;
+ }
+ .r283-view::after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#110a07e8 0%,#110a07b6 29%,#110a0738 60%,#110a0705 100%),
+   linear-gradient(180deg,#1a130a24 0%,transparent 45%,#140d0853 77%,#140e0bf7 min(100dvh,1300px));
+ }
+ .r283-view[data-r283-art=grand]{--r283-art:url("./assets/ui283/grand.webp")}
+ .r283-view[data-r283-art=iron]{--r283-art:url("./assets/ui283/iron.webp")}
+ .r283-view[data-r283-art=raven]{--r283-art:url("./assets/ui283/raven.webp")}
+ .r283-view[data-r283-art=frost]{--r283-art:url("./assets/ui283/frost.webp")}
+ .r283-view *{box-sizing:border-box}
+ #rlScreens .r283-view .r283-content{
+  max-width:min(640px,100%);width:100%;position:relative;z-index:1;
+ }
+ #rlScreens .r283-view :is(h1.r283-title,.r283-title h1){
+  font:950 italic clamp(56px,8.6vw,132px)/.88 system-ui,sans-serif!important;
+  letter-spacing:-.075em!important;margin:.04em 0 .14em!important;transform:skewX(-5deg)!important;
+  transform-origin:left center;color:var(--r283-ink)!important;text-shadow:0 7px 30px #05020067!important;
+ }
+ #rlScreens .r283-view .r283-kicker{
+  font:750 .74rem/1.35 system-ui,sans-serif!important;
+  color:#f5dec7!important;letter-spacing:.15em!important;text-transform:uppercase;
+ }
+ #rlScreens .r283-view .r283-meta{color:var(--r283-muted)!important;font-variant-numeric:tabular-nums}
+ #rlScreens .r283-view .r283-primary{
+  border:1px solid #fad1b75a!important;border-radius:999px!important;
+  box-shadow:inset 0 1px 0 #ffdbc563,0 5px 28px #09040367!important;
+  color:#fff7e9!important;background:var(--r283-primary-fill)!important;
+  min-height:48px!important;padding-inline:clamp(14px,2vw,27px)!important;
+  font:850 italic clamp(16px,2.2vw,24px)/1.08 system-ui,sans-serif!important;
+  text-transform:none!important;letter-spacing:-.02em!important;
+ }
+ #rlScreens .r283-view .r283-primary:hover:not(:disabled){background:var(--r283-primary-hover)!important}
+ #rlScreens .r283-view .r283-primary:disabled{
+  color:#d9c9bd!important;background:#34302cdc!important;box-shadow:none!important;border-color:#c9b9ac39!important;
+ }
+ #rlScreens .r283-view .r283-card{
+  background:var(--r283-smoke)!important;border:1px solid var(--r283-edge)!important;
+  border-radius:20px!important;color:var(--r283-ink)!important;
+ }
+ #rlScreens .r283-view :is(select,input:not([type=radio],[type=checkbox],[type=range]),textarea){
+  color:var(--r283-ink)!important;background:#1f1a17e5!important;
+  border:1px solid #e4c7b451!important;border-radius:11px!important;min-height:44px;
+ }
+ #rlScreens .r283-view .r283-lower{position:relative;z-index:1}
+ @media(max-width:680px) and (min-height:430px), (max-width:480px){
+  #rlScreens#rlScreens:has(>.r283-shell){--r280-top:calc(89px + env(safe-area-inset-top,0px));--r283-gutter:clamp(14px,5vw,23px)}
+  #rlScreens#rlScreens>.r283-shell{grid-template-columns:minmax(76px,1fr) auto;grid-template-rows:44px 44px;gap:0!important;padding-inline:8px!important}
+  #rlScreens#rlScreens>.r283-shell>nav{grid-row:2;grid-column:1/-1;justify-content:stretch!important;gap:0!important;width:100%!important}
+  #rlScreens#rlScreens>.r283-shell>nav button{flex:1 0 0!important;font-size:13px!important;min-width:0!important}
+  .r283-view::before{background-position:56% center}
+  .r283-view::after{background:linear-gradient(90deg,#100a06c9,#100a0638 88%),linear-gradient(180deg,#170e0b28 0%,#16100bc7 57%,#140e0bf7 100dvh)}
+  #rlScreens .r283-view :is(h1.r283-title,.r283-title h1){font-size:clamp(40px,12.5vw,76px)!important}
+ }
+ @media(max-width:690px) and (max-height:429px) and (min-width:481px){
+  #rlScreens#rlScreens>.r283-shell{grid-template-columns:minmax(75px,1fr) auto minmax(80px,1fr);gap:2px!important;padding-inline:4px!important}
+  #rlScreens#rlScreens>.r283-shell>nav button{min-width:44px!important;font-size:12px!important;padding-inline:3px!important}
+  #rlScreens#rlScreens>.r283-shell>.u172-tools{gap:0!important}
+  #rlScreens#rlScreens>.r283-shell>.u172-tools>button{width:35px!important;min-width:35px!important}
+  #rlScreens#rlScreens>.r283-shell>.v111-brand img{width:76px}
+ }
+ @media(forced-colors:active) {
+  #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]{border-bottom-color:Highlight!important}
+  #rlScreens .r283-view .r283-primary{border-color:ButtonText!important}
+ }
+}
