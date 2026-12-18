@@ -17,6 +17,7 @@ module.exports=out=>{
   ".forEach(b=>b.addEventListener('click',()=>{const schedule=main.querySelector('.r280-career-schedule');if(schedule)schedule.open=true;const target=main.querySelector('#r223-division-'+b.dataset.r223Jump);if(target){const heading=target.querySelector('h3');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:config.reducedMotion||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}}));");
  e=once(e,"if(screen==='career')main.querySelector('.r280-career-schedule')?.after(n);else main.prepend(n);",
   "if(screen==='career')main.querySelector('.r280-career-progress .r283-career-panel')?.prepend(n);else main.prepend(n);");
+ e=once(e,"if(k!=='trial')REDLINE_S2.setGhost('off');save();show('course');return;", "if(k!=='trial')REDLINE_S2.setGhost('off');const editOpen=screens.querySelector('.r283-setup')?.open;save();show('course');if(editOpen){const edit=screens.querySelector('.r283-setup');if(edit)edit.open=true;}return;");
  const css=fs.readFileSync(path.join(__dirname,'ui283-solo.css'),'utf8'),next='assets/engine163/'+digest(e).slice(0,24)+'.js';
  const link='<link rel="stylesheet" href="./ui283-solo.css?v='+digest(css).slice(0,12)+'">';
  // Declare this narrowly scoped layer before legacy control themes.

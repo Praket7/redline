@@ -4,6 +4,7 @@
   .r283-play #v111CourseOverview { display:block!important; width:auto!important; min-height:0!important; min-width:0!important; max-width:none!important; margin:clamp(12px,2vh,24px) 0 0!important; background:none!important; border:0!important; padding:0!important; }
   .r283-play #v111CourseOverview h2,.r283-career .r283-content h2 { display:block!important; margin:0 0 .2em!important; color:#fff6e8!important; font:780 italic clamp(1.65rem,3.5vw,3.95rem)/.98 system-ui,sans-serif!important; letter-spacing:-.065em!important; text-transform:none!important; }
   .r283-play #v111CourseOverview .r283-meta,.r283-career .r283-content .r283-meta { margin:0; }
+  .r283-play .r283-content .r283-primary { justify-content:center!important; }
   .r283-play .r283-play-modes { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; width:100%; margin:clamp(14px,2.4vh,26px) 0 10px; padding:2px; border:1px solid #f6cfac4d; border-radius:999px; background:#201817da; }
   .r283-play .r283-play-modes button { display:grid!important; place-items:center; min-height:42px!important; min-width:0; margin:0!important; padding:4px 5px!important; white-space:normal; text-align:center; color:#e7d8cb!important; border:1px solid transparent!important; border-radius:999px!important; background:none!important; box-shadow:none!important; font:680 italic clamp(.64rem,1.18vw,.83rem)/1.15 system-ui,sans-serif!important; letter-spacing:0!important; text-transform:none!important; }
   .r283-play .r283-play-modes button[aria-pressed=true] { color:#fff5e8!important; background:linear-gradient(145deg,#824645,#542e2e)!important; border-color:#bb7b6566!important; }
@@ -21,7 +22,7 @@
   .r283-play .r283-ai button { min-width:38px; min-height:36px; border-radius:9px!important; }
   .r283-play .r283-options .r283-notes > summary,.r283-play .r283-options [data-op=academy] { width:max-content; min-height:34px; padding:7px 10px!important; cursor:pointer; font-weight:650; }
   .r283-play .r283-options .r283-format-detail { color:#dfc6b4; font-size:.74rem; }
-  .r283-play .r283-course-film { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:7px; width:min(100%,39rem); }
+  .r283-play .r283-course-film { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:7px; width:min(100%,39rem); margin-top:clamp(15px,4.5vh,48px); }
   .r283-play .r283-course-film button { position:relative; display:flex!important; align-items:flex-end; justify-content:center; min-width:0; height:clamp(52px,8.8vw,91px)!important; padding:5px 3px!important; border-radius:10px!important; border:1px solid #eac8a864!important; background:linear-gradient(0deg,#1a1010 0%,#2318177d 36%,#19141126 80%),var(--r283-thumb) center/cover no-repeat!important; color:#fff3e6!important; box-shadow:0 5px 12px #0d080933!important; font:660 italic clamp(.61rem,1.25vw,.85rem)/1.12 system-ui,sans-serif!important; text-transform:none!important; letter-spacing:0!important; text-shadow:0 2px 5px #000!important; overflow:hidden; }
   .r283-play .r283-course-film [data-r283-track=raven]{--r283-thumb:url('./assets/ui283/raven-thumb.webp')}
   .r283-play .r283-course-film [data-r283-track=grand]{--r283-thumb:url('./assets/ui283/grand-thumb.webp')}
@@ -32,7 +33,7 @@
   .r283-career .r283-content .r283-kicker { margin:12px 0 18px; color:#f4e4d4; font:620 italic clamp(.85rem,1.65vw,1.15rem)/1.2 system-ui,sans-serif; letter-spacing:.003em; text-transform:none; }
   .r283-career .r283-content .r283-primary { min-height:47px; width:min(100%,27rem); margin-top:clamp(13px,2.4vh,26px); }
   .r283-career .r283-content .r283-bronze { margin-top:8px; }
-  .r283-career .r283-career-tools { width:min(100%,45rem); min-width:0; }
+  .r283-career .r283-career-tools { width:min(100%,45rem); min-width:0; margin-top:clamp(16px,5vh,54px); }
   .r283-career .r283-chapters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:0; padding:0; width:min(100%,29rem); }
   .r283-career .r283-chapters li { min-width:0; position:relative; }
   .r283-career .r283-chapters li:not(:last-child)::after { position:absolute; content:''; background:#ded2c6a6; top:12px; inset-inline:50% -50%; height:1px; z-index:0; }
