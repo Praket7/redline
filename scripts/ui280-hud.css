@@ -1,0 +1,70 @@
+/* V280 race view. Scoped to the live HUD or local results, never the landing UI. */
+html body.rl-play #rlPersistent #v111TimingStack #rlPositions#rlPositions#rlPositions[data-r280-solo]{display:none!important}
+html body.rl-play #rlPersistent #v111TimingStack #rlSprintTelemetry{
+  padding:4px 8px!important;box-sizing:border-box;border-inline-start:2px solid #ff4057;
+  background:#10141bd4;color:#fff;font-weight:700;letter-spacing:.04em
+}
+html body.rl-play #rlPersistent #v111TimingStack #rlSprintDelta{
+  color:#ffd2d8!important;font-variant-numeric:tabular-nums
+}
+html body.rl-play #rlPersistent #v111TimingStack #rlPositions#rlPositions#rlPositions{
+  width:min(100%,254px)!important;box-shadow:none!important;background:#11161de6!important
+}
+html body.rl-play #rlPersistent #v111TimingStack #rlPositions#rlPositions .rl-stand-header{
+  color:#dbe0e6!important;font-weight:600!important
+}
+#r278-ready section{
+  border:1px solid #4f5662;border-top:3px solid #ff4057;background:#11161dee;
+  border-radius:8px;box-shadow:0 14px 50px #0008
+}
+#r278-ready small{color:#bbc5d1;font-family:system-ui,sans-serif}
+#r278-ready button,#r278-ready button[data-r278-back]{
+  min-width:108px;border-color:#7b414b;border-radius:4px;background:#b42139;
+  font-family:system-ui,sans-serif
+}
+#r278-ready button[data-r278-back]{border-color:#4c545e;background:#222a34}
+#r278-ready button:hover{background:#c22b44}
+#r278-ready button[data-r278-back]:hover{background:#313b47}
+/* Local race results: one primary action before the detailed result tables. */
+#rlScreens .r280-result .v112-result-shell{min-height:0;gap:clamp(12px,2vh,20px)}
+#rlScreens .r280-result h1{font-size:clamp(29px,6vh,59px)!important;letter-spacing:-.035em}
+#rlScreens .r280-result .r280-result-next{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:12px 14px;border:1px solid #48515d;border-inline-start:3px solid #ff4057;
+  border-radius:6px;color:#f7f9fb;background:#151b23ed
+}
+#rlScreens .r280-result .r280-result-next:has(>.r280-action-rail:only-child){grid-template-columns:1fr}
+#rlScreens .r280-result .r280-review{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:0;margin:0;
+  border:0;background:none
+}
+#rlScreens .r280-result .r280-review h2{margin:1px 0 0;font-size:clamp(17px,2.8vh,25px);line-height:1.14}
+#rlScreens .r280-result .r280-review small{color:#c5ceda;font-size:10px}
+#rlScreens .r280-result .r280-review p{color:#d6dce3;margin:4px 0 0;font-size:12px;line-height:1.35}
+#rlScreens .r280-result .r280-review a,#rlScreens .r280-result .r280-quiet{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  padding:7px 12px;margin:0;background:#222a34;color:#f7f9fb;border:1px solid #536171;
+  border-radius:4px;font:650 13px/1.25 system-ui,sans-serif
+}
+#rlScreens .r280-result .r280-action-rail{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#rlScreens .r280-result .r280-retry{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:44px;padding:8px 14px;color:#fff;background:#b42139;border:1px solid #ff6579;
+  border-radius:4px;font:750 14px/1.25 system-ui,sans-serif
+}
+#rlScreens .r280-result .r280-retry:hover{background:#c42944}
+#rlScreens .r280-result :is(.r280-quiet,.r280-review a):hover{background:#344254}
+#rlScreens .r280-result .r280-quiet:disabled{opacity:.45;cursor:default;background:#222a34}
+#rlScreens .r280-result .r280-extra{padding:4px 0;margin:0}
+#rlScreens .r280-result .r280-extra summary{display:list-item;min-height:44px;padding:11px 2px;color:#edf0f4;cursor:pointer;font:650 13px/1.25 system-ui,sans-serif}
+#rlScreens .r280-result .r280-extra>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#rlScreens .r280-result :is(.r280-retry,.r280-quiet,.r280-review a,.r280-extra summary):focus-visible{outline:2px solid #ffbe68;outline-offset:3px}
+@media(max-width:740px){
+ #rlScreens .r280-result .r280-result-next{grid-template-columns:1fr}
+ #rlScreens .r280-result .r280-action-rail{justify-content:flex-start}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #rlScreens .r280-result .r280-result-next{padding:8px 10px;gap:8px}
+ #rlScreens .r280-result .r280-review p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#r278-ready button,#rlScreens .r280-result button{transition:none!important;transform:none!important}}

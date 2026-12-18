@@ -186,8 +186,22 @@ require('./upgrade274-ui.cjs')(out);
 require('./upgrade277.cjs')(out);
 require('./upgrade278.cjs')(out);
 require('./upgrade279.cjs')(out);
-write('FROST_VEIN_RELEASE.txt','REDLINE v279 smoother solo startup and adaptive scene detail; unchanged circuit geometry and network protocol. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
-const manifest={release:'v279-mastery-performance',networkRelease:156,physicsRevision:153,files:{}};
+require('./upgrade280-terrain.cjs')(out);
+require('./upgrade280-transitions.cjs')(out);
+require('./upgrade280-menus.cjs')(out);
+require('./upgrade280-hud.cjs')(out);
+require('./upgrade280-payload.cjs')(out);
+const release280='v280-flight-deck';
+{
+ const game280=read('game.html'), engine280=game280.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];
+ assert(engine280,'V280 generated engine');const prior280=read(engine280);
+ const tag280="window.REDLINE_RELEASE='v279-mastery-performance';";
+ const next280=replace(prior280,tag280,"window.REDLINE_RELEASE='"+release280+"';");
+ new vm.Script(next280);const file280='assets/engine163/'+crypto.createHash('sha256').update(next280).digest('hex').slice(0,24)+'.js';
+ write(file280,next280);write('game.html',replace(game280,engine280,file280));fs.unlinkSync(path.join(out,engine280));
+}
+write('FROST_VEIN_RELEASE.txt','REDLINE v280 flight deck: scoped menus, frame-gated launch and leaner assets. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+const manifest={release:release280,networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
 console.log('REDLINE_V159_CANDIDATE_BUILD_PASS files='+Object.keys(manifest.files).length);

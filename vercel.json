@@ -72,6 +72,28 @@
       ]
     },
     {
+      "source": "/assets/cockpit280/:file(.+\\.webp)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=31536000,immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:file(raven-terrain279-.+\\.pack)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=31536000,immutable"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    },
+    {
       "source": "/three159.js",
       "headers": [
         {
