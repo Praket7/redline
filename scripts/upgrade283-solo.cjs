@@ -40,34 +40,53 @@ function r283Sentence(value){
  return s.charAt(0).toUpperCase()+s.slice(1);
 }
 function v111CourseOverview(){
- const c=v111Course(),length=String(c.length||'').replace(/gates?/i,'checkpoints');
- return '<h2>'+esc(r283Sentence(c.name).replace(/\b\w/g,x=>x.toUpperCase()))+'</h2><p class="r283-meta">'+esc(r283Sentence(c.format))+' <span aria-hidden="true">·</span> '+esc(length.toLowerCase())+'</p>';
+ const c=v111Course(),length=String(c.length||'').replace(/gates?/i,'checkpoints'),brief=REDLINE_COURSE270.briefs[c.id];
+ const display=s=>r283Sentence(s).replace(/\b\w/g,x=>x.toUpperCase());
+ return '<div class="r285-brief-head"><div><p class="r283-kicker">Selected circuit</p><h2>'+esc(display(c.name))+'</h2></div><span class="r285-circuit-number" aria-hidden="true">'+String(REDLINE_PRODUCT.COURSES.findIndex(x=>x.id===c.id)+1).padStart(2,'0')+'</span></div>'
+  +'<p class="r283-meta">'+esc(r283Sentence(c.format))+' <span aria-hidden="true">·</span> '+esc(length.toLowerCase())+'</p>'
+  +'<figure class="r285-course-chart"><img class="r157-route-map" src="assets/ui/route-'+esc(c.id)+'.svg" alt="'+esc(c.name)+' checkpoint and optional-line schematic" decoding="async"><figcaption>'+esc(brief?.name||'Racing line')+'</figcaption></figure>';
 }
 function r283CircuitNotes(){
  const c=v111Course(),brief=REDLINE_COURSE270.briefs[c.id];
- return '<img class="r157-route-map" src="assets/ui/route-'+esc(c.id)+'.svg" alt="'+esc(c.name)+' checkpoint and optional-line schematic" loading="lazy" decoding="async"><div><b>'+esc(brief?.name||'Racing lines')+'</b><p>'+esc(brief?.text||c.summary||'')+'</p><p>Altitude cap: '+(c.id==='frost'?'1560 m':'310 m')+'. Cyan lines mark optional routes in local AI races.</p></div>';
+ return '<div><b>'+esc(brief?.name||'Racing lines')+'</b><p>'+esc(brief?.text||c.summary||'')+'</p><p>Altitude cap: '+(c.id==='frost'?'1560 m':'310 m')+'. Cyan lines mark optional routes in local AI races.</p></div>';
 }
 function renderCourses(){
  const c=v111Course(),saved=localStorage.getItem('redline172.mode')||(config.bots===0?'trial':'race'),mode=['race','trial','combat','free'].includes(saved)?saved:'race';
- const modes=[['race','AI race'],['trial','Time trial'],['combat','Combat race'],['free','Free flight']],rivals=['race','combat'].includes(mode);
+ const modes=[
+  ['race','AI race','Race the field','flag'],
+  ['trial','Time trial','Beat your best','stats'],
+  ['combat','Combat race','Race with weapons and shields','trophy'],
+  ['free','Free flight','Explore at your pace','hangar']
+ ],rivals=['race','combat'].includes(mode);
  const title=name=>r283Sentence(name).replace(/\b\w/g,x=>x.toUpperCase());
  const craft=esc(redlineAirframeLabel(config.model)),launch=mode==='free'?'Start flight':'Enter race';
- return `<main class="r280-race r283-view r283-play" data-r283-art="${esc(c.id)}">
- <section class="r283-content" aria-labelledby="r283-play-title">
- <h1 class="r283-title" id="r283-play-title">Play</h1>
- <div id="v111CourseOverview" aria-label="Selected circuit" aria-live="polite">${v111CourseOverview()}</div>
- <div class="r280-mode-picker r283-play-modes" role="group" aria-label="Race mode">${modes.map(([id,name])=>`<button type="button" data-u172-mode="${id}" aria-pressed="${id===mode}">${name}</button>`).join('')}</div>
+ return `<main class="r280-race r283-view r283-play r285-play" data-r283-art="${esc(c.id)}">
+ <header class="r285-play-mast">
+  <p class="r283-kicker">Race setup</p><h1 class="r283-title" id="r283-play-title">Play</h1>
+ </header>
+ <div class="r285-play-grid">
+ <section class="r283-card r285-scenario" aria-labelledby="r285-mode-title">
+ <h2 id="r285-mode-title">Race mode</h2>
+ <div class="r280-mode-picker r283-play-modes" role="group" aria-label="Race mode">${modes.map(([id,name,desc,icon])=>`<button type="button" data-u172-mode="${id}" aria-label="${name}" aria-pressed="${id===mode}"><span class="r285-mode-icon" aria-hidden="true">${v111Icon(icon)}</span><span class="r285-mode-copy"><strong>${name}</strong><small>${desc}</small></span></button>`).join('')}</div>
+ <div class="r285-play-launch">
  <button type="button" class="r280-primary r283-primary" data-op="launch">${launch}</button>
- <details class="r283-setup"><summary>Change setup</summary><div class="r283-card r283-options">
+ <span class="r283-format-detail" id="u172RaceSummary">${esc(title(c.name))} · ${craft}</span>
+ </div>
+ <details class="r283-setup"><summary>Change setup</summary><div class="r283-options">
  <div class="r283-configuration"><label for="u172Aircraft">Aircraft</label><select id="u172Aircraft">${Object.keys(REDLINE_AIRFRAMES.all).map(id=>`<option value="${esc(id)}" ${id===config.model?'selected':''}>${esc(redlineAirframeLabel(id))}</option>`).join('')}</select></div>
  ${rivals?`<div class="r283-configuration"><span id="r283-ai-label">AI rivals</span><div class="r283-ai" role="group" aria-labelledby="r283-ai-label">${[1,3,5,7].map(n=>`<button type="button" data-bots="${n}" aria-pressed="${config.bots===n}">${n}</button>`).join('')}</div></div>${rivalDifficultyHTML154()}`:mode==='trial'?`<div class="r283-configuration"><label for="rlS2Ghost">Personal best ghost</label><select id="rlS2Ghost"><option value="off" ${REDLINE_S2.ghostMode()==='off'?'selected':''}>Off</option><option value="best" ${REDLINE_S2.ghostMode()==='best'?'selected':''}>On</option></select></div>`:'<p>No timer or rivals.</p>'}
  ${rivals&&(r231Read()?.enabled||new URLSearchParams(location.search).get('playtest')==='1')?r231SetupHTML():''}
  <div id="rl153RoutePanel">${variantHTML153(config.course)}</div>
- <details class="r283-notes"><summary>Circuit map &amp; notes</summary><div class="r280-map-content r283-circuit-notes">${r283CircuitNotes()}</div></details>
- <button type="button" data-op="academy">Flight school</button><span class="r283-format-detail" id="u172RaceSummary">${esc(title(c.name))} · ${craft}</span>
+ <button type="button" data-op="academy">Flight school</button>
  </div></details></section>
- <div class="r283-lower r283-course-film" role="group" aria-label="Circuit">${REDLINE_PRODUCT.COURSES.map(t=>`<button type="button" data-course="${RL133_INDEX(t.id)}" data-r283-track="${esc(t.id)}" aria-label="${esc(title(t.name))}" aria-pressed="${t.id===c.id}"><strong>${esc(title(t.name))}</strong></button>`).join('')}</div>
- </main>`;
+ <section class="r283-card r285-flightbrief" aria-label="Circuit briefing">
+ <div id="v111CourseOverview" aria-label="Selected circuit" aria-live="polite">${v111CourseOverview()}</div>
+ <details class="r283-notes"><summary>Circuit map &amp; notes</summary><div class="r280-map-content r283-circuit-notes">${r283CircuitNotes()}</div></details>
+ </section></div>
+ <section class="r285-circuit-picker" aria-labelledby="r285-circuit-title">
+ <h2 id="r285-circuit-title">Choose a circuit</h2>
+ <div class="r283-lower r283-course-film" role="group" aria-label="Circuit">${REDLINE_PRODUCT.COURSES.map((t,i)=>`<button type="button" data-course="${RL133_INDEX(t.id)}" data-r283-track="${esc(t.id)}" aria-label="${esc(title(t.name))}" aria-pressed="${t.id===c.id}"><small aria-hidden="true">${String(i+1).padStart(2,'0')}</small><strong>${esc(title(t.name))}</strong></button>`).join('')}</div>
+ </section></main>`;
 }
 
 function careerHTML(passport){
