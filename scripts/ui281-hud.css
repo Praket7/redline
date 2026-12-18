@@ -41,7 +41,7 @@
  body.rl-play #r281-threat-cue[data-side="right"]{margin-left:23px;rotate:90deg}
  body.rl-play #r281-threat-cue[data-committed]{background:#ff846f;box-shadow:0 0 0 1px #2d1710,0 0 7px #ff846f}
  body.rl-play :is(#r281-end-flight,#r281-threat-cue)[hidden]{display:none!important}
- body.rl-play #r281-end-flight:not([hidden]){position:fixed;z-index:98;bottom:calc(46px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);min-height:34px;padding:0 14px}
+ body.rl-play #r281-end-flight:not([hidden]){position:fixed;z-index:98;bottom:calc(46px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);min-height:34px;padding:0 14px;pointer-events:auto!important;touch-action:manipulation!important}
  body.r267-mobile.rl-play #rlPersistent > #r281-end-flight:not([hidden]){display:block!important;min-height:44px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
  body.rl-play:not(.r267-mobile) #rlSpeedBox{width:clamp(91px,15vw,178px)!important;height:auto!important;max-width:none!important;filter:none!important}
  body.rl-play:not(.rl-cockpit,.r267-mobile) #rlSpeedBox{left:var(--r281-edge)!important;right:auto!important;bottom:var(--r281-edge)!important;transform:none!important}

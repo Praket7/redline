@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
-const screenshots=process.env.REDLINE_SCREENSHOTS;
+const screenshots=process.env.REDLINE_SCREENSHOTS,touch=process.env.REDLINE_HUD_TOUCH==='1';
 if(screenshots)fs.mkdirSync(screenshots,{recursive:true});
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
  const diagnostics=[];
  try{
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']}:{channel:'chrome'});
-  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1440,height:900},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'});
   await context.route('**/*',r=>{
    const u=new URL(r.request().url());
    if(u.origin===base)return r.continue();
@@ -35,6 +35,21 @@ const server=http.createServer((req,res)=>{
    await p.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race.mode==='run'||document.querySelector('#r278-ready:not([hidden])')?.checkVisibility(),{}, {timeout:40000});
    if(await p.locator('#r278-ready:not([hidden])').isVisible())await p.locator('[data-r278-start]').click();
    await p.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race.mode==='run',{}, {timeout:20000});
+  }
+  if(touch){
+   await start('free');
+   const mobile=await p.evaluate(()=>{
+    const e=document.getElementById('r281-end-flight'),controls=document.getElementById('rl48TouchControls');
+    const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    return {touch:document.body.classList.contains('r267-mobile'),touchControls:controls.checkVisibility({checkOpacity:true}),height:r.height,hit:top===e||e.contains(top),controlsTop:controls.querySelector('.r267-telemetry').getBoundingClientRect().top,buttonBottom:r.bottom};
+   });
+   assert(mobile.touch&&mobile.touchControls&&mobile.height>=44&&mobile.hit&&mobile.buttonBottom<mobile.controlsTop,JSON.stringify(mobile));
+   if(screenshots)await p.screenshot({path:path.join(screenshots,'mobile-free.png')});
+   await p.getByRole('button',{name:'End flight',exact:true}).tap();
+   await p.waitForFunction(()=>document.body.dataset.redlineScreen==='results',{},{timeout:12000});
+   assert.deepEqual(errors,[]);
+   console.log(JSON.stringify({mobile,endFlight:'results',errors},null,2));
+   return;
   }
   await start('combat');
   await p.evaluate(()=>redlineUI.setHudMode('tactical'));
