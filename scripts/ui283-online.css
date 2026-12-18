@@ -1,21 +1,12 @@
 /* Online flight deck. Stage, views and color are shared with the other V283 screens. */
 #rlScreens :is(.r283-ranked,.r283-casual){--online-rim:#e3d2be24;--online-ink:#fff5e8;--online-muted:#d9cfc2;--online-dark:#1b1714e8;color:var(--online-ink)}
-#rlScreens .r283-rank-panel{position:relative;isolation:isolate;min-width:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);column-gap:24px;align-items:end}
 #rlScreens :is(.r283-duel-copy,.r283-casual-copy){position:relative;min-width:0;max-width:690px;text-shadow:0 2px 18px #100b08b3}
 #rlScreens :is(.r283-duel-copy,.r283-casual-copy) h2{margin:14px 0 3px;font:800 italic clamp(25px,4.2vw,61px)/1 Arial,sans-serif;letter-spacing:-.055em}
 #rlScreens .r283-casual-copy h2{font-size:clamp(21px,3.3vw,47px)}
-#rlScreens .r283-rank-badge{display:inline-flex;margin:0 0 13px;padding:5px 13px;border:1px solid #f5d9b0a3;border-radius:999px;color:#fff0df;background:#221813b0;font:700 italic 14px/1.1 system-ui}
 #rlScreens .r283-rank-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
 #rlScreens .r283-rank-action>[data-op="net-rank-cancel170"]{min-height:44px;padding:7px 13px}
 #rlScreens .r283-queue-status,#rlScreens .r283-online-status{font:650 13px/1.45 system-ui;color:var(--online-muted);margin:9px 0;min-height:20px;overflow-wrap:anywhere}
 #rlScreens .r283-online-status:empty{display:none}
-#rlScreens .r283-matchup{justify-self:end;max-width:430px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:13px;align-items:center;padding:clamp(10px,2vw,20px);margin:0;text-align:center}
-#rlScreens .r283-matchup>div{display:grid;justify-items:center;gap:3px;min-width:0}
-#rlScreens .r283-matchup img,#rlScreens .r283-open-slot{display:block;width:100%;height:59px;max-width:135px;object-fit:contain}
-#rlScreens .r283-open-slot{display:grid;align-items:center;opacity:.67;color:#d7c9b5;font:700 italic 43px/1 system-ui}
-#rlScreens .r283-matchup b{font:800 italic clamp(12px,1.4vw,18px)/1 system-ui}
-#rlScreens .r283-matchup span:not(.r283-open-slot){font:600 12px/1.4 system-ui;color:var(--online-muted)}
-#rlScreens .r283-matchup strong{font:800 italic 15px/1 system-ui}
 #rlScreens .r283-ranked-lower{grid-column:1/-1}
 #rlScreens .r283-casual-lower,#rlScreens .r283-ranked-lower{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:18px}
 #rlScreens .r283-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:min(100%,635px);margin-top:21px}
@@ -54,9 +45,6 @@
 #rlScreens .r283-rank-history{list-style:none;margin:0;padding:0}
 #rlScreens .r283-rank-history li{display:grid;grid-template-columns:1fr 1fr 61px;gap:7px;padding:5px 3px;border-bottom:1px solid var(--online-rim);font:650 13px/1.35 system-ui}
 @media(max-width:720px){
- #rlScreens .r283-rank-panel{grid-template-columns:minmax(0,1fr);row-gap:12px}
- #rlScreens .r283-matchup{justify-self:start;max-width:370px}
- #rlScreens .r283-matchup img,#rlScreens .r283-open-slot{height:43px}
  #rlScreens .r283-room-grid{gap:7px;margin-top:13px}
  #rlScreens .r283-room-card{gap:6px}
  #rlScreens .r283-casual-lower,#rlScreens .r283-ranked-lower{margin-top:10px}
@@ -91,3 +79,95 @@
 
 #rlScreens .r283-casual #rlOnlineCode{text-align:center;letter-spacing:.12em}
 #rlScreens .r283-casual .r283-casual-lower summary{border:0!important;background:none!important;box-shadow:none!important}
+
+/* A centered opponent staging card, flanked by the race controls and live rank. */
+#rlScreens .r283-ranked .r283-rank-panel{
+ position:relative;isolation:isolate;min-width:0;width:100%;max-width:1480px;margin-inline:auto;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) minmax(0,1fr);
+ grid-template-rows:minmax(min(57vh,560px),auto) auto;align-items:center;
+ column-gap:clamp(14px,2.4vw,38px)
+}
+@layer r283-flight-deck {
+ #rlScreens .r283-view.r283-ranked h1.r283-title{font-size:clamp(46px,6.7vw,110px)!important;transform:skewX(-5deg)!important}
+ @media(max-width:850px){#rlScreens .r283-view.r283-ranked h1.r283-title{font-size:clamp(40px,11vw,76px)!important}}
+}
+#rlScreens .r283-ranked .r283-rank-panel .r283-duel-copy{max-width:100%!important}
+#rlScreens .r283-ranked .r283-duel-copy h2{margin-top:10px;font-size:clamp(27px,4vw,58px)}
+#rlScreens .r283-ranked .r285-rank-eyebrow{
+ display:block;color:#e9c7a6;text-transform:uppercase;font:750 11px/1.2 system-ui;letter-spacing:.16em
+}
+#rlScreens .r283-ranked .r283-duel-copy>.r285-rank-eyebrow{margin-bottom:12px}
+#rlScreens .r283-ranked .r285-duel-facts{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0 0}
+#rlScreens .r283-ranked .r285-duel-facts>div{
+ background:linear-gradient(155deg,#443023bb,#241913e8);border:1px solid #f4d2b348;border-radius:11px;
+ padding:8px 12px;min-width:min(123px,100%);text-shadow:none
+}
+#rlScreens .r283-ranked .r285-duel-facts dt{font:650 10px/1.25 system-ui;color:#ddc5b2;text-transform:uppercase;letter-spacing:.1em}
+#rlScreens .r283-ranked .r285-duel-facts dd{font:750 14px/1.2 system-ui;margin:3px 0 0;color:#fff0dc}
+#rlScreens .r283-ranked .r283-rank-action .r283-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,255px);white-space:nowrap}
+#rlScreens .r283-ranked .r283-ranked-lower{margin-top:0}
+#rlScreens .r283-ranked .r285-opponent{
+ grid-column:2;grid-row:1;justify-self:center;width:100%;max-width:100%!important;padding:19px 18px 15px;text-align:center
+}
+#rlScreens .r283-ranked .r285-opponent-scan{
+ position:relative;display:grid;place-items:center;isolation:isolate;height:clamp(85px,14vw,144px);margin:12px 0 10px;overflow:hidden;
+ color:#f8ddc2;background:repeating-linear-gradient(0deg,transparent 0 23px,#ecc8a114 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#ecc8a114 23px 24px),radial-gradient(ellipse at center,#77533b5c,#1d1713 76%);
+ border:1px solid #d6b99d60;border-radius:12px
+}
+#rlScreens .r283-ranked .r285-opponent-scan::before{
+ content:'';position:absolute;width:62px;height:62px;border:1px dashed #f5dcc858;border-radius:50%;inset:0;margin:auto;
+ box-shadow:0 0 0 13px #e1b59713
+}
+#rlScreens .r283-ranked .r285-opponent-scan span{
+ position:relative;font:850 italic clamp(39px,7vw,79px)/1 system-ui;text-shadow:0 0 24px #e5ab8466;
+}
+#rlScreens .r283-ranked .r285-opponent h3,#rlScreens .r283-ranked .r285-current-rank h3{
+ color:#fff1de;margin:0;font:850 italic clamp(19px,2.1vw,30px)/1.05 system-ui;text-transform:none
+}
+#rlScreens .r283-ranked .r285-opponent p,#rlScreens .r283-ranked .r285-current-rank p{margin:6px 0;color:#e0cbbb;font:600 12px/1.35 system-ui}
+#rlScreens .r283-ranked .r285-opponent footer{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;margin-top:13px;padding-top:11px;
+ border-top:1px solid #e4c1a139;font:650 11px/1.3 system-ui;color:#e0cbbb
+}
+#rlScreens .r283-ranked .r285-opponent footer strong{color:#fff0dc;text-align:right;text-wrap:balance}
+#rlScreens .r283-ranked .r285-current-rank{
+ grid-column:3;grid-row:1;justify-self:end;width:min(100%,340px);max-width:100%!important;min-width:0;padding:clamp(12px,1.8vw,24px)
+}
+#rlScreens .r283-ranked .r285-current-heading{display:flex;align-items:center;gap:9px}
+#rlScreens .r283-ranked .r285-current-heading img{width:clamp(38px,4vw,65px);height:auto;object-fit:contain;flex:none}
+#rlScreens .r283-ranked .r285-current-heading h3{margin-top:5px;text-wrap:balance}
+#rlScreens .r283-ranked .r285-current-rank .r285-rating{margin-top:13px;color:#eecdac;font:700 13px/1.12 system-ui}
+#rlScreens .r283-ranked .r285-rating strong{font:850 italic clamp(21px,3vw,42px)/1 system-ui;color:#fff2df}
+#rlScreens .r283-ranked .r285-rating small{color:#ead5c1;margin-left:6px;font:620 11px/1.25 system-ui}
+#rlScreens .r283-ranked .r285-next-heading{
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:13px 0 7px;
+ color:#ffe2c7;font:660 11px/1.3 system-ui
+}
+#rlScreens .r283-ranked .r285-next-heading span{text-transform:uppercase;letter-spacing:.075em}
+#rlScreens .r283-ranked .r285-current-rank progress{
+ display:block;appearance:none;width:100%;height:7px;margin:0;border:0;border-radius:999px;overflow:hidden;
+ background:#fff2d92a;accent-color:#e6a47b
+}
+#rlScreens .r283-ranked .r285-current-rank progress::-webkit-progress-bar{background:#fff2d92a}
+#rlScreens .r283-ranked .r285-current-rank progress::-webkit-progress-value{background:linear-gradient(90deg,#b9674f,#f3bf91);border-radius:999px}
+#rlScreens .r283-ranked .r285-current-rank progress::-moz-progress-bar{background:#e6a47b;border-radius:999px}
+@media(max-width:920px){
+ #rlScreens .r283-ranked .r283-rank-panel{grid-template-columns:minmax(0,1fr) minmax(160px,26vw) minmax(0,1fr)}
+ #rlScreens .r283-ranked .r285-opponent{padding:13px 10px 10px}
+ #rlScreens .r283-ranked .r285-duel-facts{gap:6px}
+}
+@media(max-width:850px){
+ #rlScreens .r283-ranked .r283-rank-panel{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px;align-items:stretch
+ }
+ #rlScreens .r283-ranked .r283-duel-copy{grid-column:1/-1}
+ #rlScreens .r283-ranked .r285-opponent{grid-column:1;grid-row:2}
+ #rlScreens .r283-ranked .r285-current-rank{grid-column:2;grid-row:2;width:100%;align-self:center}
+ #rlScreens .r283-ranked .r285-next-heading{margin-top:10px}
+ #rlScreens .r283-ranked .r285-rank-eyebrow{font-size:10px}
+}
+@media(max-width:380px){
+ #rlScreens .r283-ranked .r285-current-heading img{width:29px}
+ #rlScreens .r283-ranked .r285-current-heading h3{font-size:16px}
+ #rlScreens .r283-ranked .r285-current-heading{gap:6px}
+}

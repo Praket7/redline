@@ -1,38 +1,58 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 
+// Use the game's existing server-backed bands and five-result placement rule.
+function r285RankProgress(p,signed){
+ const rp=p?.rating==null?NaN:Number(p.rating),matches=Math.max(0,Math.trunc(Number(p?.matches)||0));
+ if(!Number.isFinite(rp))return {name:signed?'Unrated':'Sign in required',message:signed?'No verified rating available yet.':'Sign in to earn a ranked rating.'};
+ const tier=rankTier(rp),name=rankNames[tier],lower=rankBounds[tier],upper=rankBounds[tier+1];
+ if(matches<5)return {name:'Provisional',rp,tier,band:name,progress:matches,max:5,label:'Placement progress',target:'Placement races',message:`${5-matches} ${matches===4?'race':'races'} left to place`};
+ if(tier===rankNames.length-1)return {name,rp,tier,progress:1,max:1,label:'Highest rank',target:'Highest tier',message:'Top rank reached'};
+ return {name,rp,tier,progress:Math.max(0,Math.min(upper-lower,rp-lower)),max:upper-lower,label:'Progress to '+rankNames[tier+1],target:rankNames[tier+1],message:`${Math.max(0,upper-rp).toLocaleString('en-US')} RP to next rank`};
+}
+
 function rankPanel(){
  const signed=window.REDLINE_SESSION159?.snapshot().authenticated;
- const p=rank170Profile?.profile||null,model=rank225Model(),tier=p?rankTier(Number(p.rating)):0;
+ const p=rank170Profile?.profile||null,model=rank225Model(),rank=r285RankProgress(p,signed);
  const queued=!!rank170Profile?.queue,busy=rank170Busy,enabled=signed&&rank170Profile?.enabled===true;
  const matches=p?Math.max(0,Number(p.matches)||0):0;
- const identity=p?(matches?safeText(rankNames[tier]):'Unranked'):signed?'Unranked':'Sign in required';
- const upper=rankBounds[tier+1],lower=rankBounds[tier];
- const pct=p?Math.max(0,Math.min(100,(Number(p.rating)-lower)/(upper-lower)*100)):0;
+ const known=Number.isFinite(rank.rp);
  const primary=queued&&!busy?'net-rank-rejoin':'net-ranked';
  const action=busy?'Searching…':queued?'Rejoin ranked':'Find match';
- const ladder=rankNames.map((name,i)=>'<div class="r283-rank-tier" '+(p&&matches&&i===tier?'aria-current="step"':'')+'><img src="'+RL5_BADGES[i]+'" alt="" loading="lazy"><b>'+safeText(name)+'</b><small>'+rankBounds[i].toLocaleString('en-US')+' RP</small></div>').join('');
+ const ladder=rankNames.map((name,i)=>'<div class="r283-rank-tier" '+(known&&matches>=5&&i===rank.tier?'aria-current="step"':'')+'><img src="'+RL5_BADGES[i]+'" alt="" loading="lazy"><b>'+safeText(name)+'</b><small>'+rankBounds[i].toLocaleString('en-US')+' RP</small></div>').join('');
  const rows=(rank170Profile?.history||[]).slice(0,5).map(x=>{const d=Number(x.rating_after)-Number(x.rating_before);return '<li><b>'+safeText(String(x.outcome||'').toUpperCase())+'</b><span>'+Number(x.rating_before)+' → '+Number(x.rating_after)+'</span><strong>'+(d>0?'+':'')+d+' RP</strong></li>'}).join('');
  return `<section id="rank170Panel" class="r283-rank-panel ${busy?'u174-searching':''}">
   <section class="r283-content r283-duel-copy" aria-labelledby="r283-ranked-title">
-   <span class="r283-rank-badge">${identity}</span>
+   <span class="r285-rank-eyebrow">Redline League</span>
    <h1 id="r283-ranked-title" class="r283-title">Ranked</h1>
-   <h2>The Duel</h2><p class="r283-meta">Grand Gorge · 1v1 · 3 laps</p>
+   <h2>The Duel</h2>
+   <dl class="r285-duel-facts"><div><dt>Circuit</dt><dd>Grand Gorge</dd></div><div><dt>Format</dt><dd>1v1 · 3 laps</dd></div></dl>
    <div class="r283-rank-action">
     <button type="button" class="r283-primary" data-op="${primary}" ${busy||(!queued&&!enabled)||!signed?'disabled':''}>${action}<span aria-hidden="true">→</span></button>
     ${signed&&(busy||queued)?'<button type="button" data-op="net-rank-cancel170">Cancel queue</button>':''}
    </div>
    <p id="rank170Status" class="r283-queue-status" role="status">${safeText(signed?rank170State:'Sign in to compete.')}</p>
   </section>
-  <aside class="r283-card r283-matchup" aria-label="Starting grid">
-   <div><img src="assets/fleet165/${model}.webp" alt=""><b>You</b><span>${safeText(airframes[model]||'Kestrel X4')}</span></div>
-   <strong aria-hidden="true">VS</strong>
-   <div><span class="r283-open-slot" aria-hidden="true">?</span><b>Opponent</b><span>${busy?'Searching':queued?'Queue saved':'Not matched yet'}</span></div>
+  <section class="r283-card r285-opponent" aria-labelledby="r285-opponent-title">
+   <span class="r285-rank-eyebrow">Starting grid</span>
+   <div class="r285-opponent-scan" aria-hidden="true"><span>?</span></div>
+   <h3 id="r285-opponent-title">Opponent</h3>
+   <p>${busy?'Searching for a pilot':queued?'Queue saved':'Awaiting opponent'}</p>
+   <footer><span>Your aircraft</span><strong>${safeText(airframes[model]||'Kestrel X4')}</strong></footer>
+  </section>
+  <aside class="r283-card r285-current-rank" aria-labelledby="r285-current-title">
+   <div class="r285-current-heading">
+    ${known?'<img src="'+RL5_BADGES[rank.tier]+'" alt="" width="54" height="54">':''}
+    <div><span class="r285-rank-eyebrow">Your rank</span><h3 id="r285-current-title">${safeText(rank.name)}</h3></div>
+   </div>
+   ${known?`<div class="r285-rating"><strong>${rank.rp.toLocaleString('en-US')}</strong> RP${rank.band?' <small>'+safeText(rank.band)+' band</small>':''}</div>
+   <div class="r285-next-heading"><span>${safeText(rank.target)}</span><b>${safeText(rank.message)}</b></div>
+   <progress value="${rank.progress}" max="${rank.max}" aria-label="${safeText(rank.label)}"></progress>`:`<p>${safeText(rank.message)}</p>`}
   </aside>
   <div class="r283-lower r283-ranked-lower">
    <details class="r283-card r283-online-details" data-r283-disclosure="ranked">
     <summary>Ranked details</summary>
-    ${p?`<p>${Number(p.rating).toLocaleString('en-US')} RP · ${matches} matches · ${Number(p.wins)||0} wins${matches<5?' · Provisional':''}</p><progress max="100" value="${pct}" aria-label="Rank progress"></progress>`:'<p>No verified rating available.</p>'}
+    ${known?`<p>${rank.rp.toLocaleString('en-US')} RP · ${matches} matches · ${Number(p.wins)||0} wins${matches<5?' · Provisional':''}</p>`:'<p>No verified rating available.</p>'}
     <div class="r283-rank-ladder" aria-label="Rating divisions">${ladder}</div>
     <h3>Recent verified results</h3>${rows?'<ul class="r283-rank-history">'+rows+'</ul>':'<p>Your verified results will appear here.</p>'}
     <h3>Rules</h3><p>Grand Gorge, three laps, matched aircraft and official handling settings. Both pilots must finish to earn rating points.</p>
@@ -113,7 +133,7 @@ module.exports=out=>{
  const span=(s,a,b,replace)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i,'V283 online span '+a);return s.slice(0,i)+replace+s.slice(j);};
  let h=read('game.html'),old=h.match(/assets\/engine163\/[a-f0-9]{24}\.js/)?.[0];assert(old);
  let s=read(old);
- s=span(s,'function rankPanel(){','async function refreshRank170(){',rankPanel.toString()+'\n'+paintRank170.toString()+'\n');
+ s=span(s,'function rankPanel(){','async function refreshRank170(){',r285RankProgress.toString()+'\n'+rankPanel.toString()+'\n'+paintRank170.toString()+'\n');
  s=edit(s,' function menuHTML(){',r283OnlineMenu.toString()+'\n function menuHTML(){');
  s=edit(s,'bind,menuHTML,lobbyHTML,resultHTML','bind,menuHTML,r283OnlineMenu,lobbyHTML,resultHTML');
  s=edit(s,"console.warn('[REDLINE ONLINE]',msg);const el=document.getElementById('rlNetError');","console.warn('[REDLINE ONLINE]',msg);const el=document.getElementById('rank170Status')||document.getElementById('rlNetError');");

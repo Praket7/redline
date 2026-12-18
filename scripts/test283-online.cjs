@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
  const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']}:{channel:'chrome'});
  try{
   const context=await browser.newContext({viewport:{width:1280,height:760},reducedMotion:'reduce'});
-  let rankEnabled=false,rankGets=0,queued=false;
+  let rankEnabled=false,rankGets=0,queued=false,profile={rating:1220,matches:6,wins:4};
   const calls=[],headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'};
   await context.addInitScript(()=>localStorage.setItem('redline159.auth',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600})));
   await context.route('**/*',r=>{
@@ -28,7 +28,7 @@ const server=http.createServer((req,res)=>{
    const endpoint=url.pathname.split('/').at(-1),data=r.request().postDataJSON();
    if(endpoint==='user')return r.fulfill({json:{id:'fixture',email_confirmed_at:'2026-01-01'},headers});
    if(endpoint==='redline_account_status_v128')return r.fulfill({json:{linked:false},headers});
-   if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile:{rating:1220,matches:6,wins:4},fleet_enabled:false,queue:queued?{model:'kestrel'}:null,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
+   if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile,fleet_enabled:false,queue:queued?{model:'kestrel'}:null,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
    if(endpoint==='redline_rank170_cancel'){queued=false;return r.fulfill({json:{},headers});}
    if(endpoint==='redline_public_rooms_v137'){rankGets++;return r.fulfill({json:[{code:'A1B2C3D4E5',host:'Fixture Pilot',course:'iron',pilots:2,max_players:6}],headers});}
    if(/redline_(?:rank170_queue|create_room_v150|join_room_v150)$/.test(endpoint)){
@@ -61,6 +61,27 @@ const server=http.createServer((req,res)=>{
    if(tab==='Ranked'){
     await p.getByText('Ranked is awaiting release verification.').waitFor();
     assert(await main.getByRole('button',{name:'Find match',exact:false}).isDisabled());
+    const opponent=main.locator('.r285-opponent'),rank=main.locator('.r285-current-rank');
+    const [op,right]=await Promise.all([opponent.boundingBox(),rank.boundingBox()]);
+    assert(op&&right&&op.width>=240&&right.width>=260&&Math.abs(op.x+op.width/2-640)<3&&right.x>op.x+op.width&&Math.abs(op.y+op.height/2-right.y-right.height/2)<3,'opponent must be centered and rank aligned on the right');
+    await rank.getByRole('heading',{name:'Silver',exact:false}).waitFor();
+    await rank.getByText('180 RP to next rank').waitFor();
+    const prog=async(label,value,max)=>assert.deepEqual(await rank.getByRole('progressbar',{name:label}).evaluate(x=>[x.value,x.max]),[value,max]);
+    await prog('Progress to GOLD',70,250);
+    profile={rating:1220,matches:4,wins:3};
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
+    await rank.getByText('1 race left to place').waitFor();
+    await prog('Placement progress',4,5);
+    profile={rating:2500,matches:50,wins:42};
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
+    await rank.getByText('Top rank reached').waitFor();
+    await prog('Highest rank',1,1);
+    profile=null;
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
+    await rank.getByText('No verified rating available yet.').waitFor();
+    assert.equal(await rank.getByRole('progressbar').count(),0);
+    profile={rating:1220,matches:6,wins:4};
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
     await main.getByText('Ranked details',{exact:true}).click();
     await main.getByText('1,220 RP · 6 matches · 4 wins').waitFor();
     rankEnabled=true;
