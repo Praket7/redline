@@ -24,13 +24,14 @@ const server=http.createServer((req,res)=>{
   const ctx=await browser.newContext({viewport:{width:1024,height:640},reducedMotion:'reduce'});
   await ctx.addInitScript(()=>{
    if(!location.pathname.includes('game'))return;
-   const seen=window.__handoffTest={frames:[],coverLeaks:[],recoveryFrames:0,covers:0};
+   const seen=window.__handoffTest={frames:[],coverLeaks:[],recoveryFrames:0,coverGaps:[],covers:0};
    const shown=id=>document.getElementById(id)?.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
    let injected=false;
    function frame(){
     const covered=shown('rlBootCurtain')||shown('r277-race-start');
     const handoff=document.body?.matches('[data-r280-flight-handoff],[data-r277-race-starting]');
     if(handoff&&!injected&&window.reportRedlineError){injected=true;window.reportRedlineError(Error('Network error: optional service fixture'));}
+    if(handoff&&!covered&&seen.coverGaps.length<10)seen.coverGaps.push({at:Math.round(performance.now()),screen:document.body?.dataset.redlineScreen,start:document.body?.hasAttribute('data-r277-race-starting')});
     if(covered&&handoff){
      seen.covers++;
      for(const key of ['maphud','rlReticle','laserAimIndicator'])if(shown(key)&&seen.coverLeaks.length<25)seen.coverLeaks.push(key);
@@ -84,6 +85,7 @@ const server=http.createServer((req,res)=>{
   for(let i=1;i<digits.length;i++)assert(digits[i].at-digits[i-1].at>=850,'countdown raced and skipped readable time');
   assert(first.trace.frames.some(f=>f.val==='GO'));
   assert.deepEqual(first.trace.coverLeaks,[]);
+  assert.deepEqual(first.trace.coverGaps,[],'No frame may lose both loading covers while handoff is pending');
   assert.equal(first.trace.recoveryFrames,0);
   await page.locator('canvas').filter({visible:true}).first().dblclick({position:{x:400,y:260}});
   await page.waitForFunction(()=>window.REDLINE_MOUSE_LOCK_STATUS?.().locked,null,{timeout:6000});

@@ -10,7 +10,8 @@ module.exports=function upgrade281Handoff(out){
  // UI skins set the reticle itself to visibility:visible. A hidden ancestor
  // alone therefore doesn't guarantee the startup facade covers the race.
  html=once(html,'</head>',`<style id="r281-race-handoff">
-html body:is([data-r277-race-starting],[data-r280-flight-handoff]) :is(#maphud#maphud,#rlReticle#rlReticle,#rlPersistent#rlPersistent,#navPointer#navPointer,#laserAimIndicator#laserAimIndicator,#r203-threat#r203-threat,#rlRecoveryNotice#rlRecoveryNotice) {display:none!important}
+html body[data-r280-flight-handoff]:not(:has(#rlFatalRecovery)) #rlBootCurtain {display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+html body:is([data-r277-race-starting],[data-r280-flight-handoff]) :is(#maphud#maphud,#rlReticle#rlReticle,#rlPersistent#rlPersistent,#navPointer#navPointer,#laserAimIndicator#laserAimIndicator,#r188-threat#r188-threat,#rlRecoveryNotice#rlRecoveryNotice) {display:none!important}
 html body:not(.rl-play) :is(#maphud#maphud,#rlReticle#rlReticle,#laserAimIndicator#laserAimIndicator){display:none!important}
 #r277-race-start:not([hidden]){z-index:2147482999!important;background:radial-gradient(ellipse at 50% 42%,#172531,#080d15 65%)}
 </style></head>`);
