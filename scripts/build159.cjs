@@ -191,6 +191,8 @@ require('./upgrade280-transitions.cjs')(out);
 require('./upgrade280-menus.cjs')(out);
 require('./upgrade280-hud.cjs')(out);
 require('./upgrade280-payload.cjs')(out);
+require('./upgrade281-handoff.cjs')(out);
+require('./upgrade281-hud.cjs')(out);
 require('./upgrade281-glass.cjs')(out);
 const release281='v281-glass-flight';
 {

@@ -25,6 +25,7 @@ module.exports=out=>{
  edit("['CAREER XP',REDLINE_S4.skillXP()],","");
  e=e.replaceAll('/// &nbsp; ','').replaceAll('/// REDLINE','REDLINE');
  for(const [from,to] of [
+ ['<span class="rl5-unranked-mark">///</span>','<span class="rl5-unranked-mark">—</span>'],
  ['REDLINE / PROFILE','Pilot profile'],['REDLINE / LIVE SPECTATOR','Live spectator'],
  ['REDLINE / REPLAY','Race replay'],['REDLINE / ONE SHARED WORLD','Online race'],
  ['REDLINE / ${k}','${k}'],['CASUAL / UP TO SIX PILOTS','Casual rooms for up to six pilots'],
@@ -71,7 +72,10 @@ module.exports=out=>{
  ['Strafe left / right','Strafe left or right'],['W / S','W and S'],['A / D','A and D'],['E / Q','E and Q'],
  ['Optional climb / descend','Climb or descend'],['DOUBLE-CLICK / F','Double-click or F'],
  ['Release pointer / close panel','Release pointer or close panel'],['Level nose / center reticle','Level nose and center reticle'],
- ['X / TAB','X or Tab'],['FLIGHT SYSTEMS / RACE PAUSED','Flight settings']
+ ['X / TAB','X or Tab'],['FLIGHT SYSTEMS / RACE PAUSED','Flight settings'],
+ ['Toggle chase / FPV','Switch between chase and FPV'],['Easy / Sport','Cycle flight handling'],
+ ['Cycle HUD: Cinematic / Race / Tactical','Cycle cinematic, race, and tactical HUDs'],
+ [".filter(Boolean).map(label).join(' / ')",".filter(Boolean).map(label).join(' or ')"]
  ])h=h.replaceAll(from,to);
  const css=fs.readFileSync(path.join(__dirname,'ui281-glass.css'),'utf8');
  const link='<link rel="stylesheet" href="./ui281-glass.css?v='+hash(css).slice(0,12)+'">';
