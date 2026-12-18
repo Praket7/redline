@@ -25,9 +25,9 @@ function rankPanel(){
    <p id="rank170Status" class="r283-queue-status" role="status">${safeText(signed?rank170State:'Sign in to compete.')}</p>
   </section>
   <aside class="r283-card r283-matchup" aria-label="Starting grid">
-   <div><img src="assets/hangar226/${model}.webp" alt=""><b>You</b><span>${safeText(airframes[model]||'Kestrel X4')}</span></div>
+   <div><img src="assets/fleet165/${model}.webp" alt=""><b>You</b><span>${safeText(airframes[model]||'Kestrel X4')}</span></div>
    <strong aria-hidden="true">VS</strong>
-   <div><span class="r283-open-slot" aria-hidden="true">?</span><b>Opponent</b><span>${busy?'Searching':queued?'Queue saved':'Matched in queue'}</span></div>
+   <div><span class="r283-open-slot" aria-hidden="true">?</span><b>Opponent</b><span>${busy?'Searching':queued?'Queue saved':'Not matched yet'}</span></div>
   </aside>
   <div class="r283-lower r283-ranked-lower">
    <details class="r283-card r283-online-details" data-r283-disclosure="ranked">
@@ -99,7 +99,8 @@ function paintRank170(){
   if(selector){
    const target=updated?.querySelector(selector);
    if(target&&!target.disabled)target.focus({preventScroll:true});
-   else updated?.querySelector('[data-op=net-rank-cancel170]')?.focus({preventScroll:true});
+   else (updated?.querySelector('[data-op=net-rank-cancel170]:not([disabled]),.r283-rank-action .r283-primary:not([disabled])')
+         ||document.querySelector('.r283-shell [data-op=ranked224]'))?.focus({preventScroll:true});
   }
  }
  document.dispatchEvent(new Event('redline-rank-profile224'));

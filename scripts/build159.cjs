@@ -194,6 +194,8 @@ require('./upgrade280-payload.cjs')(out);
 require('./upgrade281-handoff.cjs')(out);
 require('./upgrade281-hud.cjs')(out);
 require('./upgrade281-glass.cjs')(out);
+require('./upgrade283-solo.cjs')(out);
+require('./upgrade283-online.cjs')(out);
 require('./upgrade283-deck.cjs')(out);
 const release281='v283-flight-deck';
 {
