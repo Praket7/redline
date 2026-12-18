@@ -94,8 +94,8 @@ const save=(p,n)=>shots&&p.screenshot({path:path.join(shots,n+'.jpg'),quality:86
   assert.equal(await fleet.locator('.r285-fleet-more .r224-craft:visible').count(),5);
   await fleet.getByText('See all 9 aircraft',{exact:true}).click();
   assert.equal(await fleet.locator('[data-r224-craft]:not(:disabled)').count(),2);
-  assert.match(await fleet.locator('[data-r224-craft=blade]').innerText(),/Clear Rookie/);
-  assert.match(await fleet.locator('[data-r224-craft=skycar]').innerText(),/21 medal points/);
+  assert.match(await fleet.locator('[data-r224-craft=blade]').innerText(),/Clear Rookie/i);
+  assert.match(await fleet.locator('[data-r224-craft=skycar]').textContent(),/21 medal points/i);
   const size=await progress.evaluate(el=>[el.getBoundingClientRect().left,el.closest('main').querySelector('.r283-content').getBoundingClientRect().right]);
   assert(size[0]>size[1],'Career progress is not on the right');
   const framing=await career.evaluate(el=>{

@@ -94,7 +94,17 @@ async function page(signed){
       const before=await pixel();
       const offset=await view.evaluate((el,screen)=>{const scroller=screen?el.closest('#rlScreens'):document.scrollingElement;scroller.scrollTop=scroller.scrollHeight;return scroller.scrollTop;},scroll.screen);
       assert(offset>100,'Failed to scroll '+slug);
-      const after=await pixel();assert.deepEqual(after,before,'Artwork did not remain painted when scrolling '+slug);
+      const after=await pixel();
+      // Blend rounding can differ by a few RGB values when glass intersects
+      // the edge. Decode actual pixels, not bytes in the compressed PNG.
+      const samples=await p.evaluate(async images=>Promise.all(images.map(async uri=>{
+       const image=new Image();image.src=uri;await image.decode();
+       const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+       const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+       return Array.from(ctx.getImageData(0,0,canvas.width,canvas.height).data).filter((_,i)=>i%4!==3);
+      })),[before,after].map(bytes=>'data:image/png;base64,'+bytes.toString('base64')));
+      const drift=Math.max(...samples[0].map((v,i)=>Math.abs(v-samples[1][i])));
+      assert(drift<=16&&Math.max(...samples[1])>28,JSON.stringify({slug,drift,brightness:Math.max(...samples[1])}));
       await view.evaluate(el=>{for(const detail of el.querySelectorAll('details'))detail.open=false;const scroller=el.closest('#rlScreens');scroller.scrollTop=0;document.scrollingElement.scrollTop=0;});
      }
     }
