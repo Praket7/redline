@@ -1,0 +1,90 @@
+/* Flight instrument layer. Important declarations beat legacy cockpit/profile
+   rules; no button surface styling, compositor blur, or full-screen effects. */
+@layer r281-flight-instruments {
+ body.rl-play{--r281-edge:clamp(11px,1.6vw,24px);--r281-hud:#101923ce;--r281-edge-color:#b9def037;--r281-ice:#c0f3ff;--r281-text:#f3faff}
+ body.rl-play:not(.r267-mobile) #v111TimingStack{left:var(--r281-edge)!important;top:var(--r281-edge)!important;max-width:min(31vw,190px)!important;width:max-content!important;gap:6px!important}
+ body.rl-play:not(.r267-mobile) #rlGameTop>div{display:flex!important;align-items:baseline!important;flex-wrap:nowrap!important;gap:5px!important}
+ body.rl-play:not(.r267-mobile) #v111TimingStack :is(#rlLap,#rlLapTotal,#rlRaceTime){color:var(--r281-text)!important;text-shadow:0 1px 5px #02080b!important;letter-spacing:0!important;font-variant-numeric:tabular-nums!important}
+ body.rl-play:not(.r267-mobile) #rlLap{font-size:clamp(17px,2vw,30px)!important}
+ body.rl-play:not(.r267-mobile) #rlLapTotal{font-size:clamp(9px,1vw,13px)!important;color:#d2e8f2!important}
+ body.rl-play:not(.r267-mobile) #rlRaceTime{margin-inline-start:3px!important;font-size:clamp(12px,1.5vw,20px)!important}
+ body.rl-play:not(.r267-mobile) #rlSprintTelemetry{width:auto!important;gap:3px 6px!important;padding:3px 0!important;border:0!important;color:var(--r281-text)!important;background:none!important;text-shadow:0 1px 4px #000!important}
+ body.rl-play #rlSprintDelta{color:#c2e9f4!important}
+ body.rl-play:not(.r267-mobile) #rlPositions{width:clamp(114px,16vw,186px)!important;max-width:100%!important;max-height:none!important;overflow:hidden!important;background:var(--r281-hud)!important;border:1px solid var(--r281-edge-color)!important;border-radius:13px!important;box-shadow:0 8px 18px #0410192b!important}
+ body.rl-play #rlPositions :is(.rl-stand-header,.rl-stand-footer){padding:5px 7px!important;background:none!important;height:auto!important;min-height:0!important;letter-spacing:.055em!important}
+ body.rl-play #rlPositions .rl-stand-header strong{font-size:13px!important;white-space:nowrap!important}
+ body.rl-play #rlPositions .rl-stand-header strong small{font-size:9px!important}
+ body.rl-play #rlPositions .rl-pos-row{grid-template-columns:15px minmax(0,1fr) max-content!important;gap:5px!important;min-height:20px!important;height:auto!important;padding:3px 7px!important;border:0!important;border-top:1px solid #d9edff13!important;background:none!important}
+ body.rl-play #rlPositions .rl-pos-row.me{color:#ecfcff!important;background:#b5ebff24!important}
+ body.rl-play #rlPositions :is(.rl-pos-rank,.rl-pos-name,.rl-pos-gap){font-size:10px!important;letter-spacing:0!important;}
+ body.rl-play #rlPositions .rl-pos-row.me .rl-pos-rank{color:#c5f5ff!important}
+ body.rl-play:not(.r267-mobile) #maphud{top:var(--r281-edge)!important;right:var(--r281-edge)!important;width:clamp(68px,11vw,144px)!important;min-width:0!important;max-width:none!important;padding:0!important}
+ body.rl-play:not(.r267-mobile) #maphud #radar{width:100%!important;height:auto!important}
+ body.rl-play:not(.r267-mobile) #rlGameButtons{top:var(--r281-edge)!important;gap:5px!important;max-width:min(46vw,465px)!important}
+ body.rl-play #rlGameButtons button{padding-inline:10px!important;min-height:30px!important;letter-spacing:.015em!important;text-decoration:none!important;font-size:11px!important}
+ body.rl-play #rlCameraMode{color:var(--r281-ice)!important}
+ body.rl-play #rlMouseUnlock.visible{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;color:#f3faff!important}
+ body.rl-play #rlTargetLock{top:calc(50% + 30px)!important;width:clamp(95px,12vw,138px)!important;font-size:9px!important;letter-spacing:.04em!important}
+ body.rl-play #rlTargetLock .lock-name{gap:5px!important}
+ body.rl-play #rlTargetLock .lock-name :is(span,strong){color:#f3faff!important;font-size:9px!important}
+ body.rl-play #rlTargetLock .lock-progress{height:2px!important;margin-top:3px!important}
+ body.rl-play #rlTargetLock .lock-progress i{background:#9ae4f4!important;box-shadow:none!important}
+ body.rl-play:not(.r267-mobile) #clashEvent{top:clamp(51px,8.5vh,72px)!important;font-size:clamp(11px,1.2vw,15px)!important;max-width:min(43vw,430px)!important;color:#f1f9ff!important;letter-spacing:.045em!important}
+ body.rl-play #rlTutorial{font-size:11px!important;line-height:1.35!important;max-width:48vw!important}
+ body.rl-play #rlReticle::before{border-color:#d5f6ff!important;box-shadow:0 0 0 1px #15262c!important}
+ body.rl-play #rlReticle::after{box-shadow:0 0 0 1px #15262c!important}
+ body.rl-play #rlReticle.lock::before{border-color:#7dffdf!important;box-shadow:0 0 0 1px #15262c,0 0 8px #7dffdf9c!important}
+ body.rl-play #r281-threat-cue:not([hidden]){display:block;position:absolute;left:50%;top:50%;width:8px;height:4px;border-radius:6px;background:#ffd382;box-shadow:0 0 0 1px #1e220d,0 0 7px #ffca68;transform:translate(-50%,-50%);pointer-events:none}
+ body.rl-play #r281-threat-cue[data-side="ahead"]{margin-top:-23px}
+ body.rl-play #r281-threat-cue[data-side="behind"]{margin-top:23px}
+ body.rl-play #r281-threat-cue[data-side="left"]{margin-left:-23px;rotate:90deg}
+ body.rl-play #r281-threat-cue[data-side="right"]{margin-left:23px;rotate:90deg}
+ body.rl-play #r281-threat-cue[data-committed]{background:#ff846f;box-shadow:0 0 0 1px #2d1710,0 0 7px #ff846f}
+ body.rl-play :is(#r281-end-flight,#r281-threat-cue)[hidden]{display:none!important}
+ body.rl-play #r281-end-flight:not([hidden]){position:fixed;z-index:98;bottom:calc(46px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);min-height:34px;padding:0 14px}
+ body.r267-mobile.rl-play #rlPersistent > #r281-end-flight:not([hidden]){display:block!important;min-height:44px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ body.rl-play:not(.r267-mobile) #rlSpeedBox{width:clamp(91px,15vw,178px)!important;height:auto!important;max-width:none!important;filter:none!important}
+ body.rl-play:not(.rl-cockpit,.r267-mobile) #rlSpeedBox{left:var(--r281-edge)!important;right:auto!important;bottom:var(--r281-edge)!important;transform:none!important}
+ body.rl-play:not(.r267-mobile) #rlGaugeFrame{width:100%!important;height:auto!important;aspect-ratio:1}
+ body.rl-play #rlSpeedDial{width:100%!important;height:100%!important}
+ body.rl-play #rlSpeedDial :is(.rl-gauge-bezel,.rl-gauge-dial-bg){stroke:#c8ebff59!important}
+ body.rl-play #rlSpeedDial circle[stroke-dashoffset]{stroke:#ffcf90!important}
+ body.rl-play #rlSpeedDial .rl-gauge-labels text{fill:#edf7fb!important}
+ body.rl-play #rlSpeedDial .rl-boost-progress{filter:none!important}
+ body.rl-play #rlSpeedDial .rl-gauge-progress{stroke:#9ae4f4!important}
+ body.rl-play #rlSpeedDial .rl-gauge-progress.glow{opacity:0!important}
+ body.rl-play #rlSpeedValue{font-size:clamp(19px,3vw,40px)!important;text-shadow:0 2px 5px #06141f!important}
+ body.rl-play #rlSpeedBox .rl-gauge-units{font-size:clamp(6px,.6vw,8px)!important;letter-spacing:.05em!important}
+ body.rl-play #rlSpeedBox :is(.rl-gauge-caption,.rl-gauge-mode){display:none!important}
+ body.rl-play #rlSpeedBox :is(#rlSpeedFooter,#rlBoostLinear){width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-inline:2px!important}
+ body.rl-play #rlSpeedFooter{font-size:clamp(7px,.8vw,10px)!important;letter-spacing:0!important}
+ body.rl-play #rlSpeedFooter b{font-size:clamp(9px,.95vw,13px)!important}
+ body.rl-play #rlBoostLinear .rl-linear-label{font-size:clamp(7px,.8vw,10px)!important;letter-spacing:.03em!important}
+ body.rl-play #rlBoostLinear .rl-linear-rail{height:4px!important;border-radius:999px!important}
+ body.rl-play #rlFlowFill,body.rl-play #rlBoostLinearFill{background:linear-gradient(90deg,#71c5dc,#c1f5ff)!important}
+ body.rl-play:not(.r267-mobile) #rlFlowModule{width:clamp(120px,19vw,224px)!important;max-width:32vw!important;padding:8px!important;border:1px solid var(--r281-edge-color)!important;border-radius:13px!important;background:var(--r281-hud)!important;box-shadow:none!important;transform:none!important}
+ body.rl-play:not(.rl-cockpit,.r267-mobile) #rlFlowModule{right:var(--r281-edge)!important;bottom:var(--r281-edge)!important}
+ body.rl-play #rlFlowModule :is(.rl-flow-quantity,.rl-flow-name){color:var(--r281-text)!important;font-size:clamp(10px,1.2vw,16px)!important;letter-spacing:.04em!important}
+ body.rl-play #rlFlowModule .rl-flow-quantity small{margin-left:1px!important;color:#bfe8f2!important}
+ body.rl-play #rlFlowModule .rl-flow-rail{height:4px!important;border-radius:999px!important}
+ body.rl-play #rlFlowModule .rl-flow-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ body.rl-play #rlFlowModule .rl-flow-action{grid-template-columns:minmax(20px,auto) minmax(0,1fr)!important;min-height:24px!important;gap:2px!important;padding:3px!important}
+ body.rl-play #rlFlowModule .rl-flow-action :is(.label,.key,.cost){font-size:8px!important;color:#e0f5fc!important;letter-spacing:0!important;min-width:0!important}
+ body.rl-play #rlFlowModule .rl-flow-ammo{font-size:9px!important;letter-spacing:.05em!important;line-height:1.1!important}
+ @media(max-width:740px){
+  body.rl-play #rlGameButtons button{font-size:9px!important;padding-inline:7px!important;min-height:25px!important}
+  body.rl-play:not(.r267-mobile) #rlGameButtons{left:calc(var(--r281-edge) + min(31vw,147px) + 6px)!important;right:calc(var(--r281-edge) + 74px)!important;width:auto!important;gap:3px!important;max-width:none!important;transform:none!important}
+  body.rl-play:not(.r267-mobile) #clashEvent{top:76px!important}
+  body.rl-play #rlFlowModule .rl-flow-action .cost{display:none!important}
+ }
+ @media(max-height:419px){
+  body.rl-play #rlPositions .rl-stand-footer{display:none!important}
+  body.rl-play #rlPositions .rl-pos-row{min-height:18px!important;padding-block:2px!important}
+  body.rl-play #rlBoostLinear{display:none!important}
+ }
+ @media(max-width:510px){
+  body.rl-play #rlFlowModule .rl-flow-actions{grid-template-columns:1fr!important}
+  body.rl-play #rlFlowModule .rl-flow-action{min-height:16px!important}
+  body.rl-play #rlSpeedFooter{padding-top:0!important}
+ }
+}
