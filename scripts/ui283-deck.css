@@ -74,6 +74,16 @@
   background:linear-gradient(90deg,#110a07e5 0%,#110a07a6 30%,#110a072c 59%,transparent 100%),
    linear-gradient(180deg,#1a130a18 0%,transparent 53%,#140d082e 83%,#140e0ba6 min(100dvh,1300px));
  }
+ /* Only redesigned screens pin the picture to the viewport. The browser
+    keeps one image visible when content scrolls past the initial fold. */
+ .r283-view:is(.r283-play,.r283-rank-board,.r283-ranked,.r283-career)::before,
+ .r283-view:is(.r283-play,.r283-rank-board,.r283-ranked,.r283-career)::after{
+  position:fixed;inset:0;width:100%;height:100%;
+ }
+ .r283-view:is(.r283-play,.r283-ranked)::after{
+  background:linear-gradient(90deg,#140c08bd,#140c086b 55%,#140c084d),
+   linear-gradient(180deg,#17110b1a 0%,#120e0b00 56%,#140d0b67 100%);
+ }
  .r283-view[data-r283-art=grand]{--r283-art:url("./assets/ui283/grand.webp")}
  .r283-view[data-r283-art=iron]{--r283-art:url("./assets/ui283/iron.webp")}
  .r283-view[data-r283-art=raven]{--r283-art:url("./assets/ui283/raven.webp")}

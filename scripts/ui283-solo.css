@@ -64,59 +64,131 @@
   @media(max-height:490px) and (orientation:landscape){ .r283-play #v111CourseOverview { margin-top:8px!important; } .r283-play .r283-play-modes { margin:8px 0 5px; } .r283-career .r283-content .r283-kicker { margin:6px 0 9px; } }
 }
 
+/* Career's visual layout follows the approved canyon-dam reference.
+   Background, cards, progress and selection are separate real UI layers. */
 @layer r283-solo {
- body.rl-menu #rlScreens#rlScreens>main.r283-career{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(330px,470px);
-  gap:clamp(20px,5vw,76px);align-items:start;
-  padding-top:calc(var(--r280-top) + clamp(18px,4.2vh,48px))!important;
+ html body.rl-menu #rlScreens#rlScreens>main.r283-career{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(330px,35.3vw);
+  column-gap:clamp(24px,5vw,92px);align-items:start;
+  padding:calc(var(--r280-top) + clamp(13px,2.4vh,29px)) clamp(12px,.85vw,27px) 22px clamp(22px,2.45vw,66px)!important;
  }
- #rlScreens .r283-career .r284-career-event{padding:clamp(14px,2vw,25px);margin-top:14px}
- #rlScreens .r283-career .r284-career-event .r283-kicker{margin:0 0 9px}
- #rlScreens .r283-career .r284-career-event h2{font-size:clamp(1.65rem,3.4vw,3rem)!important}
- #rlScreens .r283-career .r284-career-event .r283-primary{margin-top:14px}
- #rlScreens .r283-career .r283-career-tools{margin-top:12px!important}
- #rlScreens .r283-career .r280-career-progress{position:relative;min-width:0;z-index:1}
- #rlScreens .r283-career .r280-career-progress>.r283-career-panel{margin:0;padding:clamp(11px,1.35vw,19px)}
+ #rlScreens#rlScreens:has(>main.r283-career)>.r283-shell{
+  background:linear-gradient(180deg,#2a2320c9,#2d222b4d)!important;border-bottom:0!important;
+ }
+ #rlScreens#rlScreens>main.r283-career::before{
+  background:#4b3528 url('./assets/ui285/career-dam.webp') 50% 50% / cover no-repeat!important;
+ }
+ #rlScreens#rlScreens>main.r283-career::after{
+  background:linear-gradient(90deg,#130b0877 0%,#2d1a0e26 38%,transparent 63%,#1a110c38 100%);
+ }
+ #rlScreens .r283-career>.r283-content{width:min(100%,35rem);max-width:min(100%,35rem);margin-top:clamp(20px,3.4vh,44px)}
+ #rlScreens .r283-career .r283-content h1.r283-title{
+  font-family:Arial,system-ui,sans-serif!important;
+  font-size:clamp(54px,6.5vw,137px)!important;letter-spacing:-.052em!important;font-weight:950!important;
+  color:#ffebcd!important;margin-block:0 .13em!important;text-shadow:0 3px 18px #1d0c081f!important;
+ }
+ .r285-career-division{
+  display:flex;align-items:center;gap:13px;width:min(100%,32rem);margin:0 0 clamp(14px,2.9vh,34px);
+  font:750 italic clamp(.82rem,1.42vw,1.45rem)/1 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffe8c6;text-shadow:0 2px 8px #160a04;
+ }
+ .r285-career-division::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#dfb688,#dfb68826)}
+ #rlScreens .r283-career .r284-career-event{
+  width:min(100%,32rem);padding:clamp(13px,1.4vw,24px)!important;margin:0!important;
+  border:1px solid #fbd9b264!important;border-radius:16px!important;
+  background:linear-gradient(155deg,#3b2e25d1,#211811dc)!important;backdrop-filter:blur(6px);
+ }
+ #rlScreens .r283-career .r284-career-event .r283-kicker{margin:0 0 6px!important;font-style:italic!important;font-size:clamp(.71rem,1.15vw,1.15rem)!important}
+ #rlScreens .r283-career .r284-career-event h2{
+  font:920 italic clamp(1.6rem,3vw,3.1rem)/.98 Arial,system-ui,sans-serif!important;
+  letter-spacing:-.04em!important;text-transform:uppercase!important;color:#ffe7be!important;
+ }
+ #rlScreens .r283-career .r284-career-event p.r283-meta{font-size:.8rem}
+ .r285-event-actions{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:clamp(8px,1.1vw,18px);margin-top:clamp(10px,2vh,23px)}
+ #rlScreens .r283-career .r284-career-event .r283-primary{
+  width:100%;margin:0!important;border-radius:13px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:.55em;
+  min-height:clamp(45px,6.3vh,66px)!important;font:850 italic clamp(.91rem,1.6vw,1.6rem)/1 system-ui!important;color:#ffeacb!important;
+  text-transform:uppercase!important;
+ }
+ .r285-target{display:flex;align-items:center;gap:clamp(5px,.8vw,12px);border-left:1px solid #e2bb93a6;padding-left:clamp(5px,.8vw,12px);color:#f4cc9d;font:750 italic clamp(.67rem,1.12vw,1.05rem)/1.15 system-ui;text-transform:uppercase}
+ .r285-target svg{display:block;color:#f1b682;padding:5px;border-radius:50%;border:1px solid #e4a66a;width:clamp(25px,2.6vw,43px);height:auto;flex:none}
+ .r285-target span,.r285-target strong{display:block}
+ #rlScreens .r283-career .r284-career-event .r283-bronze{margin-top:7px!important;text-align:right}
+ #rlScreens .r283-career .r283-career-tools{width:min(100%,32rem);margin-top:9px!important}
+ #rlScreens .r283-career .r280-career-progress{
+  position:relative;min-width:0;z-index:1;margin:0!important;
+  background:linear-gradient(152deg,#3a312bdc,#221a15ea 48%,#211914e9)!important;
+  border:1px solid #f9dabe73!important;border-radius:19px!important;backdrop-filter:blur(7px);
+ }
+ #rlScreens .r283-career .r280-career-progress>.r283-career-panel{margin:0;padding:clamp(12px,1.27vw,24px)}
  .r284-license{
-  display:flex;align-items:center;gap:13px;padding:9px 11px;
-  border:1px solid #e3a38d65;border-radius:12px;color:#fff2dd;
-  background:linear-gradient(110deg,#6c2c28,#4d211e 70%,#37201c);
+  display:grid;grid-template-columns:clamp(47px,5.2vw,95px) minmax(0,1fr);min-height:clamp(62px,10.6vh,108px);align-items:stretch;
+  border-radius:9px;overflow:hidden;color:#ffe2b7;
+  background:linear-gradient(115deg,#752b26,#5a201e 73%,#3c1816);border:1px solid #ebaf888a;
+  box-shadow:inset 0 1px #facea94d,0 3px 16px #1b0e0787;
  }
- .r284-license-mark{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:8px;background:#f2cfad;color:#5e2722}
- #rlScreens .r284-license h2{margin:0 0 3px!important;font:750 .68rem/1.2 system-ui!important;letter-spacing:.14em;text-transform:uppercase;color:#ffdfc7}
- .r284-license strong{display:block;font:900 italic clamp(1.13rem,2.05vw,1.84rem)/1.1 system-ui;letter-spacing:-.045em}
- .r284-meter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:11px 0 4px;color:#eddbca;font-size:.75rem}
+ .r284-license-mark{
+  display:grid;place-items:center;color:#64241e;background:linear-gradient(145deg,#f7d7ac,#e0a974);
+  clip-path:polygon(0 0,100% 0,72% 100%,0 100%);padding-right:12%;
+ }
+ .r284-license-mark svg{width:min(70%,47px);height:auto}
+ .r284-license>div{display:grid;align-content:center;gap:2px;padding:8px 6px 8px 3px}
+ #rlScreens .r284-license h2{margin:0!important;font:730 italic clamp(.66rem,1.02vw,1.08rem)/1.1 system-ui!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#ffe5c3!important}
+ .r284-license strong{display:block;font:930 italic clamp(1.18rem,2.48vw,2.75rem)/1 Arial,system-ui;letter-spacing:-.035em;text-transform:uppercase}
+ .r284-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px;margin:clamp(13px,2.05vh,24px) 0 9px;color:#ffebd0;font:650 italic clamp(.67rem,.98vw,.97rem)/1.15 system-ui}
  .r284-meter label{grid-column:2;grid-row:1}
- .r284-meter progress{grid-column:1;grid-row:1;width:100%;height:7px;appearance:none;border:0;background:#ead0b639;border-radius:999px;overflow:hidden}
- .r284-meter progress::-webkit-progress-bar{background:#ead0b639;border-radius:999px}
- .r284-meter progress::-webkit-progress-value{background:#e5a884;border-radius:999px}
+ .r284-meter progress{grid-column:1;grid-row:1;width:100%;height:13px;appearance:none;border:1px solid #edd0a9;background:#26190f;border-radius:999px;overflow:hidden}
+ .r284-meter progress::-webkit-progress-bar{background:#26190f;border-radius:999px}
+ .r284-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#b96750,#efb383);border-radius:999px}
  .r284-meter progress::-moz-progress-bar{background:#e5a884;border-radius:999px}
- #rlScreens .r283-career .r283-chapters{width:100%;max-width:none}
- #rlScreens .r283-career .r283-chapters button{font-size:clamp(.58rem,1vw,.71rem)!important}
- #rlScreens .r283-career .r283-chapters .locked button{color:#d8c3b4!important}
- #rlScreens .r283-career .r283-progress-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 0;text-align:center}
+ #rlScreens .r283-career .r283-chapters{width:100%;max-width:none;margin-top:12px}
+ #rlScreens .r283-career .r283-chapters li:not(:last-child)::after{top:14px;background:#e8c3a2a3}
+ #rlScreens .r283-career .r283-chapters button{font:710 italic clamp(.55rem,.86vw,.87rem)/1.1 system-ui!important;color:#ffe7c6!important;text-transform:uppercase!important}
+ #rlScreens .r283-career .r283-chapters i{width:18px;height:18px;border-color:#ffe0b3;background:#291813}
+ #rlScreens .r283-career .r283-chapters .current i{background:#a83631;border:3px solid #ffe1b6;box-shadow:0 0 0 2px #331b14}
+ #rlScreens .r283-career .r283-chapters .complete i{background:#efc79d}
+ #rlScreens .r283-career .r283-progress-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0;text-align:center}
  #rlScreens .r283-career .r283-progress-stats small{font-size:.66rem;color:#dfc7b5}
- #rlScreens .r283-career .r224-fleet{margin:12px 0 1px!important;padding-top:11px!important;border-top:1px solid #ebc9ae36!important}
- #rlScreens .r283-career .r224-fleet>header{margin-bottom:9px;align-items:baseline;gap:8px;flex-wrap:wrap}
- #rlScreens .r283-career .r224-fleet h2{margin:0 0 3px!important;color:#fff0dd!important;font:780 italic 16px/1.15 system-ui!important}
- #rlScreens .r283-career .r224-fleet p{color:#e4cbbb!important;font:500 11px/1.25 system-ui!important}
- #rlScreens .r283-career .r224-fleet>header>span{color:#fce0c8;font-size:11px;margin-top:0}
- #rlScreens .r283-career .r224-fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
- #rlScreens .r283-career .r224-craft{border:1px solid #e3c2a84d!important;border-radius:11px!important;background:#221a17!important;min-height:0!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none}
- #rlScreens .r283-career .r224-craft.selected,#rlScreens .r283-career .r224-craft:not(:disabled):hover{border-color:#f1b28f!important}
- #rlScreens .r283-career .r224-craft-art{height:clamp(40px,7vh,66px)!important;aspect-ratio:auto!important;background:radial-gradient(ellipse at 50% 46%,#644939,#2b201b 78%)!important;border-color:#e3c2a831!important}
- #rlScreens .r283-career .r224-craft-art::before,#rlScreens .r283-career .r224-craft-art::after,#rlScreens .r283-career .r224-craft-number{display:none}
- #rlScreens .r283-career .r224-craft-text{gap:3px;padding:5px 6px 6px!important;min-height:0!important}
- #rlScreens .r283-career .r224-craft-text b{font:750 11px/1.15 system-ui!important;color:#fff0de!important}
- #rlScreens .r283-career .r224-craft-text small{font:550 10px/1.2 system-ui!important;color:#f3d7c2!important}
- #rlScreens .r283-career .r224-craft.selected .r224-craft-text small{color:#ffb396!important}
- .r284-career-more>summary{width:fit-content;min-height:44px;align-content:center;cursor:pointer;color:#e7cdb7;font-weight:650}
- .r284-career-more>summary:hover{color:#fff1e0}
- .r283-career .r284-career-more .r223-bottom{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
- @media(max-width:780px){
-  body.rl-menu #rlScreens#rlScreens>main.r283-career{grid-template-columns:minmax(0,1fr);gap:14px}
+ #rlScreens .r283-career .r224-fleet{margin:clamp(7px,1.7vh,19px) 0 0!important;padding-top:clamp(9px,1.8vh,19px)!important;border-top:1px solid #edc8a187!important}
+ #rlScreens .r283-career .r224-fleet h2{margin:0 0 clamp(9px,1.7vh,19px)!important;color:#fff0d6!important;font:780 italic clamp(.95rem,1.26vw,1.29rem)/1.12 system-ui!important;text-align:center;text-transform:none!important}
+ #rlScreens .r283-career .r285-fleet-more p{color:#f2d5bb!important;margin:0 0 7px!important}
+ #rlScreens .r283-career .r224-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(6px,1.05vh,12px)!important}
+ #rlScreens .r283-career button.r224-craft{
+  display:grid!important;grid-template-rows:minmax(0,1fr) auto;
+  border:1px solid #f1d3b666!important;border-radius:12px!important;min-height:clamp(117px,17.7vh,181px)!important;
+  background:linear-gradient(180deg,#4a382a91,#211710e6)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;
  }
- @media(max-width:365px){
-  #rlScreens .r283-career .r224-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #rlScreens .r283-career button.r224-craft:disabled{opacity:1!important;filter:none!important}
+ #rlScreens .r283-career .r224-craft.selected,#rlScreens .r283-career .r224-craft:not(:disabled):hover{border-color:#f1b28f!important}
+ #rlScreens .r283-career .r224-craft-art{
+  height:clamp(62px,10.4vh,108px)!important;aspect-ratio:auto!important;
+  background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tone) 20%,#5c4331),#2b201700 75%)!important;border:0!important;
+ }
+ #rlScreens .r283-career .r224-craft-art img{height:100%;inset:0;filter:drop-shadow(0 8px 6px #000a)}
+ #rlScreens .r283-career .r224-craft.locked .r224-craft-art img{filter:saturate(.75) brightness(.88) drop-shadow(0 8px 6px #000a)}
+ #rlScreens .r283-career .r224-craft-art::before,#rlScreens .r283-career .r224-craft-art::after,#rlScreens .r283-career .r224-craft-number{display:none}
+ #rlScreens .r283-career .r224-craft-text{align-items:center;gap:4px;padding:1px 4px 8px!important;min-height:0!important;text-align:center}
+ #rlScreens .r283-career .r224-craft-text b{font:850 italic clamp(.67rem,1.28vw,1.29rem)/1.04 Arial,system-ui!important;color:#ffe4bc!important;text-transform:uppercase!important}
+ #rlScreens .r283-career .r224-craft-text small{
+  font:700 italic clamp(.61rem,.83vw,.81rem)/1 system-ui!important;color:#ffe4c6!important;text-transform:uppercase;
+  border:1px solid #e9c8a08a;border-radius:6px;padding:4px 7px;
+ }
+ #rlScreens .r283-career .r224-craft:not(:disabled) .r224-craft-text small{background:#f4c79016}
+ .r285-fleet-alternative{font:550 .61rem/1.15 system-ui;color:#dcc0a6}
+ #rlScreens .r283-career :is(.r284-career-more,.r285-fleet-more)>summary{
+  min-height:31px;width:fit-content;align-content:center;font:680 .75rem/1.15 system-ui;cursor:pointer;color:#f3d3b3;
+ }
+ #rlScreens .r283-career :is(.r284-career-more,.r285-fleet-more)>summary:hover{color:#fff4de}
+ .r283-career .r284-career-more .r223-bottom{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ @media(max-width:800px){
+  html body.rl-menu #rlScreens#rlScreens>main.r283-career{grid-template-columns:minmax(0,1fr);gap:12px;padding-inline:clamp(13px,4.5vw,35px)!important}
+  #rlScreens .r283-career>.r283-content{margin-top:10px}
+  #rlScreens .r283-career>.r280-career-progress{width:min(100%,34rem);justify-self:center}
+ }
+ @media(max-width:600px) and (orientation:portrait){
+  #rlScreens#rlScreens>main.r283-career::before{background-image:url('./assets/ui285/career-dam-portrait.webp')!important}
+ }
+ @media(max-width:360px){
+  #rlScreens .r283-career button.r224-craft{min-height:122px!important}
+  #rlScreens .r283-career .r283-chapters button{font-size:.52rem!important}
  }
 }

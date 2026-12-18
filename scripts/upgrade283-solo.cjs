@@ -22,9 +22,9 @@ module.exports=out=>{
  // The pictured rail and existing aircraft buttons use the same saved progression.
  e=once(e,"document.querySelector('.r223-career .r224-fleet')","document.querySelector('.r283-career .r224-fleet')");
  e=once(e,"if(career)career.outerHTML=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());",
-  "if(career){const next=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());const template=document.createElement('template');template.innerHTML=next;if(career.isEqualNode(template.content.firstElementChild))return;const focused=career.contains(document.activeElement)?document.activeElement.dataset.r224Craft:null;career.replaceWith(template.content);if(focused)document.querySelector('.r283-career .r224-fleet [data-r224-craft='+CSS.escape(focused)+']:not(:disabled)')?.focus({preventScroll:true});}");
+  "if(career){const next=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());const template=document.createElement('template');template.innerHTML=next;const active=document.activeElement,focused=career.contains(active)?active.dataset.r224Craft:null,disclosure=career.querySelector('.r285-fleet-more'),nextDisclosure=template.content.querySelector('.r285-fleet-more');if(nextDisclosure&&disclosure?.open)nextDisclosure.open=true;if(career.isEqualNode(template.content.firstElementChild))return;career.replaceWith(template.content);if(career.contains(active)&&active===disclosure?.querySelector('summary'))nextDisclosure?.querySelector('summary')?.focus({preventScroll:true});if(focused)document.querySelector('.r283-career .r224-fleet [data-r224-craft='+CSS.escape(focused)+']:not(:disabled)')?.focus({preventScroll:true});}");
  e=once(e,"localStorage.setItem(r224CareerKey(),id);show('career');return;",
-  "localStorage.setItem(r224CareerKey(),id);const focused=el===document.activeElement;show('career');if(focused)screens.querySelector('.r283-career [data-r224-craft='+CSS.escape(id)+']')?.focus({preventScroll:true});return;");
+  "localStorage.setItem(r224CareerKey(),id);const focused=el===document.activeElement,expanded=el.closest('.r285-fleet-more')?.open;show('career');if(expanded){const fleet=screens.querySelector('.r285-fleet-more');if(fleet)fleet.open=true;}if(focused)screens.querySelector('.r283-career [data-r224-craft='+CSS.escape(id)+']')?.focus({preventScroll:true});return;");
  const css=fs.readFileSync(path.join(__dirname,'ui283-solo.css'),'utf8'),next='assets/engine163/'+digest(e).slice(0,24)+'.js';
  const link='<link rel="stylesheet" href="./ui283-solo.css?v='+digest(css).slice(0,12)+'">';
  // Declare this narrowly scoped layer before legacy control themes.
@@ -91,12 +91,15 @@ function careerHTML(passport){
  return `<main class="r280-career r283-view r283-career" data-r283-art="${esc(course)}">
  <section class="r283-content" aria-labelledby="r283-career-title">
  <h1 id="r283-career-title" class="r283-title">Career</h1>
+ <p class="r285-career-division">${esc(rank)} Division</p>
  <div class="r283-card r284-career-event">
  <p class="r283-kicker">${allClear?'Championship complete':cupRound?'Resume round '+(cupRound+1):'Next event'}</p>
  <h2>${esc(location(course))}</h2>
  <p class="r283-meta">${esc(next[2])}</p>
- <button type="button" class="r283-primary" data-s4-event="${esc(next[0])}">${allClear?'Replay event':cupRound?'Resume event':'Start event'}</button>
- <p class="r283-meta r283-bronze">${esc(target(next))}</p>
+ <div class="r285-event-actions">
+ <button type="button" class="r283-primary" data-s4-event="${esc(next[0])}">${allClear?'Replay event':cupRound?'Resume event':'Start event'} <span aria-hidden="true">›</span></button>
+ <div class="r285-target"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zm0 1H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 2h8"/></svg><div><span>Target</span><strong>Bronze</strong></div></div></div>
+ <p class="r283-meta r283-bronze">${esc(target(next).replace(/^Bronze target: /,''))}</p>
  ${objective(next)?'<p class="r283-meta">'+objective(next)+'</p>':''}
  </div>
  <div class="r283-lower r283-career-tools">
@@ -108,7 +111,6 @@ function careerHTML(passport){
  <div><h2 id="r284-progress-heading">Career progress</h2><strong>${esc(rank)} Division</strong></div></header>
  <div class="r284-meter"><label for="r284-event-meter"><b>${cleared} of ${events.length}</b> events cleared</label><progress id="r284-event-meter" value="${cleared}" max="${events.length}"></progress></div>
  <nav aria-label="Career divisions"><ol class="r283-chapters">${rail}</ol></nav>
- <div class="r283-progress-stats"><div><small>Medal points</small><strong>${medalPoints} of ${total}</strong></div><div><small>Career XP</small><strong>${skillXP().toLocaleString('en-US')}</strong></div><div><small>Pilot XP</small><strong>${num(passport?.xp).toLocaleString('en-US')}</strong></div></div>
- <details class="r284-career-more"><summary>Rewards and online career</summary><div class="r223-bottom"><section><h2>Cosmetic rewards</h2><p>Earn medal points to unlock paint finishes.</p><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong> · '+(medalPoints>=n?'Unlocked':n+' medal points')+'</li>').join('')}</ul></section><section><h2>Online career</h2><p id="career166" aria-live="polite">Loading verified progress…</p><p>Online race XP is separate from local career progress.</p><button type="button" class="r223-online" data-op="mp">Find an online race</button></section></div>
+ <details class="r284-career-more"><summary>Rewards and online career</summary><div class="r283-progress-stats"><div><small>Medal points</small><strong>${medalPoints} of ${total}</strong></div><div><small>Career XP</small><strong>${skillXP().toLocaleString('en-US')}</strong></div><div><small>Pilot XP</small><strong>${num(passport?.xp).toLocaleString('en-US')}</strong></div></div><div class="r223-bottom"><section><h2>Cosmetic rewards</h2><p>Earn medal points to unlock paint finishes.</p><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong> · '+(medalPoints>=n?'Unlocked':n+' medal points')+'</li>').join('')}</ul></section><section><h2>Online career</h2><p id="career166" aria-live="polite">Loading verified progress…</p><p>Online race XP is separate from local career progress.</p><button type="button" class="r223-online" data-op="mp">Find an online race</button></section></div>
  </details></div></aside></main>`;
 }
