@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
  const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']}:{channel:'chrome'});
  try{
   const context=await browser.newContext({viewport:{width:1280,height:760},reducedMotion:'reduce'});
-  let rankEnabled=false,rankGets=0;
+  let rankEnabled=false,rankGets=0,queued=false;
   const calls=[],headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'};
   await context.addInitScript(()=>localStorage.setItem('redline159.auth',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600})));
   await context.route('**/*',r=>{
@@ -28,7 +28,8 @@ const server=http.createServer((req,res)=>{
    const endpoint=url.pathname.split('/').at(-1),data=r.request().postDataJSON();
    if(endpoint==='user')return r.fulfill({json:{id:'fixture',email_confirmed_at:'2026-01-01'},headers});
    if(endpoint==='redline_account_status_v128')return r.fulfill({json:{linked:false},headers});
-   if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile:{rating:1220,matches:6,wins:4},fleet_enabled:false,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
+   if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile:{rating:1220,matches:6,wins:4},fleet_enabled:false,queue:queued?{model:'kestrel'}:null,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
+   if(endpoint==='redline_rank170_cancel'){queued=false;return r.fulfill({json:{},headers});}
    if(endpoint==='redline_public_rooms_v137'){rankGets++;return r.fulfill({json:[{code:'A1B2C3D4E5',host:'Fixture Pilot',course:'iron',pilots:2,max_players:6}],headers});}
    if(/redline_(?:rank170_queue|create_room_v150|join_room_v150)$/.test(endpoint)){
     calls.push([endpoint,data]);return r.fulfill({status:400,json:{message:'Fixture stopped before server mutation'},headers});
@@ -69,6 +70,14 @@ const server=http.createServer((req,res)=>{
     await main.getByRole('button',{name:'Find match',exact:false}).click();
     await main.locator('#rank170Status').getByText('Fixture stopped before server mutation').waitFor();
     assert.equal(calls[0][0],'redline_rank170_queue');
+    queued=true;
+    await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
+    const cancel=main.getByRole('button',{name:'Cancel queue',exact:true});
+    await cancel.focus();
+    await p.keyboard.press('Enter');
+    await main.locator('#rank170Status').getByText('Queue cancelled.').waitFor();
+    const focus=await p.evaluate(()=>document.activeElement?.dataset.op);
+    assert.equal(focus,'net-ranked','cancel must restore focus to Find match');
    }else{
     await main.getByText('Public rooms',{exact:true}).click();
     await main.getByText('Fixture Pilot',{exact:true}).waitFor();

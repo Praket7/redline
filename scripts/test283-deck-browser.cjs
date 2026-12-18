@@ -63,6 +63,11 @@ async function page(signed){
     await p.waitForFunction(slug=>document.querySelector('main.r283-'+slug)?.querySelector('h1'),slug);
     assert.equal(await tab.getAttribute('aria-current'),'page');
     assert.equal(await p.evaluate(()=>!!document.activeElement.closest('.r283-shell nav')),true,'Navigation lost keyboard focus on '+title);
+   if(width===568){
+    const summary=p.locator('.r283-shell .u172-account summary');
+    const widthAtLongName=await summary.evaluate(el=>{const old=el.textContent;el.textContent='WWWWWWWWWWWWWWWWWW';const r=el.getBoundingClientRect();el.textContent=old;return [r.right,r.width];});
+    assert(widthAtLongName[0]<=width+1&&widthAtLongName[1]<=125,'long callsign clipped navigation');
+   }
     const d=await view.evaluate(async(el)=>{
       const pseudo=getComputedStyle(el,'::before'),src=pseudo.backgroundImage.match(/url\(["']?(.*?)["']?\)$/)?.[1];
       const img=new Image();if(src){img.src=src;await img.decode();}
