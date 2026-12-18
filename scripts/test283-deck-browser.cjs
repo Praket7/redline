@@ -49,7 +49,7 @@ async function page(signed){
   await p.getByRole('button',{name:'Play',exact:true}).click();
   const nav=p.getByRole('navigation',{name:'Main navigation'}),data=[];
   await nav.waitFor({timeout:45000});
-  assert.deepEqual((await nav.locator('button').allTextContents()).map(x=>x.trim()),['Play','Ranked','Casual','Career']);
+  assert.deepEqual((await nav.locator('button').allTextContents()).map(x=>x.trim()),['Play','Ranked','Casual','Career','Hangar']);
   assert.equal(await p.evaluate(()=>window.REDLINE_SESSION159.snapshot().authenticated),true);
   const specs=[['Play','play',null],['Ranked','ranked','grand'],['Casual','casual','iron'],['Career','career','raven']];
   for(const [width,height] of [[1440,810],[390,844],[568,320]]){
@@ -76,10 +76,25 @@ async function page(signed){
     });
     assert(d.source&&d.artW===1920&&d.artH===1080&&d.heading.toUpperCase().includes(title.toUpperCase())&&d.hasAction&&!d.overflow,JSON.stringify(d));
     if(art)assert.equal(d.art,art);
+    if(slug==='casual'){
+     const metrics=await view.evaluate(el=>{
+      const box=s=>el.querySelector(s).getBoundingClientRect(),mid=r=>(r.left+r.right)/2;
+      const h=box('h1'),host=box('[data-r283-room-form=host]'),join=box('[data-r283-room-form=join]'),grid=box('.r283-room-grid'),lower=box('.r283-casual-lower');
+      return {middle:[h,grid,lower].every(r=>Math.abs(mid(r)-el.clientWidth/2)<=3),paired:Math.abs(host.width-join.width)<1&&Math.abs(host.top-join.top)<1&&Math.abs(host.height-join.height)<1};
+     });
+     assert.deepEqual(metrics,{middle:true,paired:true},JSON.stringify({width,height,metrics}));
+    }
     data.push({width,height,screen:title,art:d.art});
     if(shots)await p.screenshot({path:path.join(shots,`${slug}-${width}x${height}.jpg`),quality:90,timeout:18000});
    }
   }
+  const hangar=nav.getByRole('button',{name:'Hangar',exact:true});
+  await hangar.focus();await p.keyboard.press('Enter');
+  await p.waitForFunction(()=>document.body.dataset.redlineScreen==='solo');
+  assert.equal(await hangar.getAttribute('aria-current'),'page');
+  assert.equal(await hangar.evaluate(el=>el===document.activeElement),true,'Hangar tab lost focus');
+  await nav.getByRole('button',{name:'Casual',exact:true}).click();
+  await p.locator('main.r283-casual').waitFor();
   assert.deepEqual(errors,[]);await c.close();
   console.log('V283_DECK_BROWSER_PASS',JSON.stringify(data));
  }finally{await browser?.close();await new Promise(r=>s.close(r));}

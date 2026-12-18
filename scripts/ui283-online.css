@@ -66,3 +66,28 @@
  #rlScreens .r283-room-grid{gap:5px}
  #rlScreens .r283-room-card{padding:7px}
 }
+
+/* Keep both room actions and both secondary sections on the same axis. */
+#rlScreens .r283-casual .r283-room-grid{width:100%;max-width:none;margin-inline:auto;gap:clamp(8px,1.5vw,18px)}
+#rlScreens .r283-casual .r283-room-card{
+ grid-template-rows:auto 44px 48px;align-items:stretch;padding:clamp(10px,2vw,22px);
+}
+#rlScreens .r283-casual .r283-room-card h3{margin:0;padding-bottom:3px}
+#rlScreens .r283-casual .r283-room-card [data-op=net-join]{
+ border-radius:999px;background:linear-gradient(150deg,#47352c,#251b17);border:1px solid #f0c9ad66;
+ color:#fff4e7;font:780 italic clamp(16px,2.2vw,22px)/1 system-ui;
+}
+#rlScreens .r283-casual .r283-room-card [data-op=net-join]:hover{background:#5a4134}
+#rlScreens .r283-casual .r283-casual-lower{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,700px);gap:clamp(8px,1.5vw,18px);
+}
+#rlScreens .r283-casual .r283-casual-lower>.r283-online-details{width:100%;min-width:0;text-align:center}
+#rlScreens .r283-casual .r283-casual-lower>.r283-online-details[open]>:not(summary){text-align:left}
+#rlScreens .r283-casual .r283-casual-lower .r283-ghost{grid-column:1/-1;padding:10px;text-align:center}
+#rlScreens .r283-casual .r283-online-details input,#rlScreens .r283-casual .r283-online-details select{min-width:0;width:100%}
+@media(max-width:540px){
+ #rlScreens .r283-casual .r283-casual-lower:has(>details[open]){grid-template-columns:minmax(0,1fr)}
+}
+
+#rlScreens .r283-casual #rlOnlineCode{text-align:center;letter-spacing:.12em}
+#rlScreens .r283-casual .r283-casual-lower summary{border:0!important;background:none!important;box-shadow:none!important}

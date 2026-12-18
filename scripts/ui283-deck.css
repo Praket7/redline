@@ -17,18 +17,21 @@
   display:grid!important;place-items:center;padding-inline:6px!important;
  }
  #rlScreens#rlScreens>.r283-shell>.v111-brand img{display:block;width:clamp(85px,12vw,148px);height:auto}
- #rlScreens#rlScreens>.r283-shell>nav{gap:clamp(1px,1.02vw,16px)!important}
+ #rlScreens#rlScreens>.r283-shell>nav{gap:clamp(4px,.7vw,12px)!important}
  #rlScreens#rlScreens>.r283-shell>nav button{
-  min-width:66px!important;height:44px!important;min-height:44px!important;
-  background:none!important;box-shadow:none!important;border:1px solid transparent!important;
-  border-radius:0!important;position:relative;
-  font:700 italic clamp(13px,1.15vw,17px)/1 system-ui,sans-serif!important;
+  min-width:clamp(64px,7.8vw,135px)!important;height:44px!important;min-height:44px!important;
+  color:#f4e7da!important;background:linear-gradient(155deg,#ebc9ad20,#3a2a241f)!important;
+  border:1px solid #efd2b94d!important;border-radius:13px!important;
+  box-shadow:inset 0 1px 0 #fff5dc14,0 2px 5px #0003!important;
+  font:720 italic clamp(13px,1.13vw,16px)/1 system-ui,sans-serif!important;
  }
- #rlScreens#rlScreens>.r283-shell>nav button{color:#f4e7da!important}
- #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]::after{
-  content:"";position:absolute;inset:auto 12% 1px;height:2px;border-radius:5px;background:#f25748;box-shadow:0 0 9px #f2574855;
+ #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]{
+  background:linear-gradient(155deg,#863a33,#4c211f)!important;border-color:#e2a68c94!important;color:#fff5e8!important;
  }
- #rlScreens#rlScreens>.r283-shell>nav button:hover{color:#fff!important;background:#fff6e70d!important}
+ #rlScreens#rlScreens>.r283-shell>nav button[aria-current=page]::after{content:none!important}
+ #rlScreens#rlScreens>.r283-shell>nav button:hover:not([aria-current=page]){
+  color:#fff!important;background:linear-gradient(155deg,#fff2d838,#fff2d810)!important;
+ }
  #rlScreens#rlScreens>.r283-shell .u172-tools>button{
   border-radius:10px!important;border-color:transparent!important;background:none!important;box-shadow:none!important;
  }
@@ -50,6 +53,17 @@
   min-height:100dvh!important;height:auto!important;margin:0!important;
   padding:calc(var(--r280-top) + clamp(22px,7vh,96px)) var(--r283-gutter) clamp(28px,5vh,64px)!important;
   color:var(--r283-ink)!important;background:none!important;
+ }
+ body.rl-menu #rlScreens#rlScreens>main.r283-casual{
+  display:grid!important;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;
+  padding-block:calc(var(--r280-top) + 25px) 28px!important;
+ }
+ #rlScreens .r283-casual .r283-casual-copy{width:min(100%,700px);max-width:100%;text-align:center}
+ #rlScreens .r283-view.r283-casual h1.r283-title{margin-inline:auto!important;transform-origin:center!important}
+ .r283-view.r283-casual::before{background-position:center}
+ .r283-view.r283-casual::after{
+  background:radial-gradient(ellipse at 50% 53%,#120b0999,transparent 80%),
+   linear-gradient(180deg,#190f0b3b 0%,#1b110b22 58%,#140e0be8 100dvh);
  }
  .r283-view::before{
   content:"";position:absolute;z-index:-2;left:0;right:0;top:0;
@@ -108,7 +122,7 @@
  @media(max-width:680px) and (min-height:430px), (max-width:480px){
   #rlScreens#rlScreens:has(>.r283-shell){--r280-top:calc(89px + env(safe-area-inset-top,0px));--r283-gutter:clamp(14px,5vw,23px)}
   #rlScreens#rlScreens>.r283-shell{grid-template-columns:minmax(76px,1fr) auto;grid-template-rows:44px 44px;gap:0!important;padding-inline:8px!important}
-  #rlScreens#rlScreens>.r283-shell>nav{grid-row:2;grid-column:1/-1;justify-content:stretch!important;gap:0!important;width:100%!important}
+  #rlScreens#rlScreens>.r283-shell>nav{grid-row:2;grid-column:1/-1;justify-content:stretch!important;gap:4px!important;width:100%!important}
   #rlScreens#rlScreens>.r283-shell>nav button{flex:1 0 0!important;font-size:13px!important;min-width:0!important}
   .r283-view::before{background-position:56% center}
   .r283-view::after{background:linear-gradient(90deg,#100a06c9,#100a0638 88%),linear-gradient(180deg,#170e0b28 0%,#16100bc7 57%,#140e0bf7 100dvh)}

@@ -5,14 +5,14 @@
 }
 .attract-menu .r277-play { height: 58px; font-size: 16px; }
 .attract-menu .r277-deck {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px;
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px;
 }
 .attract-menu .r277-deck button { min-width: 0; padding-inline: 12px; }
 .attract-menu .r277-deck .r277-quickplay { grid-column: 1 / -1; }
 @media (max-height: 540px) and (orientation: landscape) {
   .attract-center .attract-menu { width: min(470px,100%); gap: 5px; }
   .attract-menu .r277-play { height: 46px; }
-  .attract-menu .r277-deck { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .attract-menu .r277-deck { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
   .attract-menu .r277-deck button:not(.r277-quickplay) {
     justify-content: center; padding-inline: 4px; letter-spacing: .04em; white-space: nowrap;
   }

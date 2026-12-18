@@ -9,12 +9,13 @@ function head(){
   ['track-menu','Play',['course','s4modes','daily','academy','loading','results']],
   ['ranked224','Ranked',rankPage?onlineViews:[]],
   ['casual224','Casual',rankPage?[]:onlineViews],
-  ['career','Career',['career']]
+  ['career','Career',['career']],
+  ['solo','Hangar',['solo']]
  ];
  return `<header class="v111-header u172-header r273-shell r280-shell r283-shell" data-ui-release="283">
  <button type="button" class="v111-brand" data-op="home" aria-label="REDLINE home"><img src="./assets/ui282/wordmark.svg" width="115" height="13" alt=""></button>
  <nav aria-label="Main navigation">${nav.map(([op,name,views])=>`<button type="button" data-op="${op}" ${views.includes(current)?'aria-current="page"':''}><span>${name}</span></button>`).join('')}</nav>
- <div class="u172-tools"><button type="button" data-op="solo" class="v111-icon-btn" aria-label="Hangar" title="Hangar" ${current==='solo'?'aria-current="page"':''}>${v111Icon('hangar')}</button><button type="button" data-op="settings" class="v111-icon-btn" aria-label="Settings" title="Settings" ${current==='settings'?'aria-current="page"':''}>${v111Icon('settings')}</button><details class="u172-account"><summary aria-label="Pilot menu">${guest?'Guest':esc(String(p.callsign||'Pilot').slice(0,18))}</summary><div>${guest?'':'<button data-op="passport">Pilot profile</button>'}<button data-op="controls">Controls</button><button data-op="signout166" aria-label="${guest?'Sign in':'Sign out'}">${guest?'Sign in':'Sign out'}</button></div></details></div></header>`;
+ <div class="u172-tools"><button type="button" data-op="settings" class="v111-icon-btn" aria-label="Settings" title="Settings" ${current==='settings'?'aria-current="page"':''}>${v111Icon('settings')}</button><details class="u172-account"><summary aria-label="Pilot menu">${guest?'Guest':esc(String(p.callsign||'Pilot').slice(0,18))}</summary><div>${guest?'':'<button data-op="passport">Pilot profile</button>'}<button data-op="controls">Controls</button><button data-op="signout166" aria-label="${guest?'Sign in':'Sign out'}">${guest?'Sign in':'Sign out'}</button></div></details></div></header>`;
 }
 function r283ProtectedEntry(event){
  const el=event.target?.closest?.('.r283-shell nav button[data-op]');
@@ -34,7 +35,7 @@ module.exports=out=>{
  assert(start>=0&&end>start,'previous flight deck header');
  e=e.slice(0,start)+' const head='+head.toString()+';\n'+r283ProtectedEntry.toString()+e.slice(end);
  e=once(e,' function r280MenuClick(event){',' function r280MenuClick(event){\n if(r283ProtectedEntry(event))return;');
- // Preserve focus for the Hangar shortcut and for settings in the utility cluster.
+ // Preserve focus for each navigation tab and the Settings utility.
  e=once(e,"['track-menu','solo','career','ranked224','casual224'].includes(button.dataset.op)","['track-menu','solo','career','ranked224','casual224','settings'].includes(button.dataset.op)");
  e=once(e,"button.closest('.r280-shell nav')","button.closest('.r280-shell')");
  e=once(e,"'.r280-shell nav button[data-op]'","'.r280-shell button[data-op]'");

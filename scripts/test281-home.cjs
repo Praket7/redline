@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
 const shots=process.env.REDLINE_SCREENSHOTS;
-const modern=JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release==='v283-flight-deck';
+const modern=JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release.match(/^v28[34]-/);
 if(shots)fs.mkdirSync(shots,{recursive:true});
 const types={'.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webm':'video/webm','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
@@ -42,6 +42,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(el.transition,'0s');
     assert(!el.text.includes(' / '));
    }
+   const centered=await page.evaluate(()=>{
+    const b=s=>document.querySelector(s).getBoundingClientRect();
+    const cx=r=>(r.left+r.right)/2;
+    const logo=b('.wordmark'),menu=b('.attract-menu'),play=b('.r277-play'),quick=b('.r277-quickplay'),account=b('.account274'),film=b('#motion-toggle'),row=[...document.querySelectorAll('.r277-deck button:not(.r277-quickplay)')].map(el=>el.getBoundingClientRect());
+    return {center:[logo,menu,play,quick].every(r=>Math.abs(cx(r)-innerWidth/2)<1),aligned:Math.abs(play.width-quick.width)<1&&row.length===4&&row.every(r=>Math.abs(r.top-row[0].top)<1&&Math.abs(r.width-row[0].width)<1),edges:account.right>innerWidth-40&&account.top<54&&film.right>innerWidth-40&&film.bottom>innerHeight-40,clear:logo.top>=account.bottom&&film.top>=row[0].bottom};
+   });
+   assert.deepEqual(centered,{center:true,aligned:true,edges:true,clear:true},JSON.stringify({viewport,centered}));
    assert.equal(await page.locator('[data-target=career]').count(),modern?1:0);
    assert.equal(await page.locator('[data-r278-weekly]').isVisible(),false);
    assert.equal(await page.locator('.startup274').count(),0);

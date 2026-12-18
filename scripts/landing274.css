@@ -192,6 +192,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glass-highlight);ou
  .attract-center{top:12dvh}
 }
 
-/* Four destinations beneath Quickplay; each remains a native button. */
-.attract .r277-deck{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:390px){.attract .attract-center .r277-deck button:not(.r277-quickplay){font-size:clamp(12px,3.5vw,14px);padding-inline:3px}}
+
+/* Utilities are anchored to the safe-area corners; only the title and
+   six destinations participate in the centered layout. */
+.attract{
+ display:grid;grid-template:1fr / minmax(0,1fr);place-items:center;
+ padding-block:max(57px,calc(48px + max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px))));
+}
+.attract .attract-center{position:relative;inset:auto;min-width:0;max-width:100%;margin:0;padding:0}
+.attract .attract-header{padding-inline:0 max(clamp(12px,1.8vw,31px),env(safe-area-inset-right,0px));z-index:2}
+.attract .attract-footer{padding-right:max(clamp(12px,1.8vw,31px),env(safe-area-inset-right,0px));z-index:2}
+.attract .attract-menu :is(.r277-play,.r277-quickplay){width:100%}
+@media(max-width:390px){
+ .attract .attract-center .r277-deck button:not(.r277-quickplay){font-size:clamp(12px,3.5vw,14px);padding-inline:3px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ .attract .attract-center .tagline{margin-block:5px 8px}
+ .attract .attract-header,.attract .attract-footer{padding-block:4px}
+}
