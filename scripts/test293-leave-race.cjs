@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('button',{name:'Quickplay',exact:true}).click();
   await page.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race.mode==='run'&&window.REDLINE_STAGE1_LAST_RENDER?.drawCalls>0,null,{timeout:60000});
   const settings=page.getByRole('button',{name:'Settings',exact:true}).filter({visible:true}).first();
-  if(touch)await settings.tap();
+  if(touch)await page.locator(".r267-menu").tap();
   else {await settings.focus();await page.keyboard.press('Enter');}
   const leave=page.getByRole('button',{name:'Leave Race',exact:true});
   await leave.waitFor({timeout:5000});
