@@ -66,13 +66,13 @@ assert.deepEqual(JSON.parse(JSON.stringify(malformed.actions)),[['restore',null]
  'malformed stored selection fails back to the default without rendering an unrelated screen');
 const lifecycle=engine.slice(engine.indexOf('const r280Handoff='),engine.indexOf('const r277Quick='));
 assert(lifecycle.startsWith('const r280Handoff=')&&lifecycle.length<2100,'compiled handoff lifecycle');
-const dataset={}, classes=new Set(['rl-boot-done']), progress={}, focused=[];
+const dataset={}, classes=new Set(['rl-boot-done']), progress={}, focused=[], releaseCalls=[];
 const elements={
- rlBootCurtain:{classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}},
+ rlBootCurtain:{dataset:{},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}},
  rl161BootProgress:progress,
  'r278-ready':{hidden:false,inert:false,querySelector:s=>({focus:o=>focused.push([s,o.preventScroll])})},
 };
-const handoff=vm.runInNewContext(lifecycle+'\nr280Handoff',{document:{body:{dataset},getElementById:id=>elements[id]}});
+const handoff=vm.runInNewContext(lifecycle+'\nr280Handoff',{document:{body:{dataset},getElementById:id=>elements[id]},window:{REDLINE_ENTRY290:{end:reveal=>releaseCalls.push(reveal)}}});
 handoff.begin();
 assert.equal(handoff.active,true);
 assert.equal(dataset.r280FlightHandoff,'true');
