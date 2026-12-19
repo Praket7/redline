@@ -19,10 +19,44 @@ module.exports=out=>{
    for(let y=y0;y<=y1;y++){let entries=column.get(y);if(!entries){entries=[];column.set(y,entries);}entries.push(i);}
   }`);
  edit(" function contact(point,radius,previous){if(IRON&&ironCollisions)",
- ` function blocked(point,radius,previous){
+ ` function probeHit(item,point,radius,minX,maxX,minY,maxY,minZ,maxZ){
+  if((item.owner&&!item.owner.alive)||maxY<item.minY||minY>item.maxY||maxX<item.minX||minX>item.maxX||maxZ<item.minZ||minZ>item.maxZ)return false;
+  const v=item.v;a.set(v[0],v[1],v[2]);b.set(v[3],v[4],v[5]);c.set(v[6],v[7],v[8]);
+  tmp.set(a,b,c);tmp.closestPointToPoint(point,projected);delta.subVectors(point,projected);
+  const ds=delta.lengthSq();return ds<radius*radius&&radius-Math.sqrt(ds)>0;
+ }
+ // A short lookahead can reuse one conservative candidate set for all its
+ // samples; the narrow-phase still tests each existing sample, in order.
+ function probeSweep(from,to,r){
+  if(IRON)return null;
+  r+=1e-8; // Keep interpolated endpoints inside the broad phase at cell boundaries.
+  const minX=Math.min(from.x,to.x)-r,maxX=Math.max(from.x,to.x)+r,minY=Math.min(from.y,to.y)-r,maxY=Math.max(from.y,to.y)+r,minZ=Math.min(from.z,to.z)-r,maxZ=Math.max(from.z,to.z)+r;
+  const x0=Math.floor(minX/cellSize),x1=Math.floor(maxX/cellSize),y0=Math.floor(minY/cellSize),y1=Math.floor(maxY/cellSize),z0=Math.floor(minZ/cellSize),z1=Math.floor(maxZ/cellSize);
+  if((x1-x0+1)*(y1-y0+1)*(z1-z0+1)>12)return null;
+  const found=[],mark=++contactSerial;
+  for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){
+   const column=probeColumns.get(key(x,z));if(!column)continue;
+   for(let y=y0;y<=y1;y++){
+    const ids=column.get(y);if(!ids)continue;
+    for(const id of ids){
+     if(contactMarks[id]===mark)continue;contactMarks[id]=mark;
+     const t=triangles[id];
+     if(maxX<t.minX||minX>t.maxX||maxY<t.minY||minY>t.maxY||maxZ<t.minZ||minZ>t.maxZ)continue;
+     if(found.length>=160)return null;
+     found.push(t);
+    }
+   }
+  }
+  return found;
+ }
+ function blocked(point,radius,previous,candidates){
   if(IRON&&ironCollisions)return !!ironCollisions.contact(point,Math.min(radius,2.4),previous);
   const minX=point.x-radius,maxX=point.x+radius,minY=point.y-radius,maxY=point.y+radius,minZ=point.z-radius,maxZ=point.z+radius;
-  const mark=++contactSerial,rr=radius*radius;
+  if(candidates){
+   for(const item of candidates)if(probeHit(item,point,radius,minX,maxX,minY,maxY,minZ,maxZ))return true;
+   return false;
+  }
+  const mark=++contactSerial;
   const x1=Math.floor(maxX/cellSize),z0=Math.floor(minZ/cellSize),z1=Math.floor(maxZ/cellSize),y0=Math.floor(minY/cellSize),y1=Math.floor(maxY/cellSize);
   for(let ix=Math.floor(minX/cellSize);ix<=x1;ix++)for(let iz=z0;iz<=z1;iz++){
    const column=probeColumns.get(key(ix,iz));if(!column)continue;
@@ -31,18 +65,18 @@ module.exports=out=>{
     for(let j=0;j<list.length;j++){
      const id=list[j];if(contactMarks[id]===mark)continue;contactMarks[id]=mark;
      const item=triangles[id];
-     if((item.owner&&!item.owner.alive)||maxY<item.minY||minY>item.maxY||maxX<item.minX||minX>item.maxX||maxZ<item.minZ||minZ>item.maxZ)continue;
-     const v=item.v;a.set(v[0],v[1],v[2]);b.set(v[3],v[4],v[5]);c.set(v[6],v[7],v[8]);
-     tmp.set(a,b,c);tmp.closestPointToPoint(point,projected);delta.subVectors(point,projected);
-     const ds=delta.lengthSq();if(ds<rr&&radius-Math.sqrt(ds)>0)return true;
+     if(probeHit(item,point,radius,minX,maxX,minY,maxY,minZ,maxZ))return true;
     }
    }
   }
   return false;
  }
  function contact(point,radius,previous){if(IRON&&ironCollisions)`);
- edit("return{addGeometry,addCylinderProxy,contact,castRay,legacyRay:","return{addGeometry,addCylinderProxy,contact,blocked,castRay,legacyRay:");
- edit("if(CLIFF_COLLIDER.contact(p,radius,from))return false;","if(CLIFF_COLLIDER.blocked(p,radius,from))return false;");
+ edit("return{addGeometry,addCylinderProxy,contact,castRay,legacyRay:","return{addGeometry,addCylinderProxy,contact,blocked,probeSweep,castRay,legacyRay:");
+  edit("const length=from.distanceTo(to),count=Math.max(1,Math.ceil(length/1.7)),p=new THREE.Vector3();",
+      "const length=from.distanceTo(to),count=Math.max(1,Math.ceil(length/1.7)),p=new THREE.Vector3();let candidates;");
+ edit("if(CLIFF_COLLIDER.contact(p,radius,from))return false;",
+      "if(count>=6&&s===1)candidates=CLIFF_COLLIDER.probeSweep(from,to,radius);if(CLIFF_COLLIDER.blocked(p,radius,from,candidates))return false;");
  // Apply the proven exact Raven terrain tiling to the other canyon race.
  // Terrain attributes, indices, world collider, textures and physics stay intact.
  edit("if(r277BootQuick&&REDLINE_WORLD==='raven'){r279TerrainTiles(geo,mat279);}",

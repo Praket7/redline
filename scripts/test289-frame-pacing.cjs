@@ -16,7 +16,7 @@ const server=http.createServer((q,r)=>{const u=new URL(q.url,'http://localhost')
   const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2,reducedMotion:'reduce'});
   const p=await ctx.newPage(),cdp=await ctx.newCDPSession(p),errors=[],failures=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/initialization failed|runtime exception/.test(m.text()))failures.push(m.text());});
-  await ctx.addInitScript(({preset,view})=>{if(!sessionStorage.getItem('r289.seed')){sessionStorage.setItem('r289.seed','1');localStorage.setItem('redline_graphics_preset',preset);localStorage.setItem('redline_v16_options',JSON.stringify({course:'grand',model:'kestrel',bots:7,autoPointerLock:false,reducedMotion:true,view,handlingMode:'sport',v261SportDefault:true}));}},{preset:sc.preset||'balanced',view:sc.view||0});
+  await ctx.addInitScript(({preset,view})=>{let seed=0x8a34db20;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);if(!sessionStorage.getItem('r289.seed')){sessionStorage.setItem('r289.seed','1');localStorage.setItem('redline_graphics_preset',preset);localStorage.setItem('redline_v16_options',JSON.stringify({course:'grand',model:'kestrel',bots:7,autoPointerLock:false,reducedMotion:true,view,handlingMode:'sport',v261SportDefault:true}));}},{preset:sc.preset||'balanced',view:sc.view||0});
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===base?r.continue():/supabase\.co$|onrender\.com$/.test(u.hostname)?r.fulfill({json:{ok:true}}):r.abort();});
   await cdp.send('Emulation.setCPUThrottlingRate',{rate:sc.slowdown||1});
   await p.goto(base+'/',{waitUntil:'domcontentloaded'});
@@ -67,15 +67,24 @@ const server=http.createServer((q,r)=>{const u=new URL(q.url,'http://localhost')
   if(process.env.REDLINE_FRAME_EXACT&&m.course==='grand'&&m.release.startsWith('v289')){
    m.cliff=await p.evaluate(()=>{
     let seed=37381;const v=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    let hits=0,checked=0;
+    let hits=0,checked=0,sweeps=0;
     for(let j=0;j<12000;j++){
      const k=Math.floor(v()*PX.length),x=PX[k]+(v()-.5)*420,z=PZ[k]+(v()-.5)*420,y=gh(x,z)+v()*130-18;
      const p=new THREE.Vector3(x,y,z),prior=p.clone().add(new THREE.Vector3(v()*5,0,v()*5)),r=1+v()*12;
      const hit=!!CLIFF_COLLIDER.contact(p,r,prior);
      if(CLIFF_COLLIDER.blocked(p,r,prior)!==hit)throw new Error('Rival clearance disagreement '+[x,y,z,r]);
+     if(j%3===0){
+      const end=p.clone().add(new THREE.Vector3((v()-.5)*40,(v()-.5)*14,(v()-.5)*40));
+      const candidates=CLIFF_COLLIDER.probeSweep(p,end,r);
+      if(candidates)for(let n=0;n<=10;n++){
+       const q=p.clone().lerp(end,n/10);
+       if(CLIFF_COLLIDER.blocked(q,r,p,candidates)!==!!CLIFF_COLLIDER.contact(q,r,p))throw new Error('Rival swept candidate disagreement');
+       sweeps++;
+      }
+     }
      hits+=+hit;checked++;
     }
-    return {hits,checked};
+    return {hits,checked,sweeps};
    });
    assert(m.cliff.hits>20&&m.cliff.checked-m.cliff.hits>20);
   }
