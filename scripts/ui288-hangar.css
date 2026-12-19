@@ -1,0 +1,83 @@
+/* The Hangar has one viewport-sized grid. The showroom gets the flexible
+   space; the fleet occupies its own bottom row, never covering the model. */
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens:has(>.r280-shell){
+ padding-bottom:0!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens:has(>.r280-shell)>main.v111-fleet.rl45-vehicle-page{
+ --r288-tray:138px;
+ --r288-inset:max(8px,env(safe-area-inset-bottom,0px));
+ display:grid!important;
+ width:min(1680px,100%)!important;
+ margin:var(--r280-top,58px) auto 0!important;
+ height:max(252px,calc(100dvh - var(--r280-top,58px)))!important;
+ min-height:0!important;max-height:none!important;
+ padding:8px clamp(12px,3vw,46px) var(--r288-inset)!important;
+ grid-template-columns:minmax(200px,24%) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) var(--r288-tray)!important;
+ gap:8px clamp(8px,1.4vw,22px)!important;
+ align-content:stretch!important;align-items:stretch!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-live-stage.rl-model-stage{
+ grid-area:1/2!important;
+ min-height:0!important;max-height:none!important;height:100%!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-fleet-detail{
+ grid-area:1/1!important;
+ min-height:0!important;max-height:100%!important;overflow:hidden!important;padding:2px 3px 2px 0!important;gap:4px!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-fleet-list{
+ grid-area:2/1/3/3!important;
+ align-self:end!important;height:100%!important;min-height:0!important;padding:7px 8px!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .r199-detail-scroll{
+ min-height:0!important;overflow:auto!important;overscroll-behavior:contain;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .r199-detail-actions{
+ flex:none!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .r193-stage-label,
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .r193-orbit-hint{
+ pointer-events:none;
+}
+@media(max-width:760px) and (orientation:portrait){
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens:has(>.r280-shell)>main.v111-fleet.rl45-vehicle-page{
+  --r288-tray:122px;
+  padding-inline:9px!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(100px,1fr) clamp(102px,18dvh,156px) var(--r288-tray)!important;
+ }
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-live-stage.rl-model-stage{grid-area:1/1!important}
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-fleet-detail{
+  grid-area:2/1!important;
+  padding:5px 7px!important;
+  background:linear-gradient(125deg,#15191dd9,#161514e8)!important;
+  border-radius:12px!important;
+ }
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-fleet-list{grid-area:3/1!important;padding:5px!important}
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens .rl45-vehicle-page .r199-detail-actions{
+  display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px!important;
+ }
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens .rl45-vehicle-page .r199-detail-actions :is(.r157-btn,.v111-cta){min-width:0!important;min-height:36px!important}
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens .rl45-vehicle-page .r199-detail-actions .u172-note{display:none}
+}
+@media(orientation:landscape) and (max-height:520px){
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens:has(>.r280-shell)>main.v111-fleet.rl45-vehicle-page{
+  --r288-tray:93px;
+  grid-template-columns:minmax(138px,28%) minmax(0,1fr)!important;
+  padding-inline:8px!important;
+ }
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.v111-fleet.rl45-vehicle-page>.v111-fleet-list{padding:4px 6px!important}
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens .rl45-vehicle-page .r199-detail-actions{gap:4px!important}
+ html body.rl-menu[data-redline-screen="solo"] #rlScreens .rl45-vehicle-page .r199-detail-actions :is(.r157-btn,.v111-cta){min-height:32px!important;padding-block:4px!important}
+}
+/* Track is bounded by its dock row, not by the older viewport breakpoints. */
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens main.rl45-vehicle-page>.v111-fleet-list{
+ display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:3px!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .v111-fleet-list .v111-kicker{margin:0!important}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page .v111-vertical-nav{
+ height:100%!important;min-height:0!important;padding:0!important;margin:0!important;
+}
+html body.rl-menu[data-redline-screen="solo"] #rlScreens#rlScreens .rl45-vehicle-page #rl45ModelTrack{
+ height:100%!important;box-sizing:border-box!important;
+}
