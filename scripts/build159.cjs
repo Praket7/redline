@@ -204,6 +204,7 @@ require('./upgrade290-entry.cjs')(out);
 require("./upgrade290-lasers.cjs")(out);
 require("./upgrade291-arrival.cjs")(out);
 require("./upgrade293-entry.cjs")(out);
+require("./upgrade293-leave-race.cjs")(out);
 
 const release281='v293-game-entry';
 {
