@@ -8,9 +8,13 @@
 #rlBootCurtain[data-r290-art] .r290-world{opacity:.92}
 .r290-flight-layer .r290-grade{position:absolute;inset:0;background:linear-gradient(90deg,#050b14bb,transparent 72%),linear-gradient(0deg,#060c15 3%,#070d1688 28%,transparent 60%)}
 .r290-flight-layer .r290-horizon{position:absolute;left:0;right:0;top:47%;height:1px;background:linear-gradient(90deg,transparent 9%,var(--r290-accent,#a8d4ed) 49%,transparent 95%);opacity:.56}
-.r290-flight-layer .r290-shutter{position:absolute;left:0;width:100%;height:54%;background:linear-gradient(165deg,#131f2b,#070d14 82%);transition:transform 620ms cubic-bezier(.16,.82,.24,1)}
+.r290-flight-layer .r290-shutter{position:absolute;left:0;width:100%;height:54%;background:linear-gradient(153deg,#ffffff07 12%,transparent 12% 42%,#29495c16 42% 43%,transparent 43%),linear-gradient(165deg,#14212d,#070d14 82%);transition:transform 620ms cubic-bezier(.16,.82,.24,1)}
 .r290-flight-layer .r290-top{top:-2%;clip-path:polygon(0 0,100% 0,100% 80%,64% 83%,52% 94%,0 100%);transform:translateY(-6%)}
+.r290-flight-layer .r290-shutter::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 10%,#5aabc2 42%,#a6d6e4 58%,transparent 88%);opacity:.47}
+.r290-flight-layer .r290-top::after{clip-path:polygon(0 99.4%,52% 93.4%,64% 82.4%,100% 79.4%,100% 80%,64% 83%,52% 94%,0 100%)}
+.r290-flight-layer .r290-bottom::after{clip-path:polygon(0 15%,46% 11%,60% 1%,100% 0,100% .6%,60% 1.6%,46% 11.6%,0 15.6%)}
 .r290-flight-layer .r290-bottom{bottom:-2%;clip-path:polygon(0 15%,46% 11%,60% 1%,100% 0,100% 100%,0 100%);transform:translateY(7%)}
+#rlBootCurtain[data-r290-story] .r290-horizon{opacity:0;transition:opacity 180ms ease}
 #rlBootCurtain[data-r290-story] .r290-top{transform:translateY(-66%)}
 #rlBootCurtain[data-r290-story] .r290-bottom{transform:translateY(58%)}
 #rlBootCurtain[data-r290-flight] .rl-boot-inner{position:absolute;z-index:2;text-align:left;left:max(env(safe-area-inset-left),6vw);right:max(env(safe-area-inset-right),6vw);bottom:max(env(safe-area-inset-bottom),6vh);transform:none;animation:none!important;opacity:0}
