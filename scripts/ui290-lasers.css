@@ -1,0 +1,27 @@
+#r290-laser-warning[hidden],
+html body:not(.rl-play) #r290-laser-warning,
+html body:is([data-r277-race-starting],[data-r280-flight-handoff]) #r290-laser-warning {
+ display: none !important;
+}
+#r290-laser-warning {
+ position: fixed;
+ z-index: 104;
+ pointer-events: none;
+ left: 50%;
+ top: calc(50% + clamp(38px, 9vh, 73px));
+ transform: translate(-50%, -50%);
+ margin: 0;
+ color: #ff584e;
+ font-family: system-ui, sans-serif;
+ font-size: clamp(20px, 4.4vw, 38px);
+ font-weight: 900;
+ letter-spacing: .09em;
+ line-height: 1.05;
+ white-space: nowrap;
+ text-align: center;
+ -webkit-text-stroke: .55px #361216;
+ text-shadow: 0 2px 3px #110305, 0 0 17px #af1a1585, 1px 1px 0 #29040c, -1px -1px 0 #29040c;
+}
+@media (max-height: 420px) {
+ #r290-laser-warning {font-size: clamp(18px, 5vh, 25px);}
+}
