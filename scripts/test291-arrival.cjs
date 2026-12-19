@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
 const base=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),course=process.env.REDLINE_COURSE||'Grand Gorge';
 const models=(process.env.REDLINE_MODELS||'kestrel').split(','),view=Number(process.env.REDLINE_VIEW||0),reduced=process.env.REDLINE_REDUCE==='1',reuse=process.env.REDLINE_REUSE_WORLD==='1';
-const kinds={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm'};
+const kinds={'.mjs':'text/javascript','.glb':'model/gltf-binary','.wasm':'application/wasm','.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'),n=u.pathname==='/'?'/index.html':u.pathname==='/game'?'/game.html':u.pathname,f=path.resolve(base,'.'+n);
  if(!f.startsWith(base+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();
@@ -53,7 +53,7 @@ const server=http.createServer((req,res)=>{
     requestAnimationFrame(sample);
    }requestAnimationFrame(sample);
   },{model,view,capture:!!process.env.REDLINE_SHOTS});
-  p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
+  p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/MIME type|Race preparation failed|REDLINE runtime exception/.test(m.text()))errors.push(m.text());});
   await p.goto(origin+'/',{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:'Play',exact:true}).click();
   await p.locator('.r280-mode-picker [data-u172-mode=combat]').click();
   await p.locator('[data-course]').filter({hasText:course}).first().click();await p.locator('[data-op=launch]').click();
