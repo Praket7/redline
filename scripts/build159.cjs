@@ -201,6 +201,8 @@ require('./upgrade287-continuity.cjs')(out);
 require('./upgrade288-minimal.cjs')(out);
 require('./upgrade289-frame-pacing.cjs')(out);
 require('./upgrade290-entry.cjs')(out);
+require("./upgrade290-lasers.cjs")(out);
+
 const release281='v290-flight-entry';
 {
  const game280=read('game.html'), engine280=game280.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];

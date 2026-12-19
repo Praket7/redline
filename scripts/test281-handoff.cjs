@@ -8,6 +8,7 @@ const fs=require('node:fs'), http=require('node:http'), path=require('node:path'
 const dist=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),baseline=process.env.REDLINE_BASELINE==='1';
 const stalls=process.env.REDLINE_STALL==='0'?0:3600;
 const course=process.env.REDLINE_COURSE||'Iron Tide';
+const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0);
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1'),name=u.pathname==='/'?'/index.html':u.pathname==='/game'?'/game.html':u.pathname;
@@ -48,6 +49,7 @@ const server=http.createServer((req,res)=>{
   await ctx.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.origin!==base)return /supabase\.co$|onrender\.com$/.test(u.hostname)?route.fulfill({json:{ok:true}}):route.abort();
+   if(entryWait&&u.pathname==='/iron-tide.pack')await new Promise(ok=>setTimeout(ok,entryWait));
    if(!/\/assets\/engine163\/[0-9a-f]{24}\.js$/.test(u.pathname)||!stalls)return route.continue();
    // Hold only the first actual onscreen draw while its cover is armed. This
    // mimics a long synchronous render submission, without modifying the timer.
@@ -68,6 +70,13 @@ const server=http.createServer((req,res)=>{
   await courseButton.click();
   assert.equal(await courseButton.getAttribute('aria-pressed'),'true');
   await page.locator('[data-op=launch]').click();
+  if(entryWait){
+   await page.waitForFunction(()=>document.querySelector('#rlBootCurtain[data-r290-flight=iron][data-r290-slow][data-r290-art]')?.checkVisibility(),null,{timeout:10000});
+   const loading=await page.evaluate(()=>({title:document.querySelector('#r290-title').textContent,screen:document.body.dataset.redlineScreen,img:document.querySelector('#r290-world').currentSrc}));
+   assert.equal(loading.title,'Iron Tide');assert.match(loading.img,/assets\/entry290\/iron\.webp/);assert.notEqual(loading.screen,'race');
+   if(process.env.REDLINE_ENTRY_SHOT)await page.screenshot({path:process.env.REDLINE_ENTRY_SHOT,timeout:8000});
+   console.log('ENTRY290_REAL_HOLD',JSON.stringify(loading));
+  }
   try{
    await page.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race.mode==='run'&&window.REDLINE_STAGE1_LAST_RENDER?.drawCalls>0,null,{timeout:60000});
    await page.waitForFunction(()=>window.__handoffTest.frames.some(f=>f.val==='GO'),null,{timeout:2000}).catch(()=>{});
