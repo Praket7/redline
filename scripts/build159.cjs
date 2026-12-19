@@ -208,7 +208,7 @@ require("./upgrade293-leave-race.cjs")(out);
 require("./upgrade294-flight-motion.cjs")(out);
 require("./upgrade294-boost-motion.cjs")(out);
 
-const release281='v295-frost-frame-budget';
+const release281='v296-race-entrance';
 {
  const game280=read('game.html'), engine280=game280.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];
  assert(engine280,'V280 generated engine');const prior280=read(engine280);
@@ -217,7 +217,7 @@ const release281='v295-frost-frame-budget';
  new vm.Script(next280);const file280='assets/engine163/'+crypto.createHash('sha256').update(next280).digest('hex').slice(0,24)+'.js';
  write(file280,next280);write('game.html',replace(game280,engine280,file280));fs.unlinkSync(path.join(out,engine280));
 }
-write('FROST_VEIN_RELEASE.txt','REDLINE v295 flight motion: faster rival collision probes, afterburner and checkpoint echo, and a Frost Vein frame budget. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+write('FROST_VEIN_RELEASE.txt','REDLINE v296 race entrance: a slightly longer wall tear and airframe slide, with unchanged race timing. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
 const manifest={release:release281,networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));

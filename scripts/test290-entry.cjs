@@ -26,9 +26,10 @@ for(const ms of [0,100,1000,10000]){
  h.entry.stage('grid');assert.equal(h.status.textContent,'Assembling starting grid');
  h.entry.end(true);
  assert(!('r290Flight'in h.veil),'launch at actual readiness independent of asset timing');
- assert('r290Release'in h.body.dataset);assert.equal(h.entry.revealDelay(),460);
+ assert('r290Release'in h.body.dataset);assert.equal(h.entry.revealDelay(),590);assert.equal(h.frame.style.values['--r296-rip'],'590ms');
  assert.equal(h.frame.parentNode,h.ids['r290-reveal']);
- h.clock(ms+520);assert(!('r290Release'in h.body.dataset));assert.equal(h.frame.parentNode,h.ids.rlBootCurtain);
+ h.clock(ms+590);assert('r290Release'in h.body.dataset);
+ h.clock(ms+626);assert(!('r290Release'in h.body.dataset));assert.equal(h.frame.parentNode,h.ids.rlBootCurtain);
 }
 const noMotion=test('?weekly=2',{reduced:true,saveData:true});noMotion.clock(10000);assert.equal(noMotion.requests.length,0);assert.equal(noMotion.frame.dataset.r292Material,'steel');noMotion.entry.end(true);assert.equal(noMotion.entry.revealDelay(),0);
 const stale=test();stale.entry.begin('iron');stale.clock(140);const old=stale.pending[0].onload;stale.entry.end(false);stale.entry.begin('frost');old();assert.match(stale.frame.style.values['--r292-wall'],/ice/);assert.equal(stale.frame.dataset.r292Material,'ice');

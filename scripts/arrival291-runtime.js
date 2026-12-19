@@ -22,7 +22,7 @@ function r291Prepare(now){
   else if(a.open){
    if(now<a.started+a.delay)return;
    a.animated+=Math.min(83,Math.max(0,now-a.prev));a.prev=now;
-   a.t=now-a.started-a.delay>3200?1:Math.min(1,a.animated/1120);
+   a.t=now-a.started-a.delay>3200?1:Math.min(1,a.animated/1360);
   }
   return;
  }

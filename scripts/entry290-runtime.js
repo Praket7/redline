@@ -15,7 +15,7 @@
   ice:[[56.6,0],[56,5],[55.1,9],[56.4,14],[57.7,20],[57.5,28],[58.9,33],[59.9,37],[59.1,42],[58.3,50],[59.2,54],[59,58],[61.2,68],[63.1,76],[63.6,84],[64.6,92],[64.7,100]],
   steel:[[52.9,0],[59.8,48.3],[52.9,100]]
  };
- const ripMs=460;
+ const ripMs=590;
  let course=null,releasing=null,assetTimer=null,releaseTimer=null,generation=0;
  const reduced=()=>win.matchMedia?.('(prefers-reduced-motion: reduce)').matches||body.classList.contains('rl-reduced-motion');
  function stage(step){
@@ -59,6 +59,7 @@
   delete curtain.dataset.r290Flight;delete curtain.dataset.r290Stage;
   if(ready&&!reduced()&&!doc.hidden){
    releasing=material;
+   frame.style.setProperty('--r296-rip',ripMs+'ms');
    reveal.appendChild(frame);body.dataset.r290Release='';
    releaseTimer=win.setTimeout(resetVisual,ripMs+36);
   }else resetVisual();

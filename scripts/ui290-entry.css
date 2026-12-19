@@ -11,7 +11,7 @@
 .r292-wall-right{clip-path:var(--r292-right,polygon(56% 0,100% 0,100% 100%,56% 100%))}
 #r291-frame[data-r292-course=raven] .r292-wall-side{filter:saturate(.81)}
 #r291-frame .r290-grade{position:absolute;inset:0;background:linear-gradient(90deg,#070c124d,transparent 64%),linear-gradient(0deg,#070a1280,transparent 57%);pointer-events:none}
-#r290-reveal .r290-grade{animation:r292-grayout 270ms ease-out both}
+#r290-reveal .r290-grade{animation:r292-grayout calc(var(--r296-rip)*.59) ease-out both}
 @keyframes r292-grayout{100%{opacity:0}}
 #rlBootCurtain[data-r290-flight] .rl-boot-inner{position:absolute;z-index:2;text-align:left;left:max(env(safe-area-inset-left),6vw);right:max(env(safe-area-inset-right),6vw);bottom:max(env(safe-area-inset-bottom),7vh);transform:none;animation:none!important}
 #rlBootCurtain[data-r290-flight] :is(.rl-boot-title,.rl-boot-sub){display:none}
@@ -26,8 +26,8 @@
 #rlBootCurtain[data-r290-flight] .rl161Cancel{display:inline-block;margin:.15rem 0 0;color:#e6f0f7;font:550 .8rem/1.3 system-ui,sans-serif;text-underline-offset:3px}
 #r290-reveal{position:fixed;inset:0;z-index:2147482998;pointer-events:none}
 body[data-r290-release] #r290-reveal{display:block}
-#r290-reveal .r292-wall-left{animation:r292-left 460ms cubic-bezier(.5,.05,.29,1) both}
-#r290-reveal .r292-wall-right{animation:r292-right 460ms cubic-bezier(.46,.07,.22,1) both}
+#r290-reveal .r292-wall-left{animation:r292-left var(--r296-rip) cubic-bezier(.5,.05,.29,1) both}
+#r290-reveal .r292-wall-right{animation:r292-right var(--r296-rip) cubic-bezier(.46,.07,.22,1) both}
 @keyframes r292-left{0%{transform:translate(0) rotate(0)}18%{transform:translate(-1.6vw,-.6vh) rotate(-.8deg)}52%{transform:translate(-32vw,-3vh) rotate(-5deg)}100%{transform:translate(-110vw,-15vh) rotate(-11deg)}}
 @keyframes r292-right{0%{transform:translate(0) rotate(0)}18%{transform:translate(2vw,1vh) rotate(.7deg)}52%{transform:translate(31vw,4vh) rotate(6deg)}100%{transform:translate(110vw,14vh) rotate(12deg)}}
 .r292-debris{display:none;pointer-events:none;position:absolute;inset:0}
@@ -35,7 +35,7 @@ body[data-r290-release] #r290-reveal{display:block}
 .r292-debris i{position:absolute;left:var(--r292-seam-x,56%);top:var(--y);width:var(--s);height:calc(var(--s) * .71);opacity:0;background:var(--r292-dust,#bbac9c);clip-path:polygon(8% 38%,70% 0,100% 55%,63% 100%,0 83%)}
 [data-r292-material=steel] .r292-debris i{width:calc(var(--s)*.65);height:2px;clip-path:none}
 [data-r292-material=ice] .r292-debris i{clip-path:polygon(31% 0,100% 46%,51% 100%,0 62%)}
-#r290-reveal .r292-debris i{animation:r292-flake 420ms ease-out 18ms both}
+#r290-reveal .r292-debris i{animation:r292-flake calc(var(--r296-rip)*.91) ease-out 18ms both}
 @keyframes r292-flake{0%,16%{opacity:0;transform:translate(0) rotate(0)}28%{opacity:.72}100%{opacity:0;transform:translate(var(--x),var(--dy)) rotate(var(--r))}}
 @media(max-height:440px){#r290-title{font-size:clamp(1.65rem,6vh,3rem)}#rlBootCurtain[data-r290-flight] .rl-boot-inner{bottom:4vh}.r291-slider{margin:.48rem 0}}
 @media(prefers-reduced-motion:reduce){.r291-slider i{animation:none;transform:translateX(116.5%)}body[data-r290-release] #r290-reveal{display:none}}

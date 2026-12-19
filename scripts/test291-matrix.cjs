@@ -19,7 +19,7 @@ const srv=http.createServer((q,r)=>{const n=new URL(q.url,'http://local').pathna
     localStorage.setItem('redline_v16_options',JSON.stringify({model,course,view:0,autoPointerLock:false,reducedMotion:false,bots:3}));
    }
    const shown=e=>e?.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
-   const fresh=()=>({draws:[],cinema:[],blocked:[],count:[],wallFrames:0,ripFrames:0,ripFirst:null,slideFirst:null,materials:[],layout:null,slider:null,last:'',frame:null});
+   const fresh=()=>({draws:[],cinema:[],blocked:[],count:[],wallFrames:0,ripFrames:0,ripFirst:null,slideFirst:null,cssRipMs:null,materials:[],layout:null,slider:null,last:'',frame:null});
    window.__matrix291=fresh();
    window.__reset291=()=>{window.__matrix291=fresh();};
    let patched=false;
@@ -29,18 +29,19 @@ const srv=http.createServer((q,r)=>{const n=new URL(q.url,'http://local').pathna
      patched=true;const render=Rn.render;
      Rn.render=function(scene,camera,...arg){
       const m=window.__matrix291;
-      if(camera===cam&&!Rn.getRenderTarget()&&r291Arrival.active&&m.draws.length<240)m.draws.push({u:r291Arrival.t,camera:cam.position.toArray(),craft:dr.position.toArray(),grid:st.p.toArray(),visible:dr.visible});
+      if(camera===cam&&!Rn.getRenderTarget()&&r291Arrival.active&&m.draws.length<480)m.draws.push({u:r291Arrival.t,at:performance.now(),camera:cam.position.toArray(),craft:dr.position.toArray(),grid:st.p.toArray(),visible:dr.visible});
       return render.call(this,scene,camera,...arg);
      };
     }
     const count=shown(document.getElementById('rlCountdown'))?document.getElementById('rlCountdown').textContent.trim():'';
     if(count&&count!==m.last)m.count.push(count);m.last=count;
     const ripping=shown(document.getElementById('r290-reveal'));
-    if(ripping){m.ripFrames++;m.ripFirst??=now;}
+    if(ripping){m.ripFrames++;m.ripFirst??=now;
+     if(m.cssRipMs===null)m.cssRipMs=parseFloat(getComputedStyle(document.querySelector('#r290-reveal .r292-wall-left')).animationDuration)*1000;}
     if(d?.visible&&d.progress>.01)m.slideFirst??=now;
     if(d?.visible){
      if(shown(document.getElementById('rlBootCurtain'))||count)m.blocked.push(now);
-     if(m.cinema.length<240)m.cinema.push([d.progress,d.airframe,d.course]);
+     if(m.cinema.length<480)m.cinema.push([d.progress,d.airframe,d.course]);
     }
     if(document.querySelector('#rlBootCurtain[data-r290-flight]')){
      const wall=document.getElementById('r291-frame'),kind=wall?.dataset.r292Material;
@@ -68,7 +69,7 @@ const srv=http.createServer((q,r)=>{const n=new URL(q.url,'http://local').pathna
    await p.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race?.mode==='run'&&window.__matrix291.count.includes('GO'),null,{timeout:63000});
    const r=await p.evaluate(()=>({events:window.__matrix291,course:REDLINE_WORLD,model:redlineActiveAirframe(),release:REDLINE_RELEASE}));
    const a=r.events,first=a.draws[0],final=a.draws.at(-1),distance=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i]));
-   assert.equal(r.course,course);assert.equal(r.model,model);assert.equal(r.release,'v292-wall-reveal');
+   assert.equal(r.course,course);assert.equal(r.model,model);assert.equal(r.release,process.env.REDLINE_EXPECT_RELEASE||'v296-race-entrance');
    assert.deepEqual(a.count,['3','2','1','GO']);assert(a.cinema.length>=6&&a.draws.length>=7);assert.deepEqual(a.blocked,[]);
    assert(a.cinema.every(e=>e[1]===model&&e[2]===course));assert.equal(first.u,0);assert.equal(final.u,1);
    assert(distance(first.craft,first.grid)>10);assert(distance(final.craft,final.grid)<2.5);
@@ -78,13 +79,14 @@ const srv=http.createServer((q,r)=>{const n=new URL(q.url,'http://local').pathna
     assert(a.layout&&a.layout[0]>=0&&a.layout[0]<a.layout[2]*.16&&a.layout[1]>a.layout[3]*.49,a.layout);
     assert.equal(a.layout[4],name);assert.equal(a.slider,'r291-scan');
    }
-   assert.deepEqual(a.materials,[{raven:'rock',grand:'rock',iron:'steel',frost:'ice'}[course]]);assert(a.ripFrames>0&&a.slideFirst>=a.ripFirst+250);
+   assert.deepEqual(a.materials,[{raven:'rock',grand:'rock',iron:'steel',frost:'ice'}[course]]);assert.equal(a.cssRipMs,590);assert(a.ripFrames>0&&a.slideFirst>=a.ripFirst+480);
+   assert(final.at-a.slideFirst>=1290,'craft slide was compressed');
    const p0=await p.evaluate(()=>REDLINE_SIM_STATE().craft);
    await p.keyboard.down('w');
    try{await p.waitForFunction(a=>{const c=REDLINE_SIM_STATE().craft;return c.speed>4&&Math.hypot(c.x-a.x,c.z-a.z)>10;},p0,{timeout:6500});}
    finally{await p.keyboard.up('w');}
    assert.deepEqual(errors,[]);
-   console.log('V292_MATRIX_PASS',JSON.stringify({course,model,frames:a.draws.length,movement:Math.round(distance(first.craft,final.craft)),camera:Math.round(distance(first.camera,final.camera)),countdown:a.count,wallFrames:a.wallFrames,ripFrames:a.ripFrames,ripToSlide:Math.round(a.slideFirst-a.ripFirst),release:r.release,errors}));
+   console.log('V292_MATRIX_PASS',JSON.stringify({course,model,frames:a.draws.length,movement:Math.round(distance(first.craft,final.craft)),camera:Math.round(distance(first.camera,final.camera)),countdown:a.count,wallFrames:a.wallFrames,ripFrames:a.ripFrames,ripToSlide:Math.round(a.slideFirst-a.ripFirst),slideMs:Math.round(final.at-a.slideFirst),cssRipMs:a.cssRipMs,release:r.release,errors}));
   }}catch(e){console.error('V292_MATRIX_FAILURE',name,errors,await p.evaluate(()=>({url:location.href,phase:window.REDLINE_BOOT_PHASE,screen:window.redlineUI?.current,state:window.REDLINE_SIM_STATE?.()?.race,model:window.REDLINE_ARRIVAL291?.(),m:{...window.__matrix291,draws:window.__matrix291.draws.slice(-3),cinema:window.__matrix291.cinema.slice(-3)}})));throw e;}
   finally{await ctx.close();}
  }}finally{await browser.close();await new Promise(r=>srv.close(r));}
