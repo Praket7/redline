@@ -9,7 +9,7 @@ const dist=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),baseline=process
 const stalls=process.env.REDLINE_STALL==='0'?0:3600;
 const course=process.env.REDLINE_COURSE||'Iron Tide';
 const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0), entryMotion=process.env.REDLINE_ENTRY_MOTION==='full';
-const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg'};
+const types={'.js':'text/javascript','.mjs':'text/javascript','.mp4':'video/mp4','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1'),name=u.pathname==='/'?'/index.html':u.pathname==='/game'?'/game.html':u.pathname;
  const file=path.resolve(dist,'.'+name);
