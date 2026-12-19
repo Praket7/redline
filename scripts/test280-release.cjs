@@ -210,7 +210,7 @@ async function game(){
         await c.addInitScript(()=>sessionStorage.setItem('redline159.guest','1'));
         await p.goto(base+'/game?weekly='+crane,{waitUntil:'commit'});
       }
-      const autoQuick=kind==='quick'&&JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release.match(/^v29[12]-/);
+      const autoQuick=kind==='quick'&&JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release.match(/^v29[123]-/);
       const ready=p.locator('#r278-ready:not([hidden])');
       try{
         const bootError=p.locator('#rlBootCurtain').getByText(/Unable to prepare circuit/);
