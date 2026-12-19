@@ -8,7 +8,7 @@ const fs=require('node:fs'), http=require('node:http'), path=require('node:path'
 const dist=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),baseline=process.env.REDLINE_BASELINE==='1';
 const stalls=process.env.REDLINE_STALL==='0'?0:3600;
 const course=process.env.REDLINE_COURSE||'Iron Tide';
-const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0), entryMotion=process.env.REDLINE_ENTRY_MOTION==='full';
+const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0), entryMotion=process.env.REDLINE_ENTRY_MOTION==='full', goStall=Number(process.env.REDLINE_GO_STALL||0);
 const types={'.js':'text/javascript','.mjs':'text/javascript','.mp4':'video/mp4','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1'),name=u.pathname==='/'?'/index.html':u.pathname==='/game'?'/game.html':u.pathname;
@@ -52,13 +52,13 @@ const server=http.createServer((req,res)=>{
    const u=new URL(route.request().url());
    if(u.origin!==base)return /supabase\.co$|onrender\.com$/.test(u.hostname)?route.fulfill({json:{ok:true}}):route.abort();
    if(entryWait&&u.pathname==='/iron-tide.pack')await new Promise(ok=>setTimeout(ok,entryWait));
-   if(!/\/assets\/engine163\/[0-9a-f]{24}\.js$/.test(u.pathname)||!stalls)return route.continue();
+   if(!/\/assets\/engine163\/[0-9a-f]{24}\.js$/.test(u.pathname)||(!stalls&&!goStall))return route.continue();
    // Hold only the first actual onscreen draw while its cover is armed. This
    // mimics a long synchronous render submission, without modifying the timer.
    const original=fs.readFileSync(path.join(dist,u.pathname.slice(1)),'utf8');
    const anchor='const tRender=performance.now();';
    assert.equal(original.split(anchor).length,2);
-   const injected=`if(r277Start.active&&!window.__handoffTest.stalled){const start=performance.now();while(performance.now()-start<${stalls}){}window.__handoffTest.stalled=performance.now()-start;}`;
+   const injected=`if(r277Start.active&&!window.__handoffTest.stalled){const start=performance.now();while(performance.now()-start<${stalls}){}window.__handoffTest.stalled=performance.now()-start;}if(${goStall}&&mode==='run'&&!window.__handoffTest.goStalled){const start=performance.now();while(performance.now()-start<${goStall}){}window.__handoffTest.goStalled=performance.now()-start;}`;
    return route.fulfill({body:original.replace(anchor,anchor+injected),contentType:'text/javascript'});
   });
   const page=await ctx.newPage(),errors=[],warnings=[];
@@ -89,6 +89,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(first.chosen,course==='Iron Tide'?'iron':'grand');
   assert.equal(first.mode,'combat');assert(first.trace.covers);
   if(stalls)assert(first.trace.stalled>=stalls);
+  if(goStall)assert(first.trace.goStalled>=goStall);
   const digits=first.trace.frames.filter(f=>/^[1-4]$/.test(f.val));
   if(baseline){assert(!digits.some(f=>f.val==='2')&&!digits.some(f=>f.val==='1'),'expected old countdown to skip intermediate digits');assert(errors.some(e=>e.includes('user gesture')),'expected V280 unhandled pointer lock denial');return;}
   assert.deepEqual(errors,[]);
