@@ -5,7 +5,7 @@ const dir=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),online=process.en
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm'};
 const server=http.createServer((q,r)=>{const n=new URL(q.url,'http://local').pathname,f=path.resolve(dir,'.'+(n==='/'?'/index.html':path.extname(n)?n:n+'.html'));if(!f.startsWith(dir+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.writeHead(404).end();r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
 const outcomes=[];
-const kinds=JSON.parse(process.env.REDLINE_CASES||'["fresh","guest","pilot","offline-pilot","saved-iron","cancel"]');
+const kinds=JSON.parse(process.env.REDLINE_CASES||'["fresh","guest","pilot","offline-pilot","saved-iron","stale-play","cancel"]');
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=online||'http://127.0.0.1:'+server.address().port;
  const b=await chromium.launch({channel:'chrome'});
@@ -19,6 +19,7 @@ const kinds=JSON.parse(process.env.REDLINE_CASES||'["fresh","guest","pilot","off
      if(kind==='saved-iron')localStorage.setItem('redline_v16_options',JSON.stringify({course:'iron',model:'copper'}));
      if(kind==='pilot'||kind==='offline-pilot')localStorage.setItem('redline159.auth',JSON.stringify({access_token:'r293-fixture',refresh_token:'r293-fixture',expires_at:Date.now()/1000+3600}));
      if(kind==='cancel')sessionStorage.setItem('redline276.homeReturn','1');
+     if(kind==='stale-play'){sessionStorage.setItem('redline_v27_launch_after_world_swap','1');sessionStorage.setItem('redline_stage2_open_replay','1');}
     }
     window.r293Screens=[];
     function measure(){const top=document.elementFromPoint(innerWidth/2,innerHeight/2),screen=document.body?.dataset?.redlineScreen;
@@ -53,7 +54,7 @@ const kinds=JSON.parse(process.env.REDLINE_CASES||'["fresh","guest","pilot","off
      await p.locator('.rl161Cancel').click();
      await p.waitForFunction(()=>document.body?.dataset.redlineScreen==='course'||!!document.querySelector('main.attract'),null,{timeout:22000});
     }else{
-     await p.goto(origin+'/game',{waitUntil:'domcontentloaded'});
+     await p.goto(origin+(kind==='stale-play'?'/game?menu=1&tab=play':'/game'),{waitUntil:'domcontentloaded'});
      await p.waitForFunction(()=>window.REDLINE_BOOT_PHASE==='menu-ready'||window.REDLINE_BOOT_PHASE==='game-ready'||location.pathname.includes('account'),null,{timeout:45000});
     }
     await shared.setTimeout(kind==='saved-iron'?1300:300);
