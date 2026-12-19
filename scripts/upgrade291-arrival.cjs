@@ -27,13 +27,15 @@ module.exports=out=>{
  edit('    const tRender=performance.now();','    r291Prepare(n);\n    const tRender=performance.now();');
  edit("       const revealed280=r277Start.reveal({simulated:stepResult.steps>0,cameraReady,drawn:true});\n       if(revealed280)r280Handoff.finish(true);",
  `       let revealed280=false;
+       const warmed291=r291Arrival.warming&&cameraReady;
+       if(warmed291){r291Arrival.primed=true;r291Arrival.warming=false;}
        if(r291Arrival.active&&cameraReady&&!r291Arrival.open){
         // Handoff only after the actual cinematic view reached the onscreen framebuffer.
-        r291Arrival.open=true;r291Arrival.started=performance.now();
+        r291Arrival.open=true;r291Arrival.started=performance.now();r291Arrival.prev=r291Arrival.started;r291Arrival.animated=0;
         document.body.dataset.r291Arrival='true';window.REDLINE_MOBILE_CONTROLS?.setActive?.(false);
         r280Handoff.finish(true,true);
        }
-       if(!r291Arrival.active||r291Arrival.t>=1)
+       if(!warmed291&&(!r291Arrival.active||r291Arrival.t>=1))
         revealed280=r277Start.reveal({simulated:stepResult.steps>0,cameraReady,drawn:true});
        if(revealed280)r280Handoff.finish(true);
        if(revealed280&&r291Arrival.active){
@@ -52,7 +54,15 @@ module.exports=out=>{
  edit(" function launch(){r277Start.finish();", " function launch(){r291Cancel();r277Start.finish();");
  // The legacy timeout watches for a missing first frame. Once the live
  // arrival is painted the grid is ready, even if a later GPU frame is slow.
- edit("&&current==='race'&&r277Start.active){mode='ready';show('course');", "&&current==='race'&&r277Start.active&&!r291Arrival.open){mode='ready';show('course');");
+ edit("&&current==='race'&&r277Start.active){mode='ready';show('course');", "&&current==='race'&&r277Start.active&&!r291Arrival.open&&!r291Arrival.primed){mode='ready';show('course');");
+ // Hold the first local GO label from its first post-draw HUD update.
+ // A slow first live submission can otherwise spend its whole lifetime unseen.
+ edit("goUntil=0,lastSelect='landing'", "goUntil=0,r291GoShown=false,lastSelect='landing'");
+ edit("  if(mode==='count'||goUntil>performance.now())", `  if(mode==='count')r291GoShown=false;
+  if(mode==='run'&&goUntil>0&&!r291GoShown&&!REDLINE_ONLINE.isRacing&&!REDLINE_SHARED_WORLD.racing){
+   r291GoShown=true;goUntil=Math.max(goUntil,performance.now()+700);
+  }
+  if(mode==='count'||goUntil>performance.now())`);
  // Quickplay has no gate briefing to confirm. Keep the optional user gesture
  // for Weekly/Drill, and normal unlocked desktop mouse handling for Quickplay.
  edit("if(r277SoloQuick&&r278ReadyOnce!==true){r278Ready.open(", "if(r277SoloQuick&&r278Route&&r278ReadyOnce!==true){r278Ready.open(");
