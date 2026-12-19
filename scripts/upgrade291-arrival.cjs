@@ -7,7 +7,7 @@ module.exports=out=>{
  const edit=(a,b)=>{e=patch(e,a,b);};
  const runtime=fs.readFileSync(path.join(__dirname,'arrival291-runtime.js'),'utf8');
  html=patch(html,'</head>',`<style id="r291-arrival-style">
- html body[data-r291-arrival] :is(#r277-race-start,#r278-ready,#r278-line,#rlPersistent,#rlCountdown,#maphud,#navPointer,#rlReticle,#laserAimIndicator,#rlCockpitVis){visibility:hidden!important;pointer-events:none!important}
+ html body[data-r291-arrival] :is(#r277-race-start,#r278-ready,#r278-line,#rlPersistent,#rlCountdown,#maphud,#navPointer,#rlReticle,#laserAimIndicator,#rlCockpitVis,#rl48TouchControls){visibility:hidden!important;pointer-events:none!important}
  html body[data-r291-arrival] #r277-race-start:not([hidden]){display:none!important}
  </style></head>`);
  edit('function finish(focusReady=false){','function finish(focusReady=false,deferReady291=false){');
@@ -30,7 +30,7 @@ module.exports=out=>{
        if(r291Arrival.active&&cameraReady&&!r291Arrival.open){
         // Handoff only after the actual cinematic view reached the onscreen framebuffer.
         r291Arrival.open=true;r291Arrival.started=performance.now();
-        document.body.dataset.r291Arrival='true';
+        document.body.dataset.r291Arrival='true';window.REDLINE_MOBILE_CONTROLS?.setActive?.(false);
         r280Handoff.finish(true,true);
        }
        if(!r291Arrival.active||r291Arrival.t>=1)
@@ -43,6 +43,10 @@ module.exports=out=>{
        }`);
  edit(" if(r280Handoff.active||!document.getElementById('rlBootCurtain')?.classList.contains('rl-boot-done'))return;",
  " if(r280Handoff.active||!document.getElementById('rlBootCurtain')?.classList.contains('rl-boot-done'))return;\n if(r291Arrival.active)return;");
+ edit("   redlineUI?.current==='race' && (mode==='run'||mode==='count') && !redlineUI.racePanelOpen?.()",
+ "   !r291Arrival.active && redlineUI?.current==='race' && (mode==='run'||mode==='count') && !redlineUI.racePanelOpen?.()");
+ edit(" if(redlineUI?.current!=='race'||(mode!=='run'&&mode!=='count'))return;\n if(e.button===2){",
+ " if(r291Arrival.active||redlineUI?.current!=='race'||(mode!=='run'&&mode!=='count'))return;\n if(e.button===2){");
  edit(" function requestPointer(){\n", " function requestPointer(){\n  if(r291Arrival.active)return;\n");
  edit("  if(screen!=='race'&&r277Start.active)r277Start.finish();", "  if(screen!=='race'){r291Cancel();if(r277Start.active)r277Start.finish();}");
  edit(" function launch(){r277Start.finish();", " function launch(){r291Cancel();r277Start.finish();");

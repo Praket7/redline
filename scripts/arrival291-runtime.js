@@ -34,12 +34,11 @@ function r291Prepare(now){
   return !CLIFF_COLLIDER.contact(q,3)&&q.y>=gh(q.x,q.z)+3;
  };
  const side=free(1)?1:free(-1)?-1:0;
- const viewport=winWidth291();
+ const wide=innerWidth>=780;
  a.boom=Math.min(8,Math.max(0,backRoom-28));
- a.travel=Math.min(viewport?42:38,Math.max(9,backRoom-3));
+ a.travel=Math.min(wide?42:38,Math.max(9,backRoom-3));
  a.side=side;a.open=false;a.active=true;a.handled=true;a.t=0;
 }
-function winWidth291(){return innerWidth>=780;}
 function r291Exterior(){return r291Arrival.active&&r291Arrival.t<.94;}
 let r291Nodes=null;
 function r291Apply(){
