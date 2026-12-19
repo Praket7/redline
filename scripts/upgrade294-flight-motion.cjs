@@ -29,6 +29,11 @@ module.exports=out=>{
  const start=e.indexOf(' function probeSweep(from,to,r){'),end=e.indexOf(' function contact(point,radius,previous)',start);
  assert(start>0&&end>start);e=e.slice(0,start)+e.slice(start,end).replaceAll('cellSize','probeCell').replace('*(z1-z0+1)>12','*(z1-z0+1)>80')+e.slice(end);
 
+ // Frost's denser scene benefits from a lower starting pixel budget on the
+ // default preset. Keep mobile, explicit presets, and the adaptive controller.
+ edit('REDLINE_MOBILE?210000:r279Low?275000:2100000',
+      "REDLINE_MOBILE?210000:r279Low?275000:FROST&&qualityTier==='balanced'?750000:2100000");
+
  // Maintain the exact same BVH bounds, centroid sorting and contact
  // traversal in Iron Tide; build each triangle bound without a temporary array.
  edit('const box=new T.Box3().setFromPoints([a,b,c]);arr.push({ia,ib,ic,box,center:box.getCenter(new T.Vector3())});',
