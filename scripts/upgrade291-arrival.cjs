@@ -50,6 +50,9 @@ module.exports=out=>{
  edit(" function requestPointer(){\n", " function requestPointer(){\n  if(r291Arrival.active)return;\n");
  edit("  if(screen!=='race'&&r277Start.active)r277Start.finish();", "  if(screen!=='race'){r291Cancel();if(r277Start.active)r277Start.finish();}");
  edit(" function launch(){r277Start.finish();", " function launch(){r291Cancel();r277Start.finish();");
+ // The legacy timeout watches for a missing first frame. Once the live
+ // arrival is painted the grid is ready, even if a later GPU frame is slow.
+ edit("&&current==='race'&&r277Start.active){mode='ready';show('course');", "&&current==='race'&&r277Start.active&&!r291Arrival.open){mode='ready';show('course');");
  // Quickplay has no gate briefing to confirm. Keep the optional user gesture
  // for Weekly/Drill, and normal unlocked desktop mouse handling for Quickplay.
  edit("if(r277SoloQuick&&r278ReadyOnce!==true){r278Ready.open(", "if(r277SoloQuick&&r278Route&&r278ReadyOnce!==true){r278Ready.open(");
