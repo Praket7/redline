@@ -53,7 +53,7 @@ async function context(options={}, watch=false) {
       }
       return el.contains(stack[0]);
     };
-    window.__r280Observed={coverFrames:0,readyFrames:0,issues:[],states:[]};
+    window.__r280Observed={coverFrames:0,readyFrames:0,issues:[],states:[],countdown:[]};
     function tick(){
       const id = x=>document.getElementById(x), row=window.__r280Observed;
       const ready=id('r278-ready');
@@ -76,6 +76,9 @@ async function context(options={}, watch=false) {
         if(leaks.length&&row.issues.length<30)row.issues.push({leaks,t:Math.round(performance.now()),screen,stage});
       }
       if(shown(ready))row.readyFrames++;
+      const count=id('rlCountdown');
+      const digit=!overlay&&!shown(ready)&&screen==='race'&&shown(count)?count.textContent.trim():'';
+      if(/^(?:[1-3]|GO)$/.test(digit)&&!row.countdown.includes(digit))row.countdown.push(digit);
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -190,6 +193,13 @@ async function game(){
       // Crane Run was the reproduced case with radar above the standard grid curtain.
       const week=Math.floor((Date.now()-Date.UTC(2024,0,1))/604800000);
       const crane=week-((week-2)%4+4)%4;
+      // By default, reproduce the saved-course mismatch in both directions.
+      // Set REDLINE_SAVED_COURSE=none to exercise a clean browser profile.
+      const savedCourse=process.env.REDLINE_SAVED_COURSE||(kind==='quick'?'iron':'raven');
+      if(savedCourse!=='none')await c.addInitScript(course=>{
+        const key='redline_v16_options';
+        if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({course}));
+      },savedCourse);
       if(kind==='quick'){
         await p.goto(base+'/',{waitUntil:'domcontentloaded'});
         await p.getByRole('button',{name:'Quickplay',exact:true}).click();
@@ -200,16 +210,21 @@ async function game(){
         await p.goto(base+'/game?weekly='+crane,{waitUntil:'commit'});
       }
       const ready=p.locator('#r278-ready:not([hidden])');
-      try{await ready.waitFor({timeout});}catch(e){
-        const detail=await p.evaluate(()=>({loc:location.href,phase:window.REDLINE_BOOT_PHASE,boot:document.querySelector('#rlBootCurtain')?.innerText,screen:window.redlineUI?.current,state:window.REDLINE_SIM_STATE?.()?.race,start:window.REDLINE_RACE_START277?.active,trace:window.__r280Observed,ready:document.querySelector('#r278-ready')?.outerHTML.slice(0,800),text:document.body?.innerText?.slice(0,500)})).catch(error=>({evaluationError:String(error)}));
+      try{
+        const bootError=p.locator('#rlBootCurtain').getByText(/Unable to prepare circuit/);
+        await Promise.race([ready.waitFor({timeout}),bootError.waitFor({timeout}).then(async()=>{throw Error(await bootError.textContent());})]);
+      }catch(e){
+        const detail=await p.evaluate(()=>({loc:location.href,three:window.THREE?.REVISION,iron:window.RL133_IRON,world:window.REDLINE_WORLD,phase:window.REDLINE_BOOT_PHASE,boot:document.querySelector('#rlBootCurtain')?.innerText,screen:window.redlineUI?.current,state:window.REDLINE_SIM_STATE?.()?.race,start:window.REDLINE_RACE_START277?.active,trace:window.__r280Observed,ready:document.querySelector('#r278-ready')?.outerHTML.slice(0,800),text:document.body?.innerText?.slice(0,500)})).catch(error=>({evaluationError:String(error)}));
         report.cases[kind]={readyFailure:detail,errors};console.error('UI280_READY_DIAGNOSTICS',JSON.stringify({kind,detail,errors}));await capture(p,'failed-ready-'+kind).catch(()=>{});throw e;
       }
       assert.equal((await p.locator('#r278-ready-title').textContent()).trim(),kind==='quick'?'Raven Sprint':'Crane Run');
       await p.waitForFunction(()=>window.REDLINE_RACE_START277?.active===false,{},{timeout});
-      const observation=await p.evaluate(()=>({trace:window.__r280Observed,screen:window.redlineUI?.current,phase:window.REDLINE_BOOT_PHASE,sim:window.REDLINE_SIM_STATE?.()?.race,locked:!!document.pointerLockElement}));
+      const observation=await p.evaluate(()=>({trace:window.__r280Observed,renderer:window.THREE?.REVISION,world:window.REDLINE_WORLD,screen:window.redlineUI?.current,phase:window.REDLINE_BOOT_PHASE,sim:window.REDLINE_SIM_STATE?.()?.race,locked:!!document.pointerLockElement}));
       report.cases[kind]=observation;
       await capture(p,'ready-'+kind);
       assert.equal(observation.screen,'race');
+      assert.equal(observation.world,kind==='quick'?'raven':'iron');
+      assert.equal(observation.renderer==='128',kind==='weekly','Three renderer must follow the requested route, not the saved course');
       assert.equal(observation.sim?.mode,'count');
       assert.equal(observation.sim?.elapsed,0);
       assert.equal(observation.locked,false);
@@ -218,6 +233,9 @@ async function game(){
       if(kind==='quick'){
         await p.getByRole('button',{name:'Start flight',exact:true}).click();
         await p.waitForFunction(()=>REDLINE_SIM_STATE()?.race.mode==='run',{},{timeout:15000});
+        await p.waitForFunction(()=>window.__r280Observed.countdown.includes('GO'),{},{timeout:3000});
+        observation.countdown=await p.evaluate(()=>window.__r280Observed.countdown);
+        assert.deepEqual(observation.countdown,['3','2','1','GO']);
         const craft0=await p.evaluate(()=>REDLINE_SIM_STATE().craft);
         await p.keyboard.down('w');
         try{await p.waitForFunction(before=>{const at=REDLINE_SIM_STATE().craft;return at.speed>3&&Math.hypot(at.x-before.x,at.z-before.z)>12},craft0,{timeout:12000});}

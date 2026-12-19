@@ -6,11 +6,22 @@ module.exports=out=>{
  function rep(s,a,b){assert.equal(s.split(a).length-1,1,'V279 anchor: '+a.slice(0,115));return s.replace(a,()=>b);}
  let h=read('game.html'),old=h.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];assert(old);let e=read(old);
  const edit=(a,b)=>{e=rep(e,a,b)};
- // Fold the six ordered game dependencies into the hashed engine. A missing
- // standalone script can no longer leave the running engine without its API.
- const pieces=['quick-race277.js','race-start277.js','race-hud277.js','mastery278.js','ready278.js','cadet278.js'];
- const bundle=pieces.map(n=>read(n)).join('\n;\n');
+ // Route intent needs to be available before the blocking Three.js tag:
+ // Quickplay / challenges override the saved course used by the normal menu.
+ // Keep the matchers inline, once, rather than adding blocking requests.
+ const routePieces=['quick-race277.js','mastery278.js'];
+ const gamePieces=['race-start277.js','race-hud277.js','ready278.js','cadet278.js'];
+ const pieces=[...routePieces,...gamePieces];
+ const bundle=gamePieces.map(n=>read(n)).join('\n;\n');
  new vm.Script(bundle,{filename:'race-dependencies279.js'});
+ const selectRenderer=routePieces.map(n=>read(n)).join('\n;\n')+`
+ ;(()=>{
+  const search=location.search,route=window.REDLINE_MASTERY278.match(search),quick=window.REDLINE_QUICK277;
+  if(route||quick.requested(search))window.RL133_IRON=(route?.course||quick.preset.course)==='iron';
+ })();`;
+ new vm.Script(selectRenderer,{filename:'race-renderer-selection279.js'});
+ const threeTag='<script data-redline-three="r187" src="./three159.js"></script>';
+ h=rep(h,threeTag,'<script>'+selectRenderer+'</script>'+threeTag);
  for(const n of pieces){
   const m=h.match(new RegExp('<script src="./'+n.replace('.','\\.')+'\\?v=[a-f0-9]+"></script>'));
   assert(m,'Race pack missing '+n);h=rep(h,m[0],'');
