@@ -20,12 +20,13 @@ function render(kind,allowed,active,selectable=true){
  const cards=fleet.map((f,i)=>{
   const available=allowed.includes(f[0]),activeCard=active===f[0],tag=isCareer?f[5]:f[4]===0?'Starter':f[4]+' verified wins';
   const alternative=isCareer&&(f[2]||f[3])?' or '+f[4]+' ranked wins':'';
-  const body='<span class="r224-craft-art" style="--tone:'+(['#697f8b','#b27b43','#8492a8','#5d778b','#9c343b','#946a47','#556277','#767d8e','#668aa8'][i])+'"><img src="assets/fleet165/'+art[f[0]]+'" alt="" loading="lazy"><span class="r224-craft-number">'+String(i+1).padStart(2,'0')+'</span></span><span class="r224-craft-text"><b>'+f[1]+'</b><small>'+(available?(activeCard?'Selected':'Unlocked'):tag)+'</small>'+(!available&&alternative?'<span class="r285-fleet-alternative">'+alternative.trim()+'</span>':'')+'</span>';
+  const body='<span class="r224-craft-art" style="--tone:'+(['#697f8b','#b27b43','#8492a8','#5d778b','#9c343b','#946a47','#556277','#767d8e','#668aa8'][i])+'"><img src="assets/fleet165/'+art[f[0]]+'" alt="" loading="lazy" decoding="async"><span class="r224-craft-number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span></span>'
+   +'<span class="r224-craft-text"><b>'+f[1]+'</b><small>'+(available?(activeCard?'Selected':'Unlocked'):'Locked')+'</small>'+(!available?'<span class="r285-fleet-alternative">'+tag+alternative+'</span>':'')+'</span>';
   return isCareer||kind==='ranked'?'<button type="button" class="r224-craft '+(activeCard?'selected':available?'available':'locked')+'" data-'+(kind==='ranked'?'r225-ranked':'r224-craft')+'="'+f[0]+'" aria-pressed="'+activeCard+'" '+(available&&selectable?'':'disabled')+'>'+body+'</button>':'<article class="r224-craft '+(available?'available':'locked')+'">'+body+'</article>';
  });
  const grid=(items,extra='')=>'<div class="r224-fleet-grid'+extra+'">'+items.join('')+'</div>';
- if(isCareer)return '<section class="r224-fleet"><h2>'+count.replace(' unlocked',' aircraft unlocked')+'</h2>'+grid(cards.slice(0,4),' r285-featured-fleet')+'<details class="r285-fleet-more"><summary>See all '+fleet.length+' aircraft</summary><p>Choose an unlocked aircraft for Career events. All nine are available in Play and Casual.</p>'+grid(cards.slice(4))+'</details></section>';
- return '<section class="r224-fleet"><header><div><h2>Ranked rewards</h2><p>Earn verified wins to unlock aircraft. Ranked duels match the same aircraft for fair competition.</p></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
+ if(isCareer)return '<section class="r224-fleet r283-card r286-fleet" aria-labelledby="r286-career-fleet"><header><div><h2 id="r286-career-fleet">Aircraft collection</h2><p>Choose an unlocked aircraft for Career events.</p></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
+ return '<section class="r224-fleet r283-card r286-fleet" aria-labelledby="r286-ranked-fleet"><header><div><h2 id="r286-ranked-fleet">Ranked rewards</h2><p>Earn verified wins to unlock aircraft. Both pilots race the same craft.</p></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
 }
 const api={fleet,career,ranked,selected,render};if(typeof module==='object'&&module.exports)module.exports=api;root.REDLINE_PROGRESSION224=api;
 })(globalThis);

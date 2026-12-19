@@ -69,16 +69,17 @@ async function page(signed){
     assert(widthAtLongName[0]<=width+1&&widthAtLongName[1]<=125,'long callsign clipped navigation');
    }
     const d=await view.evaluate(async(el)=>{
-      const pseudo=getComputedStyle(el,'::before'),src=pseudo.backgroundImage.match(/url\(["']?(.*?)["']?\)$/)?.[1];
+      const pseudo=getComputedStyle(el,'::before'),src=el.querySelector('video[poster]')?.poster||pseudo.backgroundImage.match(/url\(["']?(.*?)["']?\)$/)?.[1];
       const img=new Image();if(src){img.src=src;await img.decode();}
       const screen=el.closest('#rlScreens'),h=el.querySelector('h1')?.textContent?.trim(),primary=el.querySelector('.r283-primary');
       return {source:src,art:el.dataset.r283Art,artW:img.naturalWidth,artH:img.naturalHeight,heading:h,hasAction:!!primary,overflow:document.documentElement.scrollWidth>innerWidth+1||screen.scrollWidth>screen.clientWidth+2};
     });
-    const imageSize=slug==='career'?(width<=600&&height>width?[675,941]:[1672,941]):[1920,1080];
+    const imageSize=slug==='career'?[960,540]:[1920,1080];
     assert(d.source&&d.artW===imageSize[0]&&d.artH===imageSize[1]&&d.heading.toUpperCase().includes(title.toUpperCase())&&d.hasAction&&!d.overflow,JSON.stringify({width,height,slug,d}));
-    if(slug==='career')assert.match(d.source,/ui285\/career-dam/);
+    assert.equal(await view.locator('details').count(),0,'unexpected collapsed details in '+slug);
+    if(slug==='career')assert.match(d.source,/ui286\/career-course/);
     if(slug!=='casual'){
-     assert.equal(await view.evaluate(el=>getComputedStyle(el,'::before').position),'fixed');
+     assert.equal(await view.evaluate(el=>el.matches('.r286-career')?getComputedStyle(el.querySelector('.r286-career-scene')).position:getComputedStyle(el,'::before').position),'fixed');
      if(width===390){
       // Force the real menu scroller past its first screen and compare a bare
       // edge of the painted scene. No black continuation underneath.

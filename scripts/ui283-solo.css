@@ -10,17 +10,12 @@
   .r283-play .r283-play-modes button[aria-pressed=true] { color:#fff5e8!important; background:linear-gradient(145deg,#824645,#542e2e)!important; border-color:#bb7b6566!important; }
   .r283-play .r283-play-modes button:hover:not([aria-pressed=true]) { color:#fff5e8!important; background:#59403999!important; }
   .r283-play .r283-setup { margin:4px 0 0; }
-  .r283-play .r283-setup > summary,.r283-career .r283-career-disclosure > summary { display:flex!important; align-items:center; gap:.45rem; min-height:40px; padding:6px 5px!important; width:max-content; color:#fff1df!important; border:0!important; background:none!important; box-shadow:none!important; text-shadow:0 2px 6px #100908; cursor:pointer; font:650 italic .94rem/1.2 system-ui,sans-serif!important; }
-  .r283-play .r283-setup > summary::after,.r283-career .r283-career-disclosure > summary::after { content:'›'; display:block; font:1.2rem/1 system-ui,sans-serif; }
-  .r283-play .r283-setup[open] > summary::after,.r283-career .r283-career-disclosure[open] > summary::after { transform:rotate(90deg); }
-  .r283-play .r283-setup > summary::-webkit-details-marker,.r283-career .r283-career-disclosure > summary::-webkit-details-marker { display:none; }
   .r283-play .r283-options { display:grid; gap:12px; padding:14px; }
   .r283-play .r283-options p { margin:0; }
   .r283-play .r283-configuration,.r283-play .r283-options :is(.v111-setting-row,.rl-field,.r230-diff-row) { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
   .r283-play .r283-options select { color:#fff3e5; background:#26201ddd; border:1px solid #f5d5b747; border-radius:8px; max-width:100%; min-height:38px; }
   .r283-play .r283-ai { display:flex; gap:4px; }
   .r283-play .r283-ai button { min-width:38px; min-height:36px; border-radius:9px!important; }
-  .r283-play .r283-options .r283-notes > summary,.r283-play .r283-options [data-op=academy] { width:max-content; min-height:34px; padding:7px 10px!important; cursor:pointer; font-weight:650; }
   .r283-play .r283-options .r283-format-detail { color:#dfc6b4; font-size:.74rem; }
   .r283-play .r283-course-film { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:7px; width:min(100%,39rem); margin-top:clamp(15px,4.5vh,48px); }
   .r283-play .r283-course-film button { position:relative; display:flex!important; align-items:flex-end; justify-content:center; min-width:0; height:clamp(52px,8.8vw,91px)!important; padding:5px 3px!important; border-radius:10px!important; border:1px solid #eac8a864!important; background:linear-gradient(0deg,#1a1010 0%,#2318177d 36%,#19141126 80%),var(--r283-thumb) center/cover no-repeat!important; color:#fff3e6!important; box-shadow:0 5px 12px #0d080933!important; font:660 italic clamp(.61rem,1.25vw,.85rem)/1.12 system-ui,sans-serif!important; text-transform:none!important; letter-spacing:0!important; text-shadow:0 2px 5px #000!important; overflow:hidden; }
@@ -30,159 +25,7 @@
   .r283-play .r283-course-film [data-r283-track=frost]{--r283-thumb:url('./assets/ui283/frost-thumb.webp')}
   .r283-play .r283-course-film button[aria-pressed=true] { height:clamp(55px,9.5vw,99px)!important; border:2px solid #fff2db!important; box-shadow:0 0 0 2px #22150a74,0 8px 19px #08030180!important; }
   .r283-play .r283-course-film button[aria-pressed=true] strong::before { content:''; display:inline-block; margin:0 .35em .13em 0; width:.34em; height:.34em; border-radius:50%; background:#ffe4b4; }
-  .r283-career .r283-content .r283-kicker { margin:12px 0 18px; color:#f4e4d4; font:620 italic clamp(.85rem,1.65vw,1.15rem)/1.2 system-ui,sans-serif; letter-spacing:.003em; text-transform:none; }
-  .r283-career .r283-content .r283-primary { min-height:47px; width:min(100%,27rem); margin-top:clamp(13px,2.4vh,26px); }
-  .r283-career .r283-content .r283-bronze { margin-top:8px; }
-  .r283-career .r283-career-tools { width:min(100%,45rem); min-width:0; margin-top:clamp(16px,5vh,54px); }
-  .r283-career .r283-chapters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:0; padding:0; width:min(100%,29rem); }
-  .r283-career .r283-chapters li { min-width:0; position:relative; }
-  .r283-career .r283-chapters li:not(:last-child)::after { position:absolute; content:''; background:#ded2c6a6; top:12px; inset-inline:50% -50%; height:1px; z-index:0; }
-  .r283-career .r283-chapters li.complete::after { background:#ff8d83; }
-  .r283-career .r283-chapters button { position:relative; z-index:1; width:100%; min-width:0; min-height:44px; display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; padding:5px 0!important; color:#dbccc1!important; background:none!important; border:0!important; box-shadow:none!important; font:630 italic clamp(.58rem,1.15vw,.84rem)/1.1 system-ui,sans-serif!important; letter-spacing:0!important; text-transform:none!important; white-space:nowrap; }
-  .r283-career .r283-chapters i { display:block; width:15px; height:15px; border:1.5px solid #fff2e8; border-radius:50%; background:#231615; }
-  .r283-career .r283-chapters .current i { background:#e56a5d; border-color:#ffb19a; box-shadow:0 0 13px #e95a49b5; }
-  .r283-career .r283-chapters .complete i { background:#f0cab0; border-color:#f9dfbf; }
-  .r283-career .r283-chapters .current button,.r283-career .r283-chapters button:hover { color:#fff7ef!important; }
-  .r283-career .r283-career-disclosure { display:inline; }
-  .r283-career .r283-career-disclosure > summary { display:inline-flex!important; margin-inline-end:12px; }
-  .r283-career .r283-career-panel { margin:5px 0 12px; padding:clamp(10px,2vw,22px); font-size:.85rem; }
-  .r283-career .r283-career-panel p { margin:.35em 0 .65em; }
-  .r283-career .r283-stage { scroll-margin-top:calc(var(--r280-top,58px) + 12px); border-top:1px solid #dfb9a640; padding:9px 0; }
-  .r283-career .r283-stage-heading { display:flex; justify-content:space-between; align-items:start; gap:8px; }
-  .r283-career .r283-stage-heading h3 { margin:0; color:#fff3e5; font-size:1.07rem; }
-  .r283-career .r283-stage-heading p,.r283-career .r283-stage-heading > span { color:#e4c8b5; font-size:.75rem; }
-  .r283-career .r283-event-list { margin:3px 0; padding:0; list-style:none; display:grid; gap:5px; }
-  .r283-career .r283-event-list li { min-width:0; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 8px; border-radius:7px; background:#281e1c82; }
-  .r283-career .r283-event-list small { display:block; font-size:.74rem; font-weight:500; color:#ead0bf; }
-  .r283-career .r283-event-list button { min-width:63px; min-height:40px; padding:5px 8px; }
-  .r283-career .r283-progress-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-block:8px; }
-  .r283-career .r283-progress-stats div { background:#271c1b99; padding:7px; border-radius:8px; }
-  .r283-career .r283-progress-stats small,.r283-career .r283-progress-stats strong { display:block; }
-  .r283-career .r283-rewards { margin:.3rem 0; padding-left:1rem; }
-  .r283-career .r283-career-panel .u172-subnav { position:static!important; max-width:100%; margin:0 0 10px!important; display:flex!important; flex-wrap:wrap; gap:4px; }
-  @media(max-width:525px){ .r283-career .r283-progress-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-height:490px) and (orientation:landscape){ .r283-play #v111CourseOverview { margin-top:8px!important; } .r283-play .r283-play-modes { margin:8px 0 5px; } .r283-career .r283-content .r283-kicker { margin:6px 0 9px; } }
-}
 
-/* Career's visual layout follows the approved canyon-dam reference.
-   Background, cards, progress and selection are separate real UI layers. */
-@layer r283-solo {
- html body.rl-menu #rlScreens#rlScreens>main.r283-career{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(330px,35.3vw);
-  column-gap:clamp(24px,5vw,92px);align-items:start;
- }
- #rlScreens#rlScreens>main.r283-career::before{
-  background:#4b3528 url('./assets/ui285/career-dam.webp') 50% 50% / cover no-repeat!important;
- }
- #rlScreens#rlScreens>main.r283-career::after{
-  background:linear-gradient(90deg,#130b0877 0%,#2d1a0e26 38%,transparent 63%,#1a110c38 100%);
- }
- #rlScreens .r283-career>.r283-content{width:min(100%,35rem);max-width:min(100%,35rem);margin-top:clamp(20px,3.4vh,44px)}
-
- .r285-career-division{
-  display:flex;align-items:center;gap:13px;width:min(100%,32rem);margin:0 0 clamp(14px,2.9vh,34px);
-  font:750 italic clamp(.82rem,1.42vw,1.45rem)/1 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffe8c6;text-shadow:0 2px 8px #160a04;
- }
- .r285-career-division::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#dfb688,#dfb68826)}
- #rlScreens .r283-career .r284-career-event{
-  width:min(100%,clamp(360px,32vw,550px));padding:clamp(13px,1.4vw,24px)!important;margin:0!important;
-  border:1px solid #fbd9b264!important;border-radius:16px!important;
-  background:linear-gradient(155deg,#3b2e25d1,#211811dc)!important;backdrop-filter:blur(6px);
- }
- #rlScreens .r283-career .r284-career-event .r283-kicker{margin:0 0 6px!important;font-style:italic!important;font-size:clamp(.71rem,1.15vw,1.15rem)!important}
- #rlScreens .r283-career .r284-career-event h2{
-  font:920 italic clamp(1.6rem,3vw,3.1rem)/.98 Arial,system-ui,sans-serif!important;
-  letter-spacing:-.04em!important;text-transform:uppercase!important;color:#ffe7be!important;
- }
- #rlScreens .r283-career .r284-career-event p.r283-meta{font-size:.8rem}
- .r285-event-actions{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:clamp(8px,1.1vw,18px);margin-top:clamp(10px,2vh,23px)}
- #rlScreens .r283-career .r284-career-event .r283-primary{
-  width:100%;margin:0!important;border-radius:13px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:.55em;
-  min-height:clamp(45px,6.3vh,66px)!important;font:850 italic clamp(.91rem,1.6vw,1.6rem)/1 system-ui!important;color:#ffeacb!important;
-  text-transform:uppercase!important;
- }
- .r285-target{display:flex;align-items:center;gap:clamp(5px,.8vw,12px);border-left:1px solid #e2bb93a6;padding-left:clamp(5px,.8vw,12px);color:#f4cc9d;font:750 italic clamp(.67rem,1.12vw,1.05rem)/1.15 system-ui;text-transform:uppercase}
- .r285-target svg{display:block;color:#f1b682;padding:5px;border-radius:50%;border:1px solid #e4a66a;width:clamp(25px,2.6vw,43px);height:auto;flex:none}
- .r285-target span,.r285-target strong{display:block}
- #rlScreens .r283-career .r284-career-event .r283-bronze{margin-top:7px!important;text-align:right}
- #rlScreens .r283-career .r283-career-tools{width:min(100%,32rem);margin-top:9px!important}
- #rlScreens .r283-career .r280-career-progress{
-  position:relative;min-width:0;z-index:1;margin:0!important;
-  background:linear-gradient(152deg,#3a312bdc,#221a15ea 48%,#211914e9)!important;
-  border:1px solid #f9dabe73!important;border-radius:19px!important;backdrop-filter:blur(7px);
- }
- #rlScreens .r283-career .r280-career-progress>.r283-career-panel{margin:0;padding:clamp(12px,1.27vw,24px)}
- .r284-license{
-  display:grid;grid-template-columns:clamp(47px,5.2vw,95px) minmax(0,1fr);min-height:clamp(62px,10.6vh,108px);align-items:stretch;
-  border-radius:9px;overflow:hidden;color:#ffe2b7;
-  background:linear-gradient(115deg,#752b26,#5a201e 73%,#3c1816);border:1px solid #ebaf888a;
-  box-shadow:inset 0 1px #facea94d,0 3px 16px #1b0e0787;
- }
- .r284-license-mark{
-  display:grid;place-items:center;color:#64241e;background:linear-gradient(145deg,#f7d7ac,#e0a974);
-  clip-path:polygon(0 0,100% 0,72% 100%,0 100%);padding-right:12%;
- }
- .r284-license-mark svg{width:min(70%,47px);height:auto}
- .r284-license>div{display:grid;align-content:center;gap:2px;padding:8px 6px 8px 3px}
- #rlScreens .r284-license h2{margin:0!important;font:730 italic clamp(.66rem,1.02vw,1.08rem)/1.1 system-ui!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#ffe5c3!important}
- .r284-license strong{display:block;font:930 italic clamp(1.18rem,2.48vw,2.75rem)/1 Arial,system-ui;letter-spacing:-.035em;text-transform:uppercase}
- .r284-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px;margin:clamp(13px,2.05vh,24px) 0 9px;color:#ffebd0;font:650 italic clamp(.67rem,.98vw,.97rem)/1.15 system-ui}
- .r284-meter label{grid-column:2;grid-row:1}
- .r284-meter progress{grid-column:1;grid-row:1;width:100%;height:13px;appearance:none;border:1px solid #edd0a9;background:#26190f;border-radius:999px;overflow:hidden}
- .r284-meter progress::-webkit-progress-bar{background:#26190f;border-radius:999px}
- .r284-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#b96750,#efb383);border-radius:999px}
- .r284-meter progress::-moz-progress-bar{background:#e5a884;border-radius:999px}
- #rlScreens .r283-career .r283-chapters{width:100%;max-width:none;margin-top:12px}
- #rlScreens .r283-career .r283-chapters li:not(:last-child)::after{top:14px;background:#e8c3a2a3}
- #rlScreens .r283-career .r283-chapters button{font:710 italic clamp(.55rem,.86vw,.87rem)/1.1 system-ui!important;color:#ffe7c6!important;text-transform:uppercase!important}
- #rlScreens .r283-career .r283-chapters i{width:18px;height:18px;border-color:#ffe0b3;background:#291813}
- #rlScreens .r283-career .r283-chapters .current i{background:#a83631;border:3px solid #ffe1b6;box-shadow:0 0 0 2px #331b14}
- #rlScreens .r283-career .r283-chapters .complete i{background:#efc79d}
- #rlScreens .r283-career .r283-progress-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0;text-align:center}
- #rlScreens .r283-career .r283-progress-stats small{font-size:.66rem;color:#dfc7b5}
- #rlScreens .r283-career .r224-fleet{margin:clamp(7px,1.7vh,19px) 0 0!important;padding-top:clamp(9px,1.8vh,19px)!important;border-top:1px solid #edc8a187!important}
- #rlScreens .r283-career .r224-fleet h2{margin:0 0 clamp(9px,1.7vh,19px)!important;color:#fff0d6!important;font:780 italic clamp(.95rem,1.26vw,1.29rem)/1.12 system-ui!important;text-align:center;text-transform:none!important}
- #rlScreens .r283-career .r285-fleet-more p{color:#f2d5bb!important;margin:0 0 7px!important}
- #rlScreens .r283-career .r224-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(6px,1.05vh,12px)!important}
- #rlScreens .r283-career button.r224-craft{
-  display:grid!important;grid-template-rows:minmax(0,1fr) auto;
-  border:1px solid #f1d3b666!important;border-radius:12px!important;min-height:clamp(117px,19vh,191px)!important;
-  background:linear-gradient(180deg,#4a382a91,#211710e6)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;
- }
- #rlScreens .r283-career button.r224-craft:disabled{opacity:1!important;filter:none!important}
- #rlScreens .r283-career .r224-craft.selected,#rlScreens .r283-career .r224-craft:not(:disabled):hover{border-color:#f1b28f!important}
- #rlScreens .r283-career .r224-craft-art{
-  height:clamp(62px,10.4vh,108px)!important;aspect-ratio:auto!important;
-  background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tone) 20%,#5c4331),#2b201700 75%)!important;border:0!important;
- }
- #rlScreens .r283-career .r224-craft-art img{height:92%;width:92%;inset:4%;filter:drop-shadow(0 8px 6px #000a)}
- #rlScreens .r283-career .r224-craft.locked .r224-craft-art img{filter:saturate(.75) brightness(.88) drop-shadow(0 8px 6px #000a)}
- #rlScreens .r283-career .r224-craft-art::before,#rlScreens .r283-career .r224-craft-art::after,#rlScreens .r283-career .r224-craft-number{display:none}
- #rlScreens .r283-career .r224-craft-text{align-items:center;gap:4px;padding:1px 4px 8px!important;min-height:0!important;text-align:center}
- #rlScreens .r283-career .r224-craft-text b{font:850 italic clamp(.67rem,1.28vw,1.29rem)/1.04 Arial,system-ui!important;color:#ffe4bc!important;text-transform:uppercase!important}
- #rlScreens .r283-career .r224-craft-text small{
-  font:700 italic clamp(.61rem,.83vw,.81rem)/1 system-ui!important;color:#ffe4c6!important;text-transform:uppercase;
-  border:1px solid #e9c8a08a;border-radius:6px;padding:4px 7px;
- }
- #rlScreens .r283-career .r224-craft:not(:disabled) .r224-craft-text small{background:#f4c79016}
- .r285-fleet-alternative{font:550 .61rem/1.15 system-ui;color:#dcc0a6}
- #rlScreens .r283-career :is(.r284-career-more,.r285-fleet-more)>summary{
-  min-height:31px;width:fit-content;align-content:center;font:680 .75rem/1.15 system-ui;cursor:pointer;color:#f3d3b3;
- }
- #rlScreens .r283-career :is(.r284-career-more,.r285-fleet-more)>summary:hover{color:#fff4de}
- .r283-career .r284-career-more .r223-bottom{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
- @media(max-width:800px){
-  html body.rl-menu #rlScreens#rlScreens>main.r283-career{grid-template-columns:minmax(0,1fr);gap:12px}
-  #rlScreens .r283-career>.r283-content{margin-top:10px}
-  #rlScreens .r283-career>.r280-career-progress{width:min(100%,34rem);justify-self:center}
- }
- @media(max-width:600px) and (orientation:portrait){
-  #rlScreens#rlScreens>main.r283-career::before{background-image:url('./assets/ui285/career-dam-portrait.webp')!important}
- }
- @media(max-width:360px){
-  #rlScreens .r283-career button.r224-craft{min-height:122px!important}
-  #rlScreens .r283-career .r283-chapters button{font-size:.52rem!important}
- }
 }
 
 /* Play: race controls and route briefing share a real pre-flight workspace. */
@@ -227,7 +70,6 @@
  #rlScreens .r285-course-chart{padding:0;margin:11px 0 0;min-width:0;border-radius:9px;overflow:hidden;background:#17181a;border:1px solid #e0bf9f44}
  #rlScreens .r285-course-chart img{display:block!important;width:100%!important;height:clamp(65px,15vh,143px)!important;object-fit:contain;background:#11161b;margin:0!important}
  #rlScreens .r285-course-chart figcaption{padding:5px 7px;color:#e8cbb4;background:#241b17;font:650 11px/1.1 system-ui}
- #rlScreens .r285-play .r283-notes summary{min-height:32px;align-content:center;cursor:pointer;color:#f2d9c2;font:700 12px/1.2 system-ui}
  #rlScreens .r285-play .r283-circuit-notes{display:block;color:#eedaca;font:560 12px/1.36 system-ui}
  #rlScreens .r285-play .r283-options{padding:9px 0;border-top:1px solid #e0bf9f38}
  #rlScreens .r285-play .r285-circuit-picker{margin-top:clamp(11px,2.5vh,26px)}

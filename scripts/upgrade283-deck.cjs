@@ -47,7 +47,10 @@ module.exports=out=>{
  // Put the decorative layer first so it beats legacy important rules only where scoped.
  h=once(h,'<head>','<head><style>@layer r283-flight-deck;</style>');
  h=once(h,'</head>','<link rel="stylesheet" href="./ui283-deck.css?v='+hash(css).slice(0,12)+'"></head>');
- const art='assets/ui285';fs.mkdirSync(path.join(out,art),{recursive:true});
- for(const name of ['career-dam.webp','career-dam-portrait.webp'])fs.copyFileSync(path.join(__dirname,'..',art,name),path.join(out,art,name));
- write('ui283-deck.css',css);write('game.html',h);
+ fs.rmSync(path.join(out,'assets/ui285'),{recursive:true,force:true});
+ const art='assets/ui286';fs.mkdirSync(path.join(out,art),{recursive:true});
+ for(const name of ['career-course.webp','career-course.mp4'])fs.copyFileSync(path.join(__dirname,'..',art,name),path.join(out,art,name));
+ const open=fs.readFileSync(path.join(__dirname,'ui286-open.css'),'utf8');
+ h=once(h,'</head>','<link rel="stylesheet" href="./ui286-open.css?v='+hash(open).slice(0,12)+'"></head>');
+ write('ui283-deck.css',css);write('ui286-open.css',open);write('game.html',h);
 };

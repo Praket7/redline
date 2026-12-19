@@ -14,17 +14,18 @@ module.exports=out=>{
  e=section(e,'function careerHTML(passport){','function academyHTML(){',careerHTML.toString());
  e=once(e,"const overview=$('v111CourseOverview');if(overview)overview.innerHTML=v111CourseOverview();const routePanel=", "const overview=$('v111CourseOverview');if(overview){overview.innerHTML=v111CourseOverview();const vista=overview.closest('.r283-play');if(vista){vista.dataset.r283Art=v111Course().id;const notes=vista.querySelector('.r283-circuit-notes');if(notes)notes.innerHTML=r283CircuitNotes();}}const routePanel=");
  e=once(e,".forEach(b=>b.addEventListener('click',()=>main.querySelector('#r223-division-'+b.dataset.r223Jump)?.scrollIntoView({block:'start',behavior:config.reducedMotion?'auto':'smooth'})));",
-  ".forEach(b=>b.addEventListener('click',()=>{const schedule=main.querySelector('.r280-career-schedule');if(schedule)schedule.open=true;const target=main.querySelector('#r223-division-'+b.dataset.r223Jump);if(target){const heading=target.querySelector('h3');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:config.reducedMotion||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}}));");
+  ".forEach(b=>b.addEventListener('click',()=>{const target=main.querySelector('#r223-division-'+b.dataset.r223Jump);if(target){target.querySelector('h3')?.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:config.reducedMotion||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}}));");
  e=once(e,"if(screen==='career')main.querySelector('.r280-career-schedule')?.after(n);else main.prepend(n);",
-  "if(screen==='career')main.querySelector('.r284-career-more summary')?.after(n);else main.prepend(n);");
- e=once(e,"if(k!=='trial')REDLINE_S2.setGhost('off');save();show('course');return;", "if(k!=='trial')REDLINE_S2.setGhost('off');const editOpen=screens.querySelector('.r283-setup')?.open;save();show('course');if(editOpen){const edit=screens.querySelector('.r283-setup');if(edit)edit.open=true;}return;");
- e=once(e,`.replace('<div class="r223-bottom">',fleet+'<div class="r223-bottom">')`,`.replace('<details class="r284-career-more">',fleet+'<details class="r284-career-more">')`);
- // The pictured rail and existing aircraft buttons use the same saved progression.
- e=once(e,"document.querySelector('.r223-career .r224-fleet')","document.querySelector('.r283-career .r224-fleet')");
- e=once(e,"if(career)career.outerHTML=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());",
-  "if(career){const next=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());const template=document.createElement('template');template.innerHTML=next;const active=document.activeElement,focused=career.contains(active)?active.dataset.r224Craft:null,disclosure=career.querySelector('.r285-fleet-more'),nextDisclosure=template.content.querySelector('.r285-fleet-more');if(nextDisclosure&&disclosure?.open)nextDisclosure.open=true;if(career.isEqualNode(template.content.firstElementChild))return;career.replaceWith(template.content);if(career.contains(active)&&active===disclosure?.querySelector('summary'))nextDisclosure?.querySelector('summary')?.focus({preventScroll:true});if(focused)document.querySelector('.r283-career .r224-fleet [data-r224-craft='+CSS.escape(focused)+']:not(:disabled)')?.focus({preventScroll:true});}");
+  "if(screen==='career')main.querySelector('.r286-career-account')?.append(n);else main.prepend(n);");
+ e=once(e,`.replace('<div class="r223-bottom">',REDLINE_PILOT260.panel()+'<div class="r223-bottom">')`,`.replace('<!--r286-pilot-log-->',REDLINE_PILOT260.panel())`);
+ e=once(e,`.replace('<div class="r223-bottom">',fleet+'<div class="r223-bottom">')`,`.replace('<!--r286-fleet-->',fleet)`);
+ e=once(e,"document.addEventListener('redline-rank-profile224',()=>{const career=document.querySelector('.r223-career .r224-fleet');if(career)career.outerHTML=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());});",
+  r286Film.toString()+"\n"+r286UpdateFleet.toString()+"\ndocument.addEventListener('redline-rank-profile224',r286UpdateFleet);");
  e=once(e,"localStorage.setItem(r224CareerKey(),id);show('career');return;",
-  "localStorage.setItem(r224CareerKey(),id);const focused=el===document.activeElement,expanded=el.closest('.r285-fleet-more')?.open;show('career');if(expanded){const fleet=screens.querySelector('.r285-fleet-more');if(fleet)fleet.open=true;}if(focused)screens.querySelector('.r283-career [data-r224-craft='+CSS.escape(id)+']')?.focus({preventScroll:true});return;");
+  "localStorage.setItem(r224CareerKey(),id);r286UpdateFleet();return;");
+ e=once(e,"ui172Decorate(screen);window.REDLINE_WARM173?.paint();",
+  "ui172Decorate(screen);if(screen==='career')r286Film(screens.querySelector('main.r283-career'),config.reducedMotion);window.REDLINE_WARM173?.paint();");
+ e=once(e," function show(screen){", " function show(screen){\n  if(screen!=='career')screens.querySelector('.r286-career video')?.pause();");
  const css=fs.readFileSync(path.join(__dirname,'ui283-solo.css'),'utf8'),next='assets/engine163/'+digest(e).slice(0,24)+'.js';
  const link='<link rel="stylesheet" href="./ui283-solo.css?v='+digest(css).slice(0,12)+'">';
  // Declare this narrowly scoped layer before legacy control themes.
@@ -72,16 +73,16 @@ function renderCourses(){
  <button type="button" class="r280-primary r283-primary" data-op="launch">${launch}</button>
  <span class="r283-format-detail" id="u172RaceSummary">${esc(title(c.name))} · ${craft}</span>
  </div>
- <details class="r283-setup"><summary>Change setup</summary><div class="r283-options">
+ <section class="r283-setup" aria-labelledby="r286-play-setup"><h3 id="r286-play-setup">Race settings</h3><div class="r283-options">
  <div class="r283-configuration"><label for="u172Aircraft">Aircraft</label><select id="u172Aircraft">${Object.keys(REDLINE_AIRFRAMES.all).map(id=>`<option value="${esc(id)}" ${id===config.model?'selected':''}>${esc(redlineAirframeLabel(id))}</option>`).join('')}</select></div>
  ${rivals?`<div class="r283-configuration"><span id="r283-ai-label">AI rivals</span><div class="r283-ai" role="group" aria-labelledby="r283-ai-label">${[1,3,5,7].map(n=>`<button type="button" data-bots="${n}" aria-pressed="${config.bots===n}">${n}</button>`).join('')}</div></div>${rivalDifficultyHTML154()}`:mode==='trial'?`<div class="r283-configuration"><label for="rlS2Ghost">Personal best ghost</label><select id="rlS2Ghost"><option value="off" ${REDLINE_S2.ghostMode()==='off'?'selected':''}>Off</option><option value="best" ${REDLINE_S2.ghostMode()==='best'?'selected':''}>On</option></select></div>`:'<p>No timer or rivals.</p>'}
  ${rivals&&(r231Read()?.enabled||new URLSearchParams(location.search).get('playtest')==='1')?r231SetupHTML():''}
  <div id="rl153RoutePanel">${variantHTML153(config.course)}</div>
  <button type="button" data-op="academy">Flight school</button>
- </div></details></section>
+ </div></section></section>
  <section class="r283-card r285-flightbrief" aria-label="Circuit briefing">
  <div id="v111CourseOverview" aria-label="Selected circuit" aria-live="polite">${v111CourseOverview()}</div>
- <details class="r283-notes"><summary>Circuit map &amp; notes</summary><div class="r280-map-content r283-circuit-notes">${r283CircuitNotes()}</div></details>
+ <section class="r283-notes"><h3>Circuit notes</h3><div class="r280-map-content r283-circuit-notes">${r283CircuitNotes()}</div></section>
  </section></div>
  <section class="r285-circuit-picker" aria-labelledby="r285-circuit-title">
  <h2 id="r285-circuit-title">Choose a circuit</h2>
@@ -106,11 +107,15 @@ function careerHTML(passport){
  const progress=i=>done(i)===group(i).length?'Cleared':i===d?'Current division':'Locked';
  const rail=ranks.map((r,i)=>`<li class="${i===d?'current':progress(i)==='Cleared'?'complete':'locked'}"><button type="button" data-r223-jump="${i}" ${i===d?'aria-current="step"':''} aria-label="${esc(title(r))}, ${progress(i)}"><i aria-hidden="true"></i>${esc(title(r))}</button></li>`).join('');
  const stageCaption=['Earn your first race medals.','Build speed and racecraft.','Prove your consistency.','Master expert handling.','Win the three-round championship.'];
- const schedule=ranks.map((rank,i)=>`<section class="r283-stage" id="r223-division-${i}" aria-labelledby="r223-heading-${i}"><div class="r283-stage-heading"><div><h3 id="r223-heading-${i}">${esc(title(rank))}</h3><p>${stageCaption[i]}</p></div><span>${i>d?'Locked':done(i)+' of '+group(i).length+' cleared'}</span></div><ul class="r283-event-list">${group(i).map(e=>{const m=clamp(num(data.medals[e[0]]),0,3);return `<li><div><strong>${esc(e[2])}</strong><small>${esc(location(e[3]))} · ${esc(modeLabel[e[4]]||title(modes[e[4]][0]))}</small><small>${esc(target(e))}</small></div><button type="button" data-s4-event="${esc(e[0])}" aria-label="${i>d?'Locked':m?'Replay':'Start'} ${esc(e[2])}" ${i>d?'disabled':''}>${i>d?'Locked':m?esc(title(badge(m))):'Start'}</button></li>`;}).join('')}</ul></section>`).join('');
- return `<main class="r280-career r283-view r283-career" data-r283-art="${esc(course)}">
- <section class="r283-content" aria-labelledby="r283-career-title">
- <h1 id="r283-career-title" class="r283-title">Career</h1>
- <p class="r285-career-division">${esc(rank)} Division</p>
+ const schedule=ranks.map((rank,i)=>`<section class="r283-stage" id="r223-division-${i}" aria-labelledby="r223-heading-${i}"><div class="r283-stage-heading"><div><h3 id="r223-heading-${i}" tabindex="-1">${esc(title(rank))}</h3><p>${stageCaption[i]}</p></div><span>${i>d?'Locked':done(i)+' of '+group(i).length+' cleared'}</span></div><ul class="r283-event-list">${group(i).map(e=>{const m=clamp(num(data.medals[e[0]]),0,3);return `<li><div><strong>${esc(e[2])}</strong><small>${esc(location(e[3]))} · ${esc(modeLabel[e[4]]||title(modes[e[4]][0]))}</small><small>${esc(target(e))}</small></div><button type="button" data-s4-event="${esc(e[0])}" aria-label="${i>d?'Locked':m?'Replay':'Start'} ${esc(e[2])}" ${i>d?'disabled':''}>${i>d?'Locked':m?esc(title(badge(m))):'Start'}</button></li>`;}).join('')}</ul></section>`).join('');
+ return `<main class="r280-career r283-view r283-career r286-career" data-r283-art="${esc(course)}">
+ <div class="r286-career-scene" aria-hidden="true"><video muted playsinline loop preload="none" poster="./assets/ui286/career-course.webp"></video></div>
+ <div class="r286-career-inner">
+ <header class="r286-career-mast">
+ <div><p class="r283-kicker">Season progression</p><h1 id="r283-career-title" class="r283-title">Career</h1></div>
+ <button class="r286-film-control" type="button">Play background</button>
+ </header>
+ <div class="r286-career-board">
  <div class="r283-card r284-career-event">
  <p class="r283-kicker">${allClear?'Championship complete':cupRound?'Resume round '+(cupRound+1):'Next event'}</p>
  <h2>${esc(location(course))}</h2>
@@ -121,15 +126,52 @@ function careerHTML(passport){
  <p class="r283-meta r283-bronze">${esc(target(next).replace(/^Bronze target: /,''))}</p>
  ${objective(next)?'<p class="r283-meta">'+objective(next)+'</p>':''}
  </div>
- <div class="r283-lower r283-career-tools">
- <details class="r283-career-disclosure r280-career-schedule"><summary>Event schedule</summary><div class="r283-card r283-career-panel"><p>Earn bronze or better in each event to unlock the next division.</p>${schedule}</div></details>
- </div></section>
  <aside class="r283-card r280-career-progress" aria-labelledby="r284-progress-heading"><div class="r283-career-panel">
  <header class="r284-license">
  <span class="r284-license-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="M13 5h8l-3 7h-8zm8 7h8l-3 7h-8zm-16 0h8l-3 7H2zm5 7h8l-3 7H7z"/></svg></span>
  <div><h2 id="r284-progress-heading">Career progress</h2><strong>${esc(rank)} Division</strong></div></header>
  <div class="r284-meter"><label for="r284-event-meter"><b>${cleared} of ${events.length}</b> events cleared</label><progress id="r284-event-meter" value="${cleared}" max="${events.length}"></progress></div>
  <nav aria-label="Career divisions"><ol class="r283-chapters">${rail}</ol></nav>
- <details class="r284-career-more"><summary>Rewards and online career</summary><div class="r283-progress-stats"><div><small>Medal points</small><strong>${medalPoints} of ${total}</strong></div><div><small>Career XP</small><strong>${skillXP().toLocaleString('en-US')}</strong></div><div><small>Pilot XP</small><strong>${num(passport?.xp).toLocaleString('en-US')}</strong></div></div><div class="r223-bottom"><section><h2>Cosmetic rewards</h2><p>Earn medal points to unlock paint finishes.</p><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong> · '+(medalPoints>=n?'Unlocked':n+' medal points')+'</li>').join('')}</ul></section><section><h2>Online career</h2><p id="career166" aria-live="polite">Loading verified progress…</p><p>Online race XP is separate from local career progress.</p><button type="button" class="r223-online" data-op="mp">Find an online race</button></section></div>
- </details></div></aside></main>`;
+ <div class="r283-progress-stats"><div><small>Medal points</small><strong>${medalPoints} of ${total}</strong></div><div><small>Career XP</small><strong>${skillXP().toLocaleString('en-US')}</strong></div><div><small>Pilot XP</small><strong>${num(passport?.xp).toLocaleString('en-US')}</strong></div></div>
+ </div></aside></div>
+ <!--r286-fleet-->
+ <section class="r283-card r286-schedule r280-career-schedule" aria-labelledby="r286-calendar">
+ <header><h2 id="r286-calendar">Event schedule</h2><p>Earn bronze or better in each event to unlock the next division.</p></header>
+ <div class="r286-schedule-grid">${schedule}</div></section>
+ <div class="r286-career-extras"><section class="r283-card"><h2>Cosmetic rewards</h2><p>Earn medal points to unlock paint finishes.</p><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong><span>'+(medalPoints>=n?'Unlocked':n+' medal points')+'</span></li>').join('')}</ul></section>
+ <section class="r283-card r286-career-account"><h2>Online career</h2><p id="career166" aria-live="polite">Loading verified progress…</p><p>Online race XP is separate from local Career progress.</p><button type="button" class="r223-online" data-op="mp">Find an online race</button></section></div>
+ <!--r286-pilot-log-->
+ </div></main>`;
+}
+
+function r286UpdateFleet(){
+ const old=document.querySelector('.r286-career .r224-fleet');
+ if(!old)return;
+ const active=document.activeElement,focused=old.contains(active)?active.dataset.r224Craft:null;
+ const template=document.createElement('template');
+ template.innerHTML=REDLINE_PROGRESSION224.render('career',r224CareerAllowed(),r224CareerModel());
+ if(old.isEqualNode(template.content.firstElementChild))return;
+ const next=template.content.firstElementChild;
+ old.replaceWith(next);
+ if(focused)(next.querySelector('[data-r224-craft='+CSS.escape(focused)+']:not(:disabled)')||next.querySelector('[aria-pressed=true]'))?.focus({preventScroll:true});
+}
+
+function r286Film(main,reduced){
+ const film=main.querySelector('video'),control=main.querySelector('.r286-film-control');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let preference=null;
+ try{preference=sessionStorage.getItem('redline286.careerMotion');}catch{}
+ function play(){
+  if(!film.getAttribute('src'))film.src='./assets/ui286/career-course.mp4';
+  film.play().catch(()=>{control.textContent='Play background';});
+ }
+ film.addEventListener('play',()=>{control.textContent='Pause background';});
+ film.addEventListener('pause',()=>{control.textContent='Play background';});
+ film.addEventListener('error',()=>{control.textContent='Background unavailable';control.disabled=true;});
+ control.addEventListener('click',()=>{
+  const want=film.paused;
+  try{sessionStorage.setItem('redline286.careerMotion',want?'on':'off');}catch{}
+  if(want)play();else film.pause();
+ });
+ if(preference==='on'||(preference!=='off'&&!reduced&&!motion.matches&&!navigator.connection?.saveData))play();
 }

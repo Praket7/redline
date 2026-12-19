@@ -25,10 +25,7 @@
  box-sizing:border-box;max-width:100%;padding:6px 11px;min-height:42px;border:1px solid var(--online-rim);border-radius:11px;background:#151210e8;color:#fff5eb;font:650 14px/1.2 system-ui
 }
 #rlScreens :is(.r283-ranked,.r283-casual) :is(input,select):focus-visible{outline:2px solid #ffd2b6;outline-offset:3px}
-#rlScreens .r283-online-details{width:max-content;max-width:100%;box-sizing:border-box;padding:5px 8px;margin:0}
-#rlScreens .r283-online-details[open]{width:min(100%,720px);padding:7px 11px 13px}
-#rlScreens .r283-online-details summary{min-height:39px;box-sizing:border-box;padding:9px 12px;color:var(--online-ink);cursor:pointer;font:700 14px/1.25 system-ui}
-#rlScreens .r283-online-details[open] summary{margin:0 0 8px}
+#rlScreens .r283-online-details{width:100%;min-width:0;box-sizing:border-box;padding:clamp(13px,2vw,25px);margin:0}
 #rlScreens .r283-online-details :is(p,h3){font:600 14px/1.45 system-ui;margin:8px 2px}
 #rlScreens .r283-online-details h3{font-weight:800}
 #rlScreens .r283-online-details progress{width:min(100%,340px);accent-color:#cc8668}
@@ -70,15 +67,12 @@
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,700px);gap:clamp(8px,1.5vw,18px);
 }
 #rlScreens .r283-casual .r283-casual-lower>.r283-online-details{width:100%;min-width:0;text-align:center}
-#rlScreens .r283-casual .r283-casual-lower>.r283-online-details[open]>:not(summary){text-align:left}
 #rlScreens .r283-casual .r283-casual-lower .r283-ghost{grid-column:1/-1;padding:10px;text-align:center}
 #rlScreens .r283-casual .r283-online-details input,#rlScreens .r283-casual .r283-online-details select{min-width:0;width:100%}
 @media(max-width:540px){
- #rlScreens .r283-casual .r283-casual-lower:has(>details[open]){grid-template-columns:minmax(0,1fr)}
 }
 
 #rlScreens .r283-casual #rlOnlineCode{text-align:center;letter-spacing:.12em}
-#rlScreens .r283-casual .r283-casual-lower summary{border:0!important;background:none!important;box-shadow:none!important}
 
 /* A centered opponent staging card, flanked by the race controls and live rank. */
 #rlScreens .r283-ranked .r283-rank-panel{

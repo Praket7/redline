@@ -19,6 +19,8 @@ const server=http.createServer((req,res)=>{
  try{
   const context=await browser.newContext({viewport:{width:1280,height:760},reducedMotion:'reduce'});
   let rankEnabled=false,rankGets=0,queued=false,profile={rating:1220,matches:6,wins:4};
+  let lobbyFixture=false;
+  const lobbyRoom={code:'A1B2C3D4E5',course:'grand',route_revision:37,stage:'lobby',host_id:'fixture',max_players:6,server_at:new Date().toISOString(),players:[{id:'fixture',name:'Fixture Ace',online:true,ready:false}]};
   const calls=[],headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'};
   await context.addInitScript(()=>localStorage.setItem('redline159.auth',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+3600})));
   await context.route('**/*',r=>{
@@ -31,6 +33,9 @@ const server=http.createServer((req,res)=>{
    if(endpoint==='redline_rank170_status')return r.fulfill({json:{enabled:rankEnabled,profile,fleet_enabled:false,queue:queued?{model:'kestrel'}:null,history:[{outcome:'win',rating_before:1208,rating_after:1220}]},headers});
    if(endpoint==='redline_rank170_cancel'){queued=false;return r.fulfill({json:{},headers});}
    if(endpoint==='redline_public_rooms_v137'){rankGets++;return r.fulfill({json:[{code:'A1B2C3D4E5',host:'Fixture Pilot',course:'iron',pilots:2,max_players:6}],headers});}
+   if(lobbyFixture&&endpoint==='redline_create_room_v150')return r.fulfill({json:{id:'fixture',secret:'synthetic-room-fixture',room:lobbyRoom},headers});
+   if(lobbyFixture&&endpoint==='redline_sync_room_v130')return r.fulfill({json:{room:lobbyRoom,ranked:false,models:[],snapshots:[],pending_hits:[]},headers});
+   if(lobbyFixture&&endpoint==='redline_rank_status_v127')return r.fulfill({json:{ranked:false},headers});
    if(/redline_(?:rank170_queue|create_room_v150|join_room_v150)$/.test(endpoint)){
     calls.push([endpoint,data]);return r.fulfill({status:400,json:{message:'Fixture stopped before server mutation'},headers});
    }
@@ -82,11 +87,14 @@ const server=http.createServer((req,res)=>{
     assert.equal(await rank.getByRole('progressbar').count(),0);
     profile={rating:1220,matches:6,wins:4};
     await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
-    await main.getByText('Ranked details',{exact:true}).click();
+    assert.equal(await main.locator('details').count(),0,'Ranked hides important information');
+    assert.equal(await main.locator('.r224-craft:visible').count(),9);
+    assert(Math.abs((await main.locator('.r283-ranked-lower').boundingBox()).width-(await main.locator('#rank170Panel').boundingBox()).width)<2,'ranked info capped at a fraction of the screen');
+    assert(await main.getByLabel('Pilot callsign').isVisible());
     await main.getByText('1,220 RP · 6 matches · 4 wins').waitFor();
     rankEnabled=true;
     await p.evaluate(()=>REDLINE_ONLINE.refreshRank170());
-    assert(await main.locator('details[data-r283-disclosure]').evaluate(x=>x.open));
+    assert(await main.locator('.r283-rank-ladder').isVisible());
     assert(await main.getByRole('button',{name:'Find match',exact:false}).isEnabled());
     await main.getByRole('button',{name:'Find match',exact:false}).click();
     await main.locator('#rank170Status').getByText('Fixture stopped before server mutation').waitFor();
@@ -100,7 +108,7 @@ const server=http.createServer((req,res)=>{
     const focus=await p.evaluate(()=>document.activeElement?.dataset.op);
     assert.equal(focus,'net-ranked','cancel must restore focus to Find match');
    }else{
-    await main.getByText('Public rooms',{exact:true}).click();
+    assert.equal(await main.locator('details').count(),0,'Casual hides important information');
     await main.getByText('Fixture Pilot',{exact:true}).waitFor();
     const before=rankGets;
     await main.getByRole('button',{name:/^refresh$/i}).click();
@@ -110,7 +118,6 @@ const server=http.createServer((req,res)=>{
     assert.equal(await host.getByRole('button',{name:'Create room',exact:true}).getAttribute('data-op'),'net-create-public');
     await host.getByRole('radio',{name:'Private'}).check();
     assert.equal(await host.getByRole('button',{name:'Create room',exact:true}).getAttribute('data-op'),'net-create');
-    await main.getByText('Room setup',{exact:true}).click();
     await main.getByLabel('Pilot callsign').fill('Fixture Ace');
     await main.getByLabel('Race circuit').selectOption('iron');
     await host.getByRole('button',{name:'Create room',exact:true}).click();
@@ -123,6 +130,29 @@ const server=http.createServer((req,res)=>{
     assert.equal(calls[2]?.[0],'redline_join_room_v150');assert.equal(calls[2]?.[1].p_code,'ABCD123456');
    }
   }
+  // Render the real lobby and exercise Leave room against local service fixtures.
+  lobbyFixture=true;
+  await p.evaluate(()=>{window.REDLINE_MENU166=false;REDLINE_SHARED_WORLD.connect=async()=>true;});
+  const casual=p.locator('.r283-casual');
+  await casual.getByLabel('Race circuit').selectOption('grand');
+  await casual.getByRole('radio',{name:'Private'}).check();
+  await casual.getByRole('button',{name:'Create room',exact:true}).click();
+  const leave=p.getByRole('button',{name:'Leave room',exact:true});
+  await leave.waitFor({timeout:12000});
+  for(const [width,height] of [[1280,760],[390,844],[320,568],[568,320]]){
+   await p.setViewportSize({width,height});await leave.scrollIntoViewIfNeeded();
+   const fit=await leave.evaluate(b=>{
+    const rect=b.getBoundingClientRect(),text=b.lastElementChild.getBoundingClientRect(),svg=b.firstElementChild.getBoundingClientRect(),hit=document.elementFromPoint((rect.left+rect.right)/2,(rect.top+rect.bottom)/2);
+    return rect.left>=0&&rect.right<=innerWidth&&rect.height>=43&&b.contains(hit)&&svg.left>=rect.left+5&&text.right<=rect.right-5&&text.left>=svg.right+4;
+   });
+   assert(fit,'Leave room clips at '+width+'×'+height);
+   const wraps=await p.locator('.rl5-share').evaluate(row=>{const b=row.getBoundingClientRect();return [...row.querySelectorAll('button')].every(x=>{const r=x.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.right<=innerWidth+1;});});
+   assert(wraps,'Lobby sharing controls overflow at '+width+'×'+height);
+  }
+  if(shots)await p.screenshot({path:path.join(shots,'lobby568.png')});
+  const left=p.waitForRequest(r=>r.url().endsWith('redline_leave_room'));
+  await leave.click();await left;
+  await casual.waitFor();
   assert.deepEqual(errors,[]); console.log('REDLINE_283_ONLINE_PASS',JSON.stringify(calls.map(([name])=>name)));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

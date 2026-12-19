@@ -50,15 +50,17 @@ function rankPanel(){
    <progress value="${rank.progress}" max="${rank.max}" aria-label="${safeText(rank.label)}"></progress>`:`<p>${safeText(rank.message)}</p>`}
   </aside>
   <div class="r283-lower r283-ranked-lower">
-   <details class="r283-card r283-online-details" data-r283-disclosure="ranked">
-    <summary>Ranked details</summary>
+   <section class="r283-card r283-online-details r286-ranked-stats" aria-labelledby="r286-ranked-details">
+    <h2 id="r286-ranked-details">Ranked details</h2>
     ${known?`<p>${rank.rp.toLocaleString('en-US')} RP · ${matches} matches · ${Number(p.wins)||0} wins${matches<5?' · Provisional':''}</p>`:'<p>No verified rating available.</p>'}
     <div class="r283-rank-ladder" aria-label="Rating divisions">${ladder}</div>
     <h3>Recent verified results</h3>${rows?'<ul class="r283-rank-history">'+rows+'</ul>':'<p>Your verified results will appear here.</p>'}
-    <h3>Rules</h3><p>Grand Gorge, three laps, matched aircraft and official handling settings. Both pilots must finish to earn rating points.</p>
+   </section>
+   <section class="r283-card r283-online-details r286-ranked-rules" aria-labelledby="r286-ranked-rules">
+    <h2 id="r286-ranked-rules">Duel rules</h2><p>Grand Gorge, three laps, matched aircraft and official handling settings. Both pilots must finish to earn rating points.</p>
     <div class="r273-circuit-line"><img src="assets/ui/route-grand.svg" alt="Grand Gorge route diagram" loading="lazy"></div>
-    ${rank225Fleet()}
-   </details>
+   </section>
+   ${rank225Fleet()}
   </div>
  </section>`;
 }
@@ -70,7 +72,7 @@ function r283OnlineMenu(ranked){
  const callsign=`<label for="rlOnlineName">Pilot callsign</label><input id="rlOnlineName" class="rl-net-input" maxlength="18" autocomplete="nickname" value="${safeText(name)}" placeholder="Your racer name">`;
  const status=`<p class="r283-online-status" id="rlNetError" role="status">${safeText(error||'')}</p>`;
  if(ranked)return `<main class="r283-view r283-ranked" data-r283-art="grand">${rankPanel()}
-   <details class="r283-card r283-online-details r283-online-pilot"><summary>Pilot setup</summary>${callsign}</details></main>`;
+   <section class="r283-card r283-online-details r283-online-pilot"><h2>Pilot setup</h2>${callsign}</section></main>`;
  const course=redlineUI.config.course;
  const reconnect=sessionStorage.getItem(RECONNECT_KEY)?'<button type="button" data-op="net-resume">Reconnect saved room</button>':'';
  return `<main class="r283-view r283-casual" data-r283-art="iron">
@@ -95,12 +97,12 @@ function r283OnlineMenu(ranked){
    ${status}${reconnect}
   </section>
   <div class="r283-lower r283-casual-lower">
-   <details class="r283-card r283-online-details"><summary>Public rooms</summary>${publicHTML()}</details>
-   <details class="r283-card r283-online-details r283-room-settings"><summary>Room setup</summary>${callsign}
+   <section class="r283-card r283-online-details"><h2>Public rooms</h2>${publicHTML()}</section>
+   <section class="r283-card r283-online-details r283-room-settings"><h2>Room setup</h2>${callsign}
     <label for="rl137RoomCourse">Race circuit</label><select class="rl-net-input" id="rl137RoomCourse">
     ${[['grand','Grand Gorge'],['iron','Iron Tide'],['frost','Frost Vein']].map(([id,label])=>'<option value="'+id+'" '+((['iron','frost'].includes(course)?course:'grand')===id?'selected':'')+'>'+label+'</option>').join('')}
     </select>
-   </details>
+   </section>
    ${isUuid(ghost)?`<section class="r283-card r283-ghost"><b>Shared ghost invitation</b><button type="button" data-op="net-ghost-play-${ghost}">Load ghost</button></section>`:''}
   </div>
  </main>`;
@@ -109,13 +111,10 @@ function r283OnlineMenu(ranked){
 function paintRank170(){
  const el=document.getElementById('rank170Panel');
  if(el){
-  const details=el.querySelector('details[data-r283-disclosure]');
-  const open=!!details?.open,active=document.activeElement;
-  const selector=el.contains(active)?(active?.dataset.op?'[data-op="'+CSS.escape(active.dataset.op)+'"]':active?.dataset.r225Ranked?'[data-r225-ranked="'+CSS.escape(active.dataset.r225Ranked)+'"]':active?.tagName==='SUMMARY'?'summary':null):null;
+  const active=document.activeElement;
+  const selector=el.contains(active)?(active?.dataset.op?'[data-op="'+CSS.escape(active.dataset.op)+'"]':active?.dataset.r225Ranked?'[data-r225-ranked="'+CSS.escape(active.dataset.r225Ranked)+'"]':null):null;
   el.outerHTML=rankPanel();
   const updated=document.getElementById('rank170Panel');
-  const nextDetails=updated?.querySelector('details[data-r283-disclosure]');
-  if(nextDetails)nextDetails.open=open;
   if(selector){
    const target=updated?.querySelector(selector);
    if(target&&!target.disabled)target.focus({preventScroll:true});
@@ -148,6 +147,10 @@ module.exports=out=>{
    event.preventDefault();
   });
 `);
+ s=edit(s,`<button class="rl-back" data-op="net-leave">← LEAVE \${ranked?'QUEUE':'ROOM'}</button>`,
+  `<button type="button" class="rl-back r286-leave" data-op="net-leave"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Leave \${ranked?'queue':'room'}</span></button>`);
+ s=edit(s,`>COPY CODE</button><button class="rl-net-copy" data-op="net-share">INVITE LINK ↗</button>`,
+  `>Copy code</button><button class="rl-net-copy" data-op="net-share">Invite link</button>`);
  const css=fs.readFileSync(path.join(__dirname,'ui283-online.css'),'utf8');
  const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
  write('ui283-online.css',css);
