@@ -19,18 +19,19 @@ const server = http.createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Content-Length':fs.statSync(file).size});
   fs.createReadStream(file).pipe(res);
 });
+const publicOrigin=process.env.REDLINE_RELEASE_ORIGIN;
 const timeout = Number(process.env.REDLINE_GATE_TIMEOUT || 35000);
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
 const engine = fs.readFileSync(path.join(root,'game.html'),'utf8').match(/assets\/engine163\/[a-f0-9]{24}\.js/)?.[0];
 const hashes = () => ({home:hash('index.html'),game:hash('game.html'),engine:engine?hash(engine):null});
-const report = {root,target,hashes:hashes(),scope:'Local Chromium. Remote account/authority responses are fixtures; not multiplayer, hardware FPS, or field timings.',cases:{}};
+const report = {root,target,hashes:hashes(),scope:(publicOrigin?'Deployed build':'Local build')+'. Chromium with account/authority fixtures; not multiplayer or field timings.',cases:{}};
 let base, browser;
 async function context(options={}, watch=false) {
   const c = await browser.newContext(options);
-  // No test traffic leaves the computer; existing public integrations return a guest fixture.
+  // Application requests stay on the tested origin; external integrations return guest fixtures.
   await c.route('**/*',r=>{
     const url = new URL(r.request().url());
-    if(url.origin===base) return r.continue();
+    if(url.origin===base) return r.continue(publicOrigin&&process.env.REDLINE_PREVIEW_COOKIE?{headers:{...r.request().headers(),cookie:process.env.REDLINE_PREVIEW_COOKIE}}:{});
     if(url.hostname==='redline-shared-authority.onrender.com') return r.fulfill({json:{ok:true}});
     if(url.hostname==='gudzbisvhrvmduvbtcrh.supabase.co') return r.fulfill({json:{}});
     return r.abort();
@@ -262,8 +263,8 @@ async function game(){
   }
 }
 (async()=>{
-  await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  base='http://127.0.0.1:'+server.address().port;
+  if(publicOrigin)base=new URL(publicOrigin).origin;
+  else {await new Promise(r=>server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+server.address().port;}
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']}:{channel:'chrome'});
   if(target==='all'||target==='intro')await intro();
   if(['all','game','setup','keyboard','quick','weekly'].includes(target))await game();
