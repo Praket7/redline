@@ -210,15 +210,17 @@ async function game(){
         await c.addInitScript(()=>sessionStorage.setItem('redline159.guest','1'));
         await p.goto(base+'/game?weekly='+crane,{waitUntil:'commit'});
       }
+      const autoQuick=kind==='quick'&&JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release==='v291-live-grid';
       const ready=p.locator('#r278-ready:not([hidden])');
       try{
         const bootError=p.locator('#rlBootCurtain').getByText(/Unable to prepare circuit/);
-        await Promise.race([ready.waitFor({timeout}),bootError.waitFor({timeout}).then(async()=>{throw Error(await bootError.textContent());})]);
+        await Promise.race([autoQuick?p.waitForFunction(()=>window.__r280Observed?.countdown.includes('3'),null,{timeout}):ready.waitFor({timeout}),bootError.waitFor({timeout}).then(async()=>{throw Error(await bootError.textContent());})]);
       }catch(e){
         const detail=await p.evaluate(()=>({loc:location.href,three:window.THREE?.REVISION,iron:window.RL133_IRON,world:window.REDLINE_WORLD,phase:window.REDLINE_BOOT_PHASE,boot:document.querySelector('#rlBootCurtain')?.innerText,screen:window.redlineUI?.current,state:window.REDLINE_SIM_STATE?.()?.race,start:window.REDLINE_RACE_START277?.active,trace:window.__r280Observed,ready:document.querySelector('#r278-ready')?.outerHTML.slice(0,800),text:document.body?.innerText?.slice(0,500)})).catch(error=>({evaluationError:String(error)}));
         report.cases[kind]={readyFailure:detail,errors};console.error('UI280_READY_DIAGNOSTICS',JSON.stringify({kind,detail,errors}));await capture(p,'failed-ready-'+kind).catch(()=>{});throw e;
       }
-      assert.equal((await p.locator('#r278-ready-title').textContent()).trim(),kind==='quick'?'Raven Sprint':'Crane Run');
+      if(autoQuick)assert.equal(await ready.count(),0,'plain Quickplay must not show a confirmation button');
+      else assert.equal((await p.locator('#r278-ready-title').textContent()).trim(),kind==='quick'?'Raven Sprint':'Crane Run');
       await p.waitForFunction(()=>window.REDLINE_RACE_START277?.active===false,{},{timeout});
       const observation=await p.evaluate(()=>({trace:window.__r280Observed,renderer:window.THREE?.REVISION,world:window.REDLINE_WORLD,screen:window.redlineUI?.current,phase:window.REDLINE_BOOT_PHASE,sim:window.REDLINE_SIM_STATE?.()?.race,locked:!!document.pointerLockElement}));
       report.cases[kind]=observation;
@@ -232,7 +234,7 @@ async function game(){
       assert(observation.trace.coverFrames>0,'no launch cover actually sampled');
       assert.deepEqual(observation.trace.issues,[],'wrong screen visible/interactive during '+kind+' load: '+JSON.stringify(observation.trace.issues.slice(0,3)));
       if(kind==='quick'){
-        await p.getByRole('button',{name:'Start flight',exact:true}).click();
+        if(!autoQuick)await p.getByRole('button',{name:'Start flight',exact:true}).click();
         await p.waitForFunction(()=>REDLINE_SIM_STATE()?.race.mode==='run',{},{timeout:15000});
         await p.waitForFunction(()=>window.__r280Observed.countdown.includes('GO'),{},{timeout:3000});
         observation.countdown=await p.evaluate(()=>window.__r280Observed.countdown);

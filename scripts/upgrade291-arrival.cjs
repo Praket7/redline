@@ -50,6 +50,9 @@ module.exports=out=>{
  edit(" function requestPointer(){\n", " function requestPointer(){\n  if(r291Arrival.active)return;\n");
  edit("  if(screen!=='race'&&r277Start.active)r277Start.finish();", "  if(screen!=='race'){r291Cancel();if(r277Start.active)r277Start.finish();}");
  edit(" function launch(){r277Start.finish();", " function launch(){r291Cancel();r277Start.finish();");
+ // Quickplay has no gate briefing to confirm. Keep the optional user gesture
+ // for Weekly/Drill, and normal unlocked desktop mouse handling for Quickplay.
+ edit("if(r277SoloQuick&&r278ReadyOnce!==true){r278Ready.open(", "if(r277SoloQuick&&r278Route&&r278ReadyOnce!==true){r278Ready.open(");
  new vm.Script(e);const n='assets/engine163/'+crypto.createHash('sha256').update(e).digest('hex').slice(0,24)+'.js';
  write(n,e);write('game.html',html.replace(old,n));fs.unlinkSync(path.join(out,old));
 };
