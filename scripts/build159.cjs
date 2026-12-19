@@ -200,7 +200,8 @@ require('./upgrade283-deck.cjs')(out);
 require('./upgrade287-continuity.cjs')(out);
 require('./upgrade288-minimal.cjs')(out);
 require('./upgrade289-frame-pacing.cjs')(out);
-const release281='v289-race-performance';
+require('./upgrade290-entry.cjs')(out);
+const release281='v290-flight-entry';
 {
  const game280=read('game.html'), engine280=game280.match(/assets\/engine163\/[0-9a-f]{24}\.js/)?.[0];
  assert(engine280,'V280 generated engine');const prior280=read(engine280);
@@ -209,7 +210,7 @@ const release281='v289-race-performance';
  new vm.Script(next280);const file280='assets/engine163/'+crypto.createHash('sha256').update(next280).digest('hex').slice(0,24)+'.js';
  write(file280,next280);write('game.html',replace(game280,engine280,file280));fs.unlinkSync(path.join(out,engine280));
 }
-write('FROST_VEIN_RELEASE.txt','REDLINE v289 race performance: Quickplay renderer selection and lower race-frame overhead. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
+write('FROST_VEIN_RELEASE.txt','REDLINE v290 flight entry: native circuit entry and clearer combat feedback. Network release 156, physics revision 153. Not approved until acceptance checks pass.\n');
 const manifest={release:release281,networkRelease:156,physicsRevision:153,files:{}};
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name!=='FROST_VEIN_MANIFEST.json'){const bytes=fs.readFileSync(p);manifest.files[path.relative(out,p).split(path.sep).join('/')]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};}}}walk(out);
 write('FROST_VEIN_MANIFEST.json',JSON.stringify(manifest,null,2));
