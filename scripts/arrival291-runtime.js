@@ -1,5 +1,5 @@
 /* Render-only race arrival. The simulation's grid/airframe pose remains authoritative. */
-const r291Arrival={active:false,open:false,handled:false,warming:false,primed:false,t:1,started:0,animated:0,prev:0,side:1,travel:0,boom:0};
+const r291Arrival={active:false,open:false,handled:false,warming:false,primed:false,t:1,started:0,animated:0,prev:0,delay:0,side:1,travel:0,boom:0};
 const r291MotionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const r291Smooth=x=>{const u=Math.max(0,Math.min(1,x));return u*u*(3-2*u);};
 function r291Finish(){
@@ -20,8 +20,9 @@ function r291Prepare(now){
  if(a.active){
   if(r291MotionQuery?.matches||redlineUI.config.reducedMotion||REDLINE_ONLINE.isRacing||REDLINE_SHARED_WORLD.racing)a.t=1;
   else if(a.open){
+   if(now<a.started+a.delay)return;
    a.animated+=Math.min(83,Math.max(0,now-a.prev));a.prev=now;
-   a.t=now-a.started>3200?1:Math.min(1,a.animated/1120);
+   a.t=now-a.started-a.delay>3200?1:Math.min(1,a.animated/1120);
   }
   return;
  }

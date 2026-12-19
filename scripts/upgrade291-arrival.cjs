@@ -34,6 +34,7 @@ module.exports=out=>{
         r291Arrival.open=true;r291Arrival.started=performance.now();r291Arrival.prev=r291Arrival.started;r291Arrival.animated=0;
         document.body.dataset.r291Arrival='true';window.REDLINE_MOBILE_CONTROLS?.setActive?.(false);
         r280Handoff.finish(true,true);
+        r291Arrival.delay=window.REDLINE_ENTRY290?.revealDelay?.()||0;r291Arrival.prev=r291Arrival.started+r291Arrival.delay;
        }
        if(!warmed291&&(!r291Arrival.active||r291Arrival.t>=1))
         revealed280=r277Start.reveal({simulated:stepResult.steps>0,cameraReady,drawn:true});

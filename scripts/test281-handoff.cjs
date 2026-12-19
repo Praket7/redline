@@ -73,11 +73,11 @@ const server=http.createServer((req,res)=>{
   assert.equal(await courseButton.getAttribute('aria-pressed'),'true');
   await page.locator('[data-op=launch]').click();
   if(entryWait){
-   await page.waitForFunction(motion=>document.querySelector('#rlBootCurtain[data-r290-flight=iron]')?.checkVisibility()&&(!motion||document.getElementById('r291-frame')?.hasAttribute('data-r291-playing')),entryMotion,{timeout:15000});
-   const loading=await page.evaluate(()=>({title:document.querySelector('#r290-title').textContent,screen:document.body.dataset.redlineScreen,img:document.querySelector('#r290-world').currentSrc.slice(0,18),film:document.getElementById('r291-film').currentSrc,phase:document.getElementById('r291-film').currentTime}));
-   assert.equal(loading.title,'Iron Tide');assert.match(loading.img,/^data:image\/webp/);if(entryMotion)assert.match(loading.film,/assets\/entry291\/iron\.mp4/);assert.notEqual(loading.screen,'race');
+   await page.waitForFunction(motion=>document.querySelector('#rlBootCurtain[data-r290-flight=iron]')?.checkVisibility()&&document.getElementById('r291-frame')?.hasAttribute('data-r292-hi'),entryMotion,{timeout:15000});
+   const loading=await page.evaluate(()=>({title:document.querySelector('#r290-title').textContent,screen:document.body.dataset.redlineScreen,material:document.getElementById('r291-frame').dataset.r292Material,art:document.getElementById('r291-frame').style.getPropertyValue('--r292-wall'),slider:getComputedStyle(document.querySelector('.r291-slider i')).animationName}));
+   assert.equal(loading.title,'Iron Tide');assert.equal(loading.material,'steel');assert.match(loading.art,/assets\/wall292\/steel\.webp/);if(entryMotion)assert.equal(loading.slider,'r291-scan');assert.notEqual(loading.screen,'race');
    if(process.env.REDLINE_ENTRY_SHOT)await page.screenshot({path:process.env.REDLINE_ENTRY_SHOT,timeout:8000});
-   console.log('ENTRY290_REAL_HOLD',JSON.stringify(loading));
+   console.log('ENTRY292_REAL_HOLD',JSON.stringify(loading));
   }
   try{
    await page.waitForFunction(()=>window.REDLINE_SIM_STATE?.()?.race.mode==='run'&&window.REDLINE_STAGE1_LAST_RENDER?.drawCalls>0,null,{timeout:60000});
