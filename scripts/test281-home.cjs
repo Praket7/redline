@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const root=fs.realpathSync(process.env.REDLINE_DIST||'dist159');
 const shots=process.env.REDLINE_SCREENSHOTS;
-const modern=JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release.match(/^v(?:28[3456789]|290)-/);
+const modern=JSON.parse(fs.readFileSync(path.join(root,'FROST_VEIN_MANIFEST.json'),'utf8')).release.match(/^v(?:28[3456789]|29[01])-/);
 if(shots)fs.mkdirSync(shots,{recursive:true});
 const types={'.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.webm':'video/webm','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{

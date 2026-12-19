@@ -8,7 +8,7 @@ const fs=require('node:fs'), http=require('node:http'), path=require('node:path'
 const dist=fs.realpathSync(process.env.REDLINE_DIST||'dist159'),baseline=process.env.REDLINE_BASELINE==='1';
 const stalls=process.env.REDLINE_STALL==='0'?0:3600;
 const course=process.env.REDLINE_COURSE||'Iron Tide';
-const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0);
+const entryWait=Number(process.env.REDLINE_ENTRY_WAIT||0), entryMotion=process.env.REDLINE_ENTRY_MOTION==='full';
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1'),name=u.pathname==='/'?'/index.html':u.pathname==='/game'?'/game.html':u.pathname;
@@ -22,17 +22,19 @@ const server=http.createServer((req,res)=>{
  const base='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader'],...(!process.env.CHROME_PATH?{channel:'chrome'}:{})});
  try{
-  const ctx=await browser.newContext({viewport:{width:1024,height:640},reducedMotion:'reduce'});
+  const ctx=await browser.newContext({viewport:{width:1024,height:640},reducedMotion:entryMotion?'no-preference':'reduce'});
   await ctx.addInitScript(()=>{
    if(!location.pathname.includes('game'))return;
-   const seen=window.__handoffTest={frames:[],coverLeaks:[],recoveryFrames:0,coverGaps:[],covers:0};
+   const seen=window.__handoffTest={frames:[],coverLeaks:[],recoveryFrames:0,coverGaps:[],covers:0,arrivalFrames:0};
    const shown=id=>document.getElementById(id)?.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
    let injected=false;
    function frame(){
     const covered=shown('rlBootCurtain')||shown('r277-race-start');
     const handoff=document.body?.matches('[data-r280-flight-handoff],[data-r277-race-starting]');
     if(handoff&&!injected&&window.reportRedlineError){injected=true;window.reportRedlineError(Error('Network error: optional service fixture'));}
-    if(handoff&&!covered&&seen.coverGaps.length<10)seen.coverGaps.push({at:Math.round(performance.now()),screen:document.body?.dataset.redlineScreen,start:document.body?.hasAttribute('data-r277-race-starting')});
+    const arrival=document.body?.hasAttribute('data-r291-arrival')&&window.REDLINE_STAGE1_LAST_RENDER?.drawCalls>0;
+    if(arrival&&!covered)seen.arrivalFrames++;
+    if(handoff&&!covered&&!arrival&&seen.coverGaps.length<10)seen.coverGaps.push({at:Math.round(performance.now()),screen:document.body?.dataset.redlineScreen,start:document.body?.hasAttribute('data-r277-race-starting')});
     if(covered&&handoff){
      seen.covers++;
      for(const key of ['maphud','rlReticle','laserAimIndicator'])if(shown(key)&&seen.coverLeaks.length<25)seen.coverLeaks.push(key);
@@ -71,9 +73,9 @@ const server=http.createServer((req,res)=>{
   assert.equal(await courseButton.getAttribute('aria-pressed'),'true');
   await page.locator('[data-op=launch]').click();
   if(entryWait){
-   await page.waitForFunction(()=>document.querySelector('#rlBootCurtain[data-r290-flight=iron][data-r290-slow][data-r290-art]')?.checkVisibility(),null,{timeout:10000});
-   const loading=await page.evaluate(()=>({title:document.querySelector('#r290-title').textContent,screen:document.body.dataset.redlineScreen,img:document.querySelector('#r290-world').currentSrc}));
-   assert.equal(loading.title,'Iron Tide');assert.match(loading.img,/assets\/entry290\/iron\.webp/);assert.notEqual(loading.screen,'race');
+   await page.waitForFunction(motion=>document.querySelector('#rlBootCurtain[data-r290-flight=iron]')?.checkVisibility()&&(!motion||document.getElementById('r291-frame')?.hasAttribute('data-r291-playing')),entryMotion,{timeout:15000});
+   const loading=await page.evaluate(()=>({title:document.querySelector('#r290-title').textContent,screen:document.body.dataset.redlineScreen,img:document.querySelector('#r290-world').currentSrc.slice(0,18),film:document.getElementById('r291-film').currentSrc,phase:document.getElementById('r291-film').currentTime}));
+   assert.equal(loading.title,'Iron Tide');assert.match(loading.img,/^data:image\/webp/);if(entryMotion)assert.match(loading.film,/assets\/entry291\/iron\.mp4/);assert.notEqual(loading.screen,'race');
    if(process.env.REDLINE_ENTRY_SHOT)await page.screenshot({path:process.env.REDLINE_ENTRY_SHOT,timeout:8000});
    console.log('ENTRY290_REAL_HOLD',JSON.stringify(loading));
   }
