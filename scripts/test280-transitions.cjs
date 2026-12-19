@@ -7,7 +7,8 @@ const vm=require('node:vm');
 const base=path.resolve(process.argv[2]||'dist159');
 const html=readFileSync(path.join(base,'game.html'),'utf8');
 const engine=readFileSync(path.join(base,html.match(/assets\/engine163\/[0-9a-f]{24}\.js/)[0]),'utf8');
-const ready=engine.slice(engine.indexOf(' function readyUp(){'),engine.indexOf(' function init(){$(\'rlRaceShade\')'));
+const readyStart=engine.indexOf(' function readyUp(){'),initStart=engine.indexOf(' function init(){',readyStart);
+const ready=engine.slice(readyStart,initStart);
 assert(ready.startsWith(' function readyUp(){')&&ready.length<12000,'assembled readyUp source exists');
 function trace(seed={}, {quick=false, active=false, racing=false, search='', menu=true}={}){
  const state=new Map(Object.entries(seed)), actions=[];
@@ -56,7 +57,7 @@ assert.match(html,/body\[data-r280-flight-handoff\][^}]*#maphud[^}]*visibility:h
 assert.match(html,/id="rlScreens" inert/,'game menu inaccessible before router mounts intended screen');
 assert.match(engine,/if\(revealed280\)r280Handoff\.finish\(true\)/,'only confirmed first draw reveals the race');
 assert.match(engine,/if\(!r280Handoff\.active\)document\.getElementById\('rlBootCurtain'\)\?\.classList\.add\('rl-boot-done'\)/,'world-ready does not reveal in-progress launch');
-const menuInit=engine.slice(engine.indexOf(" function init(){$('rlRaceShade')"),engine.indexOf(" return {init,config,prepareQuick277,beginSharedRacePresentation:"));
+const menuInit=engine.slice(initStart,engine.indexOf(" return {init,config,prepareQuick277,beginSharedRacePresentation:"));
 assert(menuInit.startsWith(' function init(){')&&menuInit.length<3000,'compiled menu initialization');
 assert(!menuInit.includes("show('landing')"),'init binds events without mounting a fallback landing page');
 assert(engine.includes("if(r280Handoff.active||!document.getElementById('rlBootCurtain')?.classList.contains('rl-boot-done'))return;"),'gameplay hotkeys respect the boot and frame gate');

@@ -98,21 +98,20 @@ function careerHTML(passport){
  const title=s=>s.charAt(0)+s.slice(1).toLowerCase();
  const location=course=>course==='raven'?'Raven Sprint':'Grand Gorge';
  const time=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
- const target=e=>e[4]==='cup'?'Bronze target: top 3 on points after 3 rounds':'Bronze target: '+time(e[7])+' or faster'+(e[6]?' · Top 3 finish':'');
+ const target=e=>e[4]==='cup'?'Top 3 on points · 3 rounds':'≤ '+time(e[7])+(e[6]?' · Top 3':'');
  const modeLabel={race:'AI race',combat:'Combat race',trial:'Time trial',speed:'Speed trial',endurance:'Endurance',cup:'Grand Prix'};
  const cupRound=next[4]==='cup'&&data.cup?.event===next[0]&&data.cup.round>0&&data.cup.round<3?data.cup.round:0;
  const course=cupRound===1?'grand':next[3];
- const objective=e=>e[4]==='speed'?'Sustain at least 75 units per second for 40% of the run.':'';
+ const objective=e=>e[4]==='speed'?'75+ units/s for 40% of the run.':'';
  const rank=title(ranks[d]);
  const progress=i=>done(i)===group(i).length?'Cleared':i===d?'Current division':'Locked';
  const rail=ranks.map((r,i)=>`<li class="${i===d?'current':progress(i)==='Cleared'?'complete':'locked'}"><button type="button" data-r223-jump="${i}" ${i===d?'aria-current="step"':''} aria-label="${esc(title(r))}, ${progress(i)}"><i aria-hidden="true"></i>${esc(title(r))}</button></li>`).join('');
- const stageCaption=['Earn your first race medals.','Build speed and racecraft.','Prove your consistency.','Master expert handling.','Win the three-round championship.'];
- const schedule=ranks.map((rank,i)=>`<section class="r283-stage" id="r223-division-${i}" aria-labelledby="r223-heading-${i}"><div class="r283-stage-heading"><div><h3 id="r223-heading-${i}" tabindex="-1">${esc(title(rank))}</h3><p>${stageCaption[i]}</p></div><span>${i>d?'Locked':done(i)+' of '+group(i).length+' cleared'}</span></div><ul class="r283-event-list">${group(i).map(e=>{const m=clamp(num(data.medals[e[0]]),0,3);return `<li><div><strong>${esc(e[2])}</strong><small>${esc(location(e[3]))} · ${esc(modeLabel[e[4]]||title(modes[e[4]][0]))}</small><small>${esc(target(e))}</small></div><button type="button" data-s4-event="${esc(e[0])}" aria-label="${i>d?'Locked':m?'Replay':'Start'} ${esc(e[2])}" ${i>d?'disabled':''}>${i>d?'Locked':m?esc(title(badge(m))):'Start'}</button></li>`;}).join('')}</ul></section>`).join('');
+ const schedule=ranks.map((rank,i)=>`<section class="r283-stage" id="r223-division-${i}" aria-labelledby="r223-heading-${i}"><div class="r283-stage-heading"><div><h3 id="r223-heading-${i}" tabindex="-1">${esc(title(rank))}</h3></div><span>${i>d?'Locked':done(i)+' of '+group(i).length+' cleared'}</span></div><ul class="r283-event-list">${group(i).map(e=>{const m=clamp(num(data.medals[e[0]]),0,3);return `<li><div><strong>${esc(e[2])}</strong><small>${esc(location(e[3]))} · ${esc(modeLabel[e[4]]||title(modes[e[4]][0]))}</small><small>Bronze · ${esc(target(e))}</small></div><button type="button" data-s4-event="${esc(e[0])}" aria-label="${i>d?'Locked':m?'Replay':'Start'} ${esc(e[2])}" ${i>d?'disabled':''}>${i>d?'Locked':m?esc(title(badge(m))):'Start'}</button></li>`;}).join('')}</ul></section>`).join('');
  return `<main class="r280-career r283-view r283-career r286-career" data-r283-art="${esc(course)}">
  <div class="r286-career-scene" aria-hidden="true"><video muted playsinline loop preload="none" poster="./assets/ui286/career-course.webp"></video></div>
  <div class="r286-career-inner">
  <header class="r286-career-mast">
- <div><p class="r283-kicker">Season progression</p><h1 id="r283-career-title" class="r283-title">Career</h1></div>
+ <h1 id="r283-career-title" class="r283-title">Career</h1>
  <button class="r286-film-control" type="button">Play background</button>
  </header>
  <div class="r286-career-board">
@@ -122,8 +121,7 @@ function careerHTML(passport){
  <p class="r283-meta">${esc(next[2])}</p>
  <div class="r285-event-actions">
  <button type="button" class="r283-primary" data-s4-event="${esc(next[0])}">${allClear?'Replay event':cupRound?'Resume event':'Start event'} <span aria-hidden="true">›</span></button>
- <div class="r285-target"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zm0 1H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 2h8"/></svg><div><span>Target</span><strong>Bronze</strong></div></div></div>
- <p class="r283-meta r283-bronze">${esc(target(next).replace(/^Bronze target: /,''))}</p>
+ <div class="r285-target"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zm0 1H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 2h8"/></svg><div><strong>Bronze</strong><span class="r283-meta r283-bronze">${esc(target(next))}</span></div></div></div>
  ${objective(next)?'<p class="r283-meta">'+objective(next)+'</p>':''}
  </div>
  <aside class="r283-card r280-career-progress" aria-labelledby="r284-progress-heading"><div class="r283-career-panel">
@@ -136,10 +134,10 @@ function careerHTML(passport){
  </div></aside></div>
  <!--r286-fleet-->
  <section class="r283-card r286-schedule r280-career-schedule" aria-labelledby="r286-calendar">
- <header><h2 id="r286-calendar">Event schedule</h2><p>Earn bronze or better in each event to unlock the next division.</p></header>
+ <header><h2 id="r286-calendar">Event schedule</h2><p>Bronze or better in every event to advance.</p></header>
  <div class="r286-schedule-grid">${schedule}</div></section>
- <div class="r286-career-extras"><section class="r283-card"><h2>Cosmetic rewards</h2><p>Earn medal points to unlock paint finishes.</p><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong><span>'+(medalPoints>=n?'Unlocked':n+' medal points')+'</span></li>').join('')}</ul></section>
- <section class="r283-card r286-career-account"><h2>Online career</h2><p id="career166" aria-live="polite">Loading verified progress…</p><p>Online race XP is separate from local Career progress.</p><button type="button" class="r223-online" data-op="mp">Find an online race</button></section></div>
+ <div class="r286-career-extras"><section class="r283-card"><h2>Cosmetic rewards</h2><ul class="r283-rewards">${[[3,'Gold'],[6,'Violet'],[9,'Carbon']].map(([n,label])=>'<li><strong>'+label+'</strong><span>'+(medalPoints>=n?'Unlocked':n+' medal points')+'</span></li>').join('')}</ul></section>
+ <section class="r283-card r286-career-account"><h2>Online career</h2><p id="career166" aria-live="polite">Loading…</p><button type="button" class="r223-online" data-op="mp">Online races</button></section></div>
  <!--r286-pilot-log-->
  </div></main>`;
 }

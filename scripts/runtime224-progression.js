@@ -25,7 +25,7 @@ function render(kind,allowed,active,selectable=true){
   return isCareer||kind==='ranked'?'<button type="button" class="r224-craft '+(activeCard?'selected':available?'available':'locked')+'" data-'+(kind==='ranked'?'r225-ranked':'r224-craft')+'="'+f[0]+'" aria-pressed="'+activeCard+'" '+(available&&selectable?'':'disabled')+'>'+body+'</button>':'<article class="r224-craft '+(available?'available':'locked')+'">'+body+'</article>';
  });
  const grid=(items,extra='')=>'<div class="r224-fleet-grid'+extra+'">'+items.join('')+'</div>';
- if(isCareer)return '<section class="r224-fleet r283-card r286-fleet" aria-labelledby="r286-career-fleet"><header><div><h2 id="r286-career-fleet">Aircraft collection</h2><p>Choose an unlocked aircraft for Career events.</p></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
+ if(isCareer)return '<section class="r224-fleet r283-card r286-fleet" aria-labelledby="r286-career-fleet"><header><div><h2 id="r286-career-fleet">Aircraft</h2></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
  return '<section class="r224-fleet r283-card r286-fleet" aria-labelledby="r286-ranked-fleet"><header><div><h2 id="r286-ranked-fleet">Ranked rewards</h2><p>Earn verified wins to unlock aircraft. Both pilots race the same craft.</p></div><span>'+count+'</span></header>'+grid(cards)+'</section>';
 }
 const api={fleet,career,ranked,selected,render};if(typeof module==='object'&&module.exports)module.exports=api;root.REDLINE_PROGRESSION224=api;

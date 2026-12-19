@@ -1,0 +1,108 @@
+/* Compact versions of the existing Redline menu materials. */
+@layer r283-flight-deck {
+ #rlScreens#rlScreens>.r283-shell .r288-pilot-menu>div {
+  inset:calc(100% + 6px) 0 auto auto; min-width:0; width:min(184px,calc(100dvw - 20px));
+  padding:5px; gap:2px; border:1px solid #e5c4a652; border-radius:14px;
+  background:linear-gradient(160deg,#32261efa,#211915fa)!important;box-shadow:0 14px 26px #08050399!important
+ }
+ #rlScreens#rlScreens>.r283-shell .r288-pilot-menu>div button{
+  width:100%; min-width:0; min-height:44px; display:block; padding:8px 11px!important;
+  text-align:left; font:680 14px/1.24 system-ui!important;letter-spacing:0!important;text-transform:none!important;
+  color:#fff2df!important; background:none!important; border:1px solid transparent!important;
+  border-radius:9px!important; box-shadow:none!important; white-space:normal;
+ }
+ #rlScreens#rlScreens>.r283-shell .r288-pilot-menu>div button:hover,
+ #rlScreens#rlScreens>.r283-shell .r288-pilot-menu>div button:focus-visible {background:#efb98e24!important;border-color:#efbc965b!important}
+ #rlScreens#rlScreens>.r283-shell .r288-pilot-menu:not([open])>div{display:none}
+ #rlScreens#rlScreens .r288-pilot-menu>div [data-op=signout166]{color:#e9cbb5!important}
+ #rlScreens#rlScreens .r288-pilot-menu>div [data-op=signout166]::before{content:none!important}
+ body.rl-menu #rlScreens#rlScreens>main:is(.r288-controls,.r288-profile){
+  display:grid!important;align-content:start;gap:clamp(9px,1.5vw,19px);box-sizing:border-box;
+  width:min(100%,1140px)!important;max-width:none!important;margin:0 auto!important;
+  padding:calc(var(--r280-top,58px) + clamp(13px,3.1vh,33px)) clamp(12px,4vw,46px) 30px!important;
+  min-height:100dvh;color:#fff1df;
+ }
+ body.rl-menu #rlScreens#rlScreens:has(>main:is(.r288-controls,.r288-profile)){background:radial-gradient(ellipse at 55% 0%,#3b291f,#15110f 75%)!important}
+ body.rl-menu #rlScreens#rlScreens:has(>main:is(.r288-controls,.r288-profile))::before{display:none!important}
+ #rlScreens :is(.r288-profile,.r288-controls) button,
+ #rlScreens .r283-casual [data-op=net-public-refresh]{
+  min-width:0;min-height:42px;max-width:100%;padding:6px 12px!important;box-sizing:border-box;white-space:normal;
+  border:1px solid #f2ccb65c!important;border-radius:10px!important;background:linear-gradient(145deg,#544030,#2a1f18)!important;
+  color:#fff1dd!important;font:710 13px/1.2 system-ui!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;
+ }
+ #rlScreens :is(.r288-profile,.r288-controls) button:hover,
+ #rlScreens .r283-casual [data-op=net-public-refresh]:hover{background:#694a3a!important}
+ #rlScreens .r288-controls [aria-pressed=true]{background:#764538!important;border-color:#e6ae8d!important}
+ #rlScreens :is(.r288-profile,.r288-controls,.r286-career) button:focus-visible{outline:2px solid #ffe6ac!important;outline-offset:3px!important}
+ #rlScreens .r288-profile>.u172-subnav{position:static!important;display:flex!important;gap:5px;flex-wrap:wrap;margin:0!important;padding:0!important}
+ #rlScreens .r288-profile>.u172-subnav button[aria-current=page]{background:#754538!important;border-color:#e6ae8d!important}
+ #rlScreens .r286-career :is(.r284-career-event,.r280-career-progress,.r286-schedule,.r286-career-extras>section,.r286-fleet,.r287-pilot-log){
+  padding:clamp(12px,1.55vw,24px)!important
+ }
+}
+
+#rlScreens .r283-casual .r283-online-details .rl5-public-list{display:grid;gap:5px;padding:6px 0 0;text-align:center}
+#rlScreens .r283-casual .r283-online-details .rl5-public-list header{justify-content:center;min-height:0;padding:0;margin:0 0 4px}
+#rlScreens .r283-casual .r283-online-details .rl5-public-list [role=status]{margin:0;text-align:center}
+#rlScreens .r283-casual .r283-online-details .rl5-public-list [role=status]:empty{display:none}
+#rlScreens .r283-casual .r283-online-details .rl5-public-row{text-align:start}
+#rlScreens .r288-pilot-menu>summary::-webkit-details-marker{display:none}
+#rlScreens .r288-pilot-menu>summary{list-style:none}
+
+#rlScreens :is(.r288-profile,.r288-controls) :is(h1,h2,h3,p,dl,dd,ul){margin:0}
+#rlScreens :is(.r288-profile,.r288-controls) h1{font:850 italic clamp(28px,4.8vw,54px)/1.03 system-ui;letter-spacing:-.045em}
+#rlScreens :is(.r288-profile,.r288-controls) h2{font:790 italic clamp(17px,2.1vw,26px)/1.1 system-ui;letter-spacing:-.027em}
+#rlScreens :is(.r288-profile,.r288-controls) h3{font:760 15px/1.22 system-ui}
+#rlScreens .r288-surface{min-width:0;border:1px solid #edc6a748;background:linear-gradient(145deg,#33261ef0,#221917f7);border-radius:16px;padding:clamp(11px,2vw,23px)}
+#rlScreens .r288-sectionhead,#rlScreens .r288-menu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+#rlScreens .r288-sectionhead{justify-content:space-between}
+#rlScreens :is(.r288-profile,.r288-controls) small{color:#e4cbb6;font:640 12px/1.3 system-ui}
+#rlScreens .r288-pilot-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:10px 19px}
+#rlScreens .r288-pilot-identity{min-width:0;display:grid;gap:5px}
+#rlScreens .r288-pilot-identity h2{overflow-wrap:anywhere}
+#rlScreens .r288-pilot-identity p{color:#f6dbb9;font:680 13px/1.2 system-ui}
+#rlScreens .r288-pilot-identity progress{width:min(100%,320px);height:7px;border-radius:999px;overflow:hidden;appearance:none;border:0;background:#ffffff27;accent-color:#deb28b}
+#rlScreens .r288-pilot-identity progress::-webkit-progress-bar{background:#fff3dc24}
+#rlScreens .r288-pilot-identity progress::-webkit-progress-value{background:linear-gradient(90deg,#b66950,#ffca97);border-radius:999px}
+#rlScreens .r288-pilot-identity progress::-moz-progress-bar{background:#e7ac82}
+#rlScreens .r288-pilot-stats,#rlScreens .r288-circuit-record dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#rlScreens :is(.r288-pilot-stats,.r288-circuit-record dl)>div{padding:6px;min-width:0;background:#f8d4b012;border-radius:8px}
+#rlScreens :is(.r288-pilot-stats,.r288-circuit-record dl) dt{font:620 11px/1.2 system-ui;color:#ead4bb;overflow-wrap:anywhere}
+#rlScreens :is(.r288-pilot-stats,.r288-circuit-record dl) dd{font:730 13px/1.28 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rlScreens .r288-pilot-card .r288-pilot-stats dd{font-size:clamp(17px,2.7vw,31px);margin-top:3px}
+#rlScreens .r288-circuit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#rlScreens .r288-circuit-record{min-width:0;border:1px solid #f7d2af34;background:#fff3da08;border-radius:11px;padding:9px;display:grid;gap:6px}
+#rlScreens .r288-record-time{display:flex;align-items:baseline;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}
+#rlScreens .r288-record-time strong{font:800 17px/1.15 system-ui;font-variant-numeric:tabular-nums}
+#rlScreens .r288-milestones ul{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:5px;flex-wrap:wrap}
+#rlScreens .r288-milestones li{border:1px solid #e7c5a848;border-radius:999px;padding:4px 8px;color:#e9cfb5;font:640 11px/1.25 system-ui}
+#rlScreens .r288-milestones .earned{background:#efc48620;border-color:#f6cf9880;color:#ffdfae}
+#rlScreens .r288-control-tabs{display:flex;gap:6px;flex-wrap:wrap}
+#rlScreens .r288-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rlScreens .r288-control-grid[data-controller=true]{grid-template-columns:minmax(0,680px)}
+#rlScreens .r288-control-grid .r288-surface dl{margin-top:6px}
+#rlScreens .r288-control-grid .r288-surface dl>div{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:5px 12px;padding:6px 0;border-bottom:1px solid #f3d9c022;
+ font:630 13px/1.25 system-ui;
+}
+#rlScreens .r288-control-grid .r288-surface dl>div:last-child{border-bottom:0}
+#rlScreens .r288-control-grid kbd{
+ display:inline-block;max-width:100%;padding:3px 6px;border-radius:6px;border:1px solid #e1c2a14d;background:#170f0b;white-space:normal;
+ color:#ffe5c7;font:670 12px/1.3 system-ui;overflow-wrap:anywhere;
+}
+#rlScreens .r286-career-inner{gap:clamp(9px,1.4vw,19px)}
+#rlScreens .r286-career .r286-schedule-grid{margin-top:8px;gap:7px}
+#rlScreens .r286-career .r283-stage{padding:9px}
+#rlScreens .r286-career .r283-stage-heading{align-items:baseline}
+#rlScreens .r286-career .r286-career-mast{align-items:center}
+#rlScreens .r286-career .r287-pilot-log{gap:9px}
+#rlScreens .r286-career .r287-pilot-log :is(header,article) p{font-size:12px;margin:0}
+#rlScreens .r286-career .r287-pilot-log .r260-grid article{padding:10px;gap:5px}
+@media(max-width:650px){
+ #rlScreens :is(.r288-pilot-card,.r288-control-grid){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:430px){
+ #rlScreens .r288-circuit-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+#rlScreens .r286-career .r285-target .r283-bronze{display:block;margin:3px 0 0;font:650 12px/1.2 system-ui}
