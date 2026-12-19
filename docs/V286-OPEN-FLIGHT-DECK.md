@@ -16,6 +16,6 @@ The rival travelled across the river and through the early gates; no stage,
 geometry, aircraft, or camera shots were generated using an image model.
 The AVC encode has no audio, starts with fast-start metadata, is 960×540 at
 24 fps and runs about 6.6 seconds. The 960×540 WebP fallback is from the same
-race at 2.15 seconds. The film is requested only in Career when played, with
+race (poster updated in V287 to match the first frame). The film is requested only in Career when played, with
 the still used by default for reduced motion and data saving. The media layer
 never takes pointer input. Home and the race HUD are not changed.

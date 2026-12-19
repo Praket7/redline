@@ -182,3 +182,50 @@
   font:680 12px/1.2 system-ui!important;white-space:normal!important;
  }
 }
+
+/* Pilot Log uses the same spacing and warm glass as the rest of Career. */
+#rlScreens .r286-career .r287-pilot-log{
+ color:#fff0df;background:linear-gradient(145deg,#302720ee,#1e1815eb);
+ border:1px solid #eac9a856;display:grid;gap:15px
+}
+#rlScreens .r287-pilot-log>header{align-items:center;gap:9px 16px;flex-wrap:wrap}
+#rlScreens .r287-pilot-log header h2{margin-top:3px}
+#rlScreens .r287-pilot-log :is(header,article)>:is(div,small){min-width:0}
+#rlScreens .r287-pilot-log :is(header,article) small{color:#e5c29f;letter-spacing:.1em;text-transform:uppercase;font:750 10px/1.35 system-ui}
+#rlScreens .r287-pilot-log .r287-pilot-xp{
+ display:grid;min-width:93px;gap:3px;text-align:center;padding:7px 12px;
+ background:#efc79813;border:1px solid #e9bf9852;border-radius:11px;color:#ffe7c6
+}
+#rlScreens .r287-pilot-log .r287-pilot-xp span{font:720 12px/1.2 system-ui}
+#rlScreens .r287-pilot-log .r287-pilot-xp strong{font:850 24px/1.06 system-ui}
+#rlScreens .r287-pilot-log .r260-grid{gap:9px}
+#rlScreens .r287-pilot-log .r260-grid article{
+ min-width:0;display:flex;flex-direction:column;align-items:start;gap:7px;
+ padding:clamp(11px,1.4vw,21px);background:#f8d7b70a;border:1px solid #e7c4a039;border-radius:12px
+}
+#rlScreens .r287-pilot-log :is(header,article) p{margin:0}
+#rlScreens .r287-pilot-log .r287-pilot-progress{display:grid;width:100%;gap:5px}
+#rlScreens .r287-pilot-log .r287-pilot-progress label{font:680 12px/1.35 system-ui;color:#ffe7cb}
+#rlScreens .r287-pilot-log .r287-pilot-progress label span{opacity:.6}
+#rlScreens .r287-pilot-log progress{height:7px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:#f9e5c933}
+#rlScreens .r287-pilot-log progress::-webkit-progress-bar{background:#f9e5c933}
+#rlScreens .r287-pilot-log progress::-webkit-progress-value{background:linear-gradient(90deg,#a95e4a,#ffbd87);border-radius:999px}
+#rlScreens .r287-pilot-log progress::-moz-progress-bar{background:#e6a47b;border-radius:999px}
+#rlScreens .r287-pilot-log article button{min-height:42px;width:max-content;max-width:100%;margin:auto 0 0!important;white-space:normal}
+#rlScreens .r287-pilot-log .r260-badges{list-style:none;padding:0;margin:0;gap:5px}
+#rlScreens .r287-pilot-log .r260-badges li{
+ display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;padding:4px 8px;border-radius:999px;
+ border:1px solid #ead0b537;color:#e9d1bc;max-width:100%;font:630 11px/1.25 system-ui
+}
+#rlScreens .r287-pilot-log .r260-badges li.earned{color:#ffe1ab;background:#dbad6820;border-color:#edd0a86b}
+#rlScreens .r287-pilot-log .r260-badges span{padding:0;border:0;font:inherit}
+#rlScreens .r287-pilot-log .r287-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#rlScreens .r287-pilot-log .r260-note{font-size:12px;color:#e1c8b0}
+@layer r283-flight-deck{
+ #rlScreens .r287-pilot-log article button{
+  color:#fff2df!important;background:linear-gradient(145deg,#513c30e9,#271e19ed)!important;border:1px solid #f1ceb063!important;
+  border-radius:12px!important;padding:8px 13px!important;text-transform:none!important;letter-spacing:0!important;
+  min-width:0;line-height:1.25!important;font:720 13px/1.25 system-ui!important;
+ }
+ #rlScreens .r287-pilot-log article button:hover{background:#634737!important}
+}

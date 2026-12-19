@@ -11,6 +11,7 @@ assert.equal(finish('grand',{spec:{mode:'academy'}}),null);
 assert.equal(finish('grand',{clean:false}).xp,20);
 finish('grand');finish('iron');const w=finish('frost');assert.equal(w.weeklyReward,true);assert(w.unlocked.some(x=>x.id==='tour'));
 assert.equal(finish('frost').weeklyReward,false);
+assert.match(a.panel(),/Pilot Log/);assert.match(a.panel(),/id="r287-week-progress" max="5" value="5"/);assert.doesNotMatch(a.panel(),/PILOT LOG \/ DEVICE/);
 const saved=a.snapshot();assert.equal(saved.clean,6);assert.equal(saved.total,7);assert.equal(create(args).snapshot().xp,saved.xp);
 a.begin({course:'grand'},false,null);user='pilot-B';assert.equal(a.finish({course:'grand',time:30,clean:true,completed:true}),null);assert.equal(a.snapshot().xp,0);finish('grand');assert.equal(a.snapshot().total,1);user='pilot-A';assert.equal(a.snapshot().xp,saved.xp);
 t+=120000;assert.equal(a.snapshot().week,'2026-12-07');assert.equal(a.snapshot().daily.challenge,false);assert.equal(a.snapshot().weekly.count,0);

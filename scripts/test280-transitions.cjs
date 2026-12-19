@@ -13,14 +13,14 @@ function trace(seed={}, {quick=false, active=false, racing=false, search='', men
  const state=new Map(Object.entries(seed)), actions=[];
  const context={
   sessionStorage:{getItem:k=>state.get(k)||null,removeItem:k=>state.delete(k)},
-  window:{REDLINE_SESSION159:{snapshot:()=>({guest:true})},REDLINE_MENU166:menu},
+  window:{REDLINE_SESSION159:{snapshot:()=>({guest:true,authenticated:false})},REDLINE_MENU166:menu},
   REDLINE_ONLINE:{active,isRacing:racing,validSharedGhost:()=>false,resume:()=>{actions.push('resume');return Promise.resolve();}},
   REDLINE_S4:{restore:v=>actions.push(['restore',v]),selection:()=>null},
   REDLINE_S2:{open:()=>actions.push('replay'),setGhost:()=>{}},
-  location:{hash:'',search},document:{body:{classList:{add:()=>{}}}},
+  location:{hash:'',search},document:{getElementById:()=>null,body:{classList:{add:()=>{}}}},
   applySettings:()=>{},r224ScopeCareer:()=>{},r277BootQuick:quick,ready:false,mode:'',
   show:s=>actions.push('show:'+s),go:s=>actions.push('go:'+s),launch:()=>actions.push('launch'),
-  setTimeout:cb=>queueMicrotask(cb),URLSearchParams,
+  setTimeout:cb=>queueMicrotask(cb),URLSearchParams,current:'loading',rl159LoadGeneration:0,
  };
  vm.runInNewContext(ready+'\nreadyUp()',context);
  return {actions,state};
@@ -29,16 +29,16 @@ function trace(seed={}, {quick=false, active=false, racing=false, search='', men
 async function mixed(){
  const seed={'redline_v27_launch_after_world_swap':'1','redline_s4_pending':'null'};
  const cases=[
-  ['room link',seed,{search:'?room=ABCD123456'},'go:multiplayer'],
-  ['rankings link',seed,{search:'?rankings=1'},'go:multiplayer'],
-  ['ghost link',seed,{search:'?ghost=1'},'go:multiplayer'],
-  ['current online world swap',{...seed,redline_v128_online_after_swap:'1'},{},'go:multiplayer'],
-  ['legacy online world swap',{...seed,redline_v27_online_after_swap:'1'},{},'go:multiplayer'],
-  ['recoverable saved online room',{...seed,redline_v37_session:'{"code":"ABCD123456","id":"pilot","secret":"test"}'},{menu:false},'resume'],
+  ['room link',seed,{search:'?room=ABCD123456'},['show:multiplayer']],
+  ['rankings link',seed,{search:'?rankings=1'},['show:multiplayer']],
+  ['ghost link',seed,{search:'?ghost=1'},['show:multiplayer']],
+  ['current online world swap',{...seed,'redline_v128_online_after_swap':'1'},{},['show:multiplayer']],
+  ['legacy online world swap',{...seed,'redline_v27_online_after_swap':'1'},{},['show:multiplayer']],
+  ['recoverable saved online room',{...seed,'redline_v37_session':'{"code":"ABCD123456","id":"pilot","secret":"test"}'},{menu:false},['show:loading','resume','show:multiplayer']],
  ];
  const traces=cases.map(([name,seed,opts,expected])=>({name,result:trace(seed,opts),expected}));
  await Promise.resolve();await Promise.resolve();
- for(const {name,result,expected} of traces)assert(result.actions.includes(expected),name+' must retain the original online continuation');
+ for(const {name,result,expected} of traces)assert.deepEqual(result.actions,expected,name+' must not mount a detour screen');
 }
 if(process.argv.includes('--mixed-only')){
  mixed().then(()=>console.log('V280_TRANSITIONS_MIXED_PASS')).catch(e=>{console.error(e);process.exitCode=1;});
@@ -51,12 +51,12 @@ assert(!local.state.has('redline_s4_pending'),'pending selection consumed');
 assert.deepEqual(trace({'redline159.target':'solo'}).actions,['show:solo'],'normal Hangar still opens');
 assert.deepEqual(trace({}, {quick:true}).actions,['launch'],'direct Quickplay/Weekly still launches');
 assert.deepEqual(trace({'redline_stage2_open_replay':'1','redline_v27_launch_after_world_swap':'1'}).actions,
- ['show:course','show:course','replay'],'explicit replay keeps original priority');
+ ['show:course','replay'],'explicit replay keeps original priority');
 assert.match(html,/body\[data-r280-flight-handoff\][^}]*#maphud[^}]*visibility:hidden !important/,'external minimap hidden during hold');
 assert.match(html,/id="rlScreens" inert/,'game menu inaccessible before router mounts intended screen');
 assert.match(engine,/if\(revealed280\)r280Handoff\.finish\(true\)/,'only confirmed first draw reveals the race');
 assert.match(engine,/if\(!r280Handoff\.active\)document\.getElementById\('rlBootCurtain'\)\?\.classList\.add\('rl-boot-done'\)/,'world-ready does not reveal in-progress launch');
-const menuInit=engine.slice(engine.indexOf(" function init(){$('rlRaceShade')"),engine.indexOf(" return {init,config,prepareQuick277,rankThumb:"));
+const menuInit=engine.slice(engine.indexOf(" function init(){$('rlRaceShade')"),engine.indexOf(" return {init,config,prepareQuick277,beginSharedRacePresentation:"));
 assert(menuInit.startsWith(' function init(){')&&menuInit.length<3000,'compiled menu initialization');
 assert(!menuInit.includes("show('landing')"),'init binds events without mounting a fallback landing page');
 assert(engine.includes("if(r280Handoff.active||!document.getElementById('rlBootCurtain')?.classList.contains('rl-boot-done'))return;"),'gameplay hotkeys respect the boot and frame gate');
